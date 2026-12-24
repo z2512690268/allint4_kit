@@ -1,0 +1,2325 @@
+{
+  "ticket": "EXP-005N-R15-SYNTH-AND-SWEEPS",
+  "elapsed_s": 5.84,
+  "karatsuba_65536_verified": 65536,
+  "nangate45_het_leakage_reconciliation": {
+    "e4_act": 254.6579,
+    "e8_act": 723.4321,
+    "e4_lk_fJ": 14.4758,
+    "e8_lk_fJ": 40.9012,
+    "e_mux_pre_icg": 49.9808,
+    "e_act_q20": 398.3935,
+    "het_old_lk_fJ": 57.2905,
+    "het_icg_lk_fJ": 54.091,
+    "weighted_static_lk_q20_fJ": 19.7609,
+    "pre_icg_total_act_plus_het_lk_fJ": 455.684,
+    "pre_icg_act_plus_extra_idle_lk_fJ": 435.9232,
+    "icg_total_act_plus_het_icg_lk_fJ": 452.4845,
+    "icg_act_plus_extra_idle_lk_fJ": 432.7237,
+    "het_icg_both_active_fJ": 977.4927
+  },
+  "discrete_multi_budget_and_static_split": {
+    "exact_5_16_vs_0_20": {
+      "fixed_budget_q_star_pct": 4.5455,
+      "at_q5pct_tput_diff_pct": -0.4124,
+      "at_q5pct_occ_density_diff_pct": 0.3709
+    },
+    "static_split_energy_q9p6": {
+      "alloc": [
+        13,
+        0,
+        3
+      ],
+      "area_per_lane_sum": 432.3,
+      "active_energy_fJ": 31.778,
+      "het_icg_active_energy_fJ": 31.882,
+      "het_6tile_area": 452.46,
+      "tput_13_0_3_strict_idle_vs_6het_x": 1.982,
+      "tput_13_0_3_shared4b_vs_6het_x": 2.274
+    },
+    "multi_budget_sweep": {
+      "A=400.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              7,
+              10,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 7.142,
+            "best_fixed_budget_area": 399.15,
+            "best_occ_density_alloc": [
+              8,
+              9,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.538
+          },
+          "q=3.0%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              7,
+              10,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 5.224,
+            "best_fixed_budget_area": 399.15,
+            "best_occ_density_alloc": [
+              5,
+              11,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.651
+          },
+          "q=3.9%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              3,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.336,
+            "best_fixed_budget_area": 397.2,
+            "best_occ_density_alloc": [
+              4,
+              12,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.414
+          },
+          "q=9.6%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              4,
+              12,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.81,
+            "best_fixed_budget_area": 398.72,
+            "best_occ_density_alloc": [
+              5,
+              11,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.415
+          },
+          "q=3.0%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              4,
+              12,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.891,
+            "best_fixed_budget_area": 398.72,
+            "best_occ_density_alloc": [
+              2,
+              13,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.461
+          },
+          "q=3.9%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              4,
+              12,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.922,
+            "best_fixed_budget_area": 398.72,
+            "best_occ_density_alloc": [
+              1,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.071
+          },
+          "q=9.6%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 15,
+            "best_fixed_budget_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 389.25,
+            "best_occ_density_alloc": [
+              0,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=450.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              8,
+              11,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 5.435,
+            "best_fixed_budget_area": 445.05,
+            "best_occ_density_alloc": [
+              9,
+              10,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.533
+          },
+          "q=3.0%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              3,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.601,
+            "best_fixed_budget_area": 449.1,
+            "best_occ_density_alloc": [
+              6,
+              12,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.698
+          },
+          "q=3.9%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              3,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.005,
+            "best_fixed_budget_area": 449.1,
+            "best_occ_density_alloc": [
+              5,
+              13,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.416
+          },
+          "q=9.6%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              5,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.624,
+            "best_fixed_budget_area": 446.5,
+            "best_occ_density_alloc": [
+              6,
+              12,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.402
+          },
+          "q=3.0%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              5,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.581,
+            "best_fixed_budget_area": 446.5,
+            "best_occ_density_alloc": [
+              3,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.511
+          },
+          "q=3.9%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              5,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.485,
+            "best_fixed_budget_area": 446.5,
+            "best_occ_density_alloc": [
+              1,
+              16,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.069
+          },
+          "q=9.6%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 17,
+            "best_fixed_budget_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 441.15,
+            "best_occ_density_alloc": [
+              0,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=500.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              12,
+              10,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 5.353,
+            "best_fixed_budget_area": 498.9,
+            "best_occ_density_alloc": [
+              10,
+              11,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.528
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              8,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.513,
+            "best_fixed_budget_area": 496.95,
+            "best_occ_density_alloc": [
+              8,
+              13,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.701
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              8,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.779,
+            "best_fixed_budget_area": 496.95,
+            "best_occ_density_alloc": [
+              5,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.414
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              5,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.444,
+            "best_fixed_budget_area": 498.4,
+            "best_occ_density_alloc": [
+              6,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.413
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              5,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.537,
+            "best_fixed_budget_area": 498.4,
+            "best_occ_density_alloc": [
+              3,
+              16,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.497
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              5,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.581,
+            "best_fixed_budget_area": 498.4,
+            "best_occ_density_alloc": [
+              1,
+              18,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.066
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=518.99": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              9,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 9.53,
+            "best_fixed_budget_area": 516.9,
+            "best_occ_density_alloc": [
+              10,
+              12,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.552
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              9,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 7.589,
+            "best_fixed_budget_area": 516.9,
+            "best_occ_density_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.698
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              5,
+              16,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 5.904,
+            "best_fixed_budget_area": 514.95,
+            "best_occ_density_alloc": [
+              6,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.408
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              1,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.637,
+            "best_fixed_budget_area": 513.0,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 6.145,
+            "best_fixed_budget_area": 516.11,
+            "best_occ_density_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.402
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.76,
+            "best_fixed_budget_area": 516.11,
+            "best_occ_density_alloc": [
+              4,
+              16,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.513
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              1,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.495,
+            "best_fixed_budget_area": 514.88,
+            "best_occ_density_alloc": [
+              1,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.065
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              1,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.637,
+            "best_fixed_budget_area": 514.88,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              11,
+              10,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.325,
+            "best_fixed_budget_area": 518.43,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 19,
+            "best_fixed_budget_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 493.05,
+            "best_occ_density_alloc": [
+              0,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=519.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              9,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.053,
+            "best_fixed_budget_area": 516.9,
+            "best_occ_density_alloc": [
+              10,
+              12,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.552
+          },
+          "q=3.0%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              9,
+              13,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.21,
+            "best_fixed_budget_area": 516.9,
+            "best_occ_density_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.698
+          },
+          "q=3.9%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              5,
+              16,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.609,
+            "best_fixed_budget_area": 514.95,
+            "best_occ_density_alloc": [
+              6,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.408
+          },
+          "q=9.6%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.838,
+            "best_fixed_budget_area": 516.11,
+            "best_occ_density_alloc": [
+              7,
+              14,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.402
+          },
+          "q=3.0%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              4,
+              16,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.513
+          },
+          "q=3.9%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              1,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.065
+          },
+          "q=9.6%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 20,
+            "best_fixed_budget_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 519.0,
+            "best_occ_density_alloc": [
+              0,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=550.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              8,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.905,
+            "best_fixed_budget_area": 548.85,
+            "best_occ_density_alloc": [
+              10,
+              13,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.538
+          },
+          "q=3.0%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              8,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.45,
+            "best_fixed_budget_area": 548.85,
+            "best_occ_density_alloc": [
+              8,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.715
+          },
+          "q=3.9%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              8,
+              15,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.931,
+            "best_fixed_budget_area": 548.85,
+            "best_occ_density_alloc": [
+              6,
+              16,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.419
+          },
+          "q=9.6%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              6,
+              16,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.616,
+            "best_fixed_budget_area": 546.18,
+            "best_occ_density_alloc": [
+              7,
+              15,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.414
+          },
+          "q=3.0%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              6,
+              16,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.608,
+            "best_fixed_budget_area": 546.18,
+            "best_occ_density_alloc": [
+              4,
+              17,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.515
+          },
+          "q=3.9%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              2,
+              19,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.064
+          },
+          "q=9.6%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 21,
+            "best_fixed_budget_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 544.95,
+            "best_occ_density_alloc": [
+              0,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=750.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              14,
+              18,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 7.391,
+            "best_fixed_budget_area": 746.4,
+            "best_occ_density_alloc": [
+              14,
+              18,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.542
+          },
+          "q=3.0%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              14,
+              18,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 5.272,
+            "best_fixed_budget_area": 746.4,
+            "best_occ_density_alloc": [
+              11,
+              20,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.718
+          },
+          "q=3.9%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              5,
+              25,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.231,
+            "best_fixed_budget_area": 748.5,
+            "best_occ_density_alloc": [
+              8,
+              22,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.42
+          },
+          "q=9.6%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              1,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.48,
+            "best_fixed_budget_area": 746.55,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              7,
+              23,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.517,
+            "best_fixed_budget_area": 749.66,
+            "best_occ_density_alloc": [
+              9,
+              21,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.413
+          },
+          "q=3.0%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              7,
+              23,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.669,
+            "best_fixed_budget_area": 749.66,
+            "best_occ_density_alloc": [
+              5,
+              24,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.509
+          },
+          "q=3.9%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              1,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 3.057,
+            "best_fixed_budget_area": 748.43,
+            "best_occ_density_alloc": [
+              2,
+              27,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.072
+          },
+          "q=9.6%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              1,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.48,
+            "best_fixed_budget_area": 748.43,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 28,
+            "best_fixed_budget_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 726.6,
+            "best_occ_density_alloc": [
+              0,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      },
+      "A=1000.00": {
+        "zero": {
+          "q=2.2%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              15,
+              27,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 5.68,
+            "best_fixed_budget_area": 999.9,
+            "best_occ_density_alloc": [
+              20,
+              23,
+              0
+            ],
+            "best_occ_density_gain_pct": 4.545
+          },
+          "q=3.0%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              15,
+              27,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 4.156,
+            "best_fixed_budget_area": 999.9,
+            "best_occ_density_alloc": [
+              15,
+              27,
+              0
+            ],
+            "best_occ_density_gain_pct": 2.718
+          },
+          "q=3.9%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              11,
+              30,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.639,
+            "best_fixed_budget_area": 997.95,
+            "best_occ_density_alloc": [
+              11,
+              30,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.42
+          },
+          "q=9.6%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              3,
+              36,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.144,
+            "best_fixed_budget_area": 994.05,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "static_comb": {
+          "q=2.2%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              16,
+              25,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 2.48,
+            "best_fixed_budget_area": 998.03,
+            "best_occ_density_alloc": [
+              12,
+              28,
+              0
+            ],
+            "best_occ_density_gain_pct": 1.413
+          },
+          "q=3.0%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              3,
+              36,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.699,
+            "best_fixed_budget_area": 999.69,
+            "best_occ_density_alloc": [
+              7,
+              32,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.513
+          },
+          "q=3.9%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              3,
+              36,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 1.451,
+            "best_fixed_budget_area": 999.69,
+            "best_occ_density_alloc": [
+              3,
+              36,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.072
+          },
+          "q=9.6%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              3,
+              36,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.144,
+            "best_fixed_budget_area": 999.69,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "all_comb": {
+          "q=2.2%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        },
+        "reg_static": {
+          "q=2.2%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.0%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=3.9%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          },
+          "q=9.6%": {
+            "hom_n": 38,
+            "best_fixed_budget_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_fixed_budget_gain_pct": 0.0,
+            "best_fixed_budget_area": 986.1,
+            "best_occ_density_alloc": [
+              0,
+              38,
+              0
+            ],
+            "best_occ_density_gain_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "new_dual_pdk_syntheses": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "INT6_Scale_Q32": {
+        "module": "int6_g128_scale_acc",
+        "elapsed_s": 2.7,
+        "num_cells": 2266,
+        "chip_area_um2": 210.56436,
+        "critical_path_delay_ps": 2375.24,
+        "fmax_GHz": 0.421,
+        "vdd_V": 0.7,
+        "dff_count": 100,
+        "comb_cell_count": 2166,
+        "area_per_mac_um2": 13.1603,
+        "comb_area_um2": 158.135,
+        "seq_area_um2": 37.908,
+        "static_leakage_uW": 0.0994,
+        "raw_CV2_per_mac_fJ": 87.8178,
+        "active_energy_per_mac_fJ": 18.1016,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 8.0,
+          "alpha0.20_wire1.3": 18.1016,
+          "alpha0.35_wire1.8": 41.0629
+        },
+        "throughput_density_GMAC_s_mm2": 31990.2,
+        "amortized_energy_per_mac_g128_fJ": 2.2627,
+        "area_per_lane_shared_1to4_um2": 3.2901,
+        "leakage_energy_per_mac_fJ": 0.0148
+      },
+      "INT4_Karatsuba3": {
+        "module": "pe_tile_int4_karatsuba3",
+        "elapsed_s": 3.33,
+        "num_cells": 4928,
+        "chip_area_um2": 503.0829,
+        "critical_path_delay_ps": 2051.64,
+        "fmax_GHz": 0.4874,
+        "vdd_V": 0.7,
+        "dff_count": 212,
+        "comb_cell_count": 4716,
+        "area_per_mac_um2": 31.4427,
+        "comb_area_um2": 393.237,
+        "seq_area_um2": 80.365,
+        "static_leakage_uW": 0.2649,
+        "raw_CV2_per_mac_fJ": 204.7514,
+        "active_energy_per_mac_fJ": 41.6384,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 18.2167,
+          "alpha0.20_wire1.3": 41.6384,
+          "alpha0.35_wire1.8": 94.9561
+        },
+        "throughput_density_GMAC_s_mm2": 15501.2,
+        "leakage_energy_per_mac_fJ": 0.034
+      },
+      "INT4_st_Steer": {
+        "module": "pe_tile_int4_st_steer",
+        "elapsed_s": 2.98,
+        "num_cells": 3544,
+        "chip_area_um2": 369.0198,
+        "critical_path_delay_ps": 1607.41,
+        "fmax_GHz": 0.6221,
+        "vdd_V": 0.7,
+        "dff_count": 179,
+        "comb_cell_count": 3365,
+        "area_per_mac_um2": 23.0637,
+        "comb_area_um2": 285.374,
+        "seq_area_um2": 67.855,
+        "static_leakage_uW": 0.1927,
+        "raw_CV2_per_mac_fJ": 148.1185,
+        "active_energy_per_mac_fJ": 30.8021,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 13.7004,
+          "alpha0.20_wire1.3": 30.8021,
+          "alpha0.35_wire1.8": 69.6362
+        },
+        "throughput_density_GMAC_s_mm2": 26973.1,
+        "leakage_energy_per_mac_fJ": 0.0194
+      }
+    },
+    "Nangate_45nm_Typical": {
+      "INT6_Scale_Q32": {
+        "module": "int6_g128_scale_acc",
+        "elapsed_s": 2.8,
+        "num_cells": 2356,
+        "chip_area_um2": 2752.568,
+        "critical_path_delay_ps": 2982.44,
+        "fmax_GHz": 0.3353,
+        "vdd_V": 1.1,
+        "dff_count": 100,
+        "comb_cell_count": 2256,
+        "area_per_mac_um2": 172.0355,
+        "comb_area_um2": 2220.568,
+        "seq_area_um2": 532.0,
+        "static_leakage_uW": 57.6847,
+        "raw_CV2_per_mac_fJ": 697.7318,
+        "active_energy_per_mac_fJ": 142.2242,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 64.7877,
+          "alpha0.20_wire1.3": 142.2242,
+          "alpha0.35_wire1.8": 319.9519
+        },
+        "throughput_density_GMAC_s_mm2": 1949.0,
+        "amortized_energy_per_mac_g128_fJ": 17.778,
+        "area_per_lane_shared_1to4_um2": 43.0089,
+        "leakage_energy_per_mac_fJ": 10.7526
+      },
+      "INT4_Karatsuba3": {
+        "module": "pe_tile_int4_karatsuba3",
+        "elapsed_s": 2.36,
+        "num_cells": 7015,
+        "chip_area_um2": 7546.42,
+        "critical_path_delay_ps": 2100.38,
+        "fmax_GHz": 0.4761,
+        "vdd_V": 1.1,
+        "dff_count": 212,
+        "comb_cell_count": 6803,
+        "area_per_mac_um2": 471.6513,
+        "comb_area_um2": 6418.58,
+        "seq_area_um2": 1127.84,
+        "static_leakage_uW": 161.1968,
+        "raw_CV2_per_mac_fJ": 2000.7898,
+        "active_energy_per_mac_fJ": 391.4214,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 170.9233,
+          "alpha0.20_wire1.3": 391.4214,
+          "alpha0.35_wire1.8": 898.4732
+        },
+        "throughput_density_GMAC_s_mm2": 1009.4,
+        "leakage_energy_per_mac_fJ": 21.1609
+      },
+      "INT4_st_Steer": {
+        "module": "pe_tile_int4_st_steer",
+        "elapsed_s": 2.01,
+        "num_cells": 4879,
+        "chip_area_um2": 5413.1,
+        "critical_path_delay_ps": 2016.64,
+        "fmax_GHz": 0.4959,
+        "vdd_V": 1.1,
+        "dff_count": 179,
+        "comb_cell_count": 4700,
+        "area_per_mac_um2": 338.3188,
+        "comb_area_um2": 4460.82,
+        "seq_area_um2": 952.28,
+        "static_leakage_uW": 115.3755,
+        "raw_CV2_per_mac_fJ": 1419.7046,
+        "active_energy_per_mac_fJ": 279.8454,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 122.7915,
+          "alpha0.20_wire1.3": 279.8454,
+          "alpha0.35_wire1.8": 640.6264
+        },
+        "throughput_density_GMAC_s_mm2": 1465.8,
+        "leakage_energy_per_mac_fJ": 14.5419
+      }
+    }
+  }
+}

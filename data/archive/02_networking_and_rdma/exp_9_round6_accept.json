@@ -1,0 +1,5112 @@
+{
+  "experiment": "EXP-SIGCOMM-9: Round-6 Complete GPU-Native Schechter O(d^2) Decoder + Exact Joint DP/MC + Lossless F=1 Fix + Open-Loop 36L Reconciliation + 40-Prob GSM8K McNemar",
+  "complete_gpu_triton_benchmark": {
+    "bf16_saturation_verified": true,
+    "pack_1m_us": 24.18,
+    "unpack_1m_us": 21.06,
+    "unpack_coarse_1m_us": 21.5,
+    "enc_q0_8stripes_us": 42.48,
+    "enc_q1_5stripes_us": 40.11,
+    "enc_urs_12stripes_us": 45.2,
+    "size_scaling_table3": {
+      "262144": {
+        "pack_us": 8.06,
+        "unpack_us": 6.98,
+        "unpack_coarse_us": 19.42,
+        "mds_enc_us": 74.72,
+        "mds_dec_gpu_inv_us": 64.32,
+        "mds_dec_gpu_total_us": 139.1,
+        "pack_bw_gbps": 65.02,
+        "dec_bw_gbps": 1.88,
+        "bit_errors": 0
+      },
+      "1048576": {
+        "pack_us": 24.18,
+        "unpack_us": 21.06,
+        "unpack_coarse_us": 21.5,
+        "mds_enc_us": 86.34,
+        "mds_dec_gpu_inv_us": 60.72,
+        "mds_dec_gpu_total_us": 129.97,
+        "pack_bw_gbps": 86.75,
+        "dec_bw_gbps": 8.07,
+        "bit_errors": 0
+      },
+      "4194304": {
+        "pack_us": 46.66,
+        "unpack_us": 33.95,
+        "unpack_coarse_us": 33.84,
+        "mds_enc_us": 144.34,
+        "mds_dec_gpu_inv_us": 58.38,
+        "mds_dec_gpu_total_us": 131.9,
+        "pack_bw_gbps": 179.8,
+        "dec_bw_gbps": 31.8,
+        "bit_errors": 0
+      },
+      "16777216": {
+        "pack_us": 152.02,
+        "unpack_us": 96.37,
+        "unpack_coarse_us": 96.34,
+        "mds_enc_us": 422.0,
+        "mds_dec_gpu_inv_us": 59.39,
+        "mds_dec_gpu_total_us": 186.99,
+        "pack_bw_gbps": 220.73,
+        "dec_bw_gbps": 89.72,
+        "bit_errors": 0
+      }
+    },
+    "erasure_sweep_2_20": {
+      "p0": {
+        "q0_inv_gpu_us": 28.37,
+        "q0_dec_complete_gpu_us": 60.05,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 26.24,
+        "q1_dec_complete_gpu_us": 59.31,
+        "q1_decoded_stripes": "5/5",
+        "urs_inv_gpu_us": 28.74,
+        "urs_dec_complete_gpu_us": 65.44,
+        "urs_decoded_stripes": "12/12",
+        "pet_dualq_total_complete_gpu_us": 247.19,
+        "pet_coarse_total_complete_gpu_us": 148.21,
+        "urs_total_complete_gpu_us": 155.88,
+        "bit_errors": 0
+      },
+      "p1": {
+        "q0_inv_gpu_us": 28.45,
+        "q0_dec_complete_gpu_us": 62.77,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 27.02,
+        "q1_dec_complete_gpu_us": 70.05,
+        "q1_decoded_stripes": "5/5",
+        "urs_inv_gpu_us": 32.08,
+        "urs_dec_complete_gpu_us": 68.58,
+        "urs_decoded_stripes": "12/12",
+        "pet_dualq_total_complete_gpu_us": 260.65,
+        "pet_coarse_total_complete_gpu_us": 150.93,
+        "urs_total_complete_gpu_us": 159.02,
+        "bit_errors": 0
+      },
+      "p5": {
+        "q0_inv_gpu_us": 31.73,
+        "q0_dec_complete_gpu_us": 64.05,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 27.38,
+        "q1_dec_complete_gpu_us": 69.87,
+        "q1_decoded_stripes": "5/5",
+        "urs_inv_gpu_us": 31.31,
+        "urs_dec_complete_gpu_us": 69.95,
+        "urs_decoded_stripes": "12/12",
+        "pet_dualq_total_complete_gpu_us": 261.75,
+        "pet_coarse_total_complete_gpu_us": 152.21,
+        "urs_total_complete_gpu_us": 160.39,
+        "bit_errors": 0
+      },
+      "p10": {
+        "q0_inv_gpu_us": 31.22,
+        "q0_dec_complete_gpu_us": 63.22,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 27.22,
+        "q1_dec_complete_gpu_us": 67.74,
+        "q1_decoded_stripes": "2/5",
+        "urs_inv_gpu_us": 31.31,
+        "urs_dec_complete_gpu_us": 65.71,
+        "urs_decoded_stripes": "12/12",
+        "pet_dualq_total_complete_gpu_us": 258.79,
+        "pet_coarse_total_complete_gpu_us": 151.38,
+        "urs_total_complete_gpu_us": 156.15,
+        "bit_errors": 0
+      },
+      "p20": {
+        "q0_inv_gpu_us": 30.78,
+        "q0_dec_complete_gpu_us": 71.55,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 26.85,
+        "q1_dec_complete_gpu_us": 59.04,
+        "q1_decoded_stripes": "0/5",
+        "urs_inv_gpu_us": 31.47,
+        "urs_dec_complete_gpu_us": 66.38,
+        "urs_decoded_stripes": "12/12",
+        "pet_dualq_total_complete_gpu_us": 258.42,
+        "pet_coarse_total_complete_gpu_us": 159.71,
+        "urs_total_complete_gpu_us": 156.82,
+        "bit_errors": 0
+      },
+      "p35": {
+        "q0_inv_gpu_us": 31.33,
+        "q0_dec_complete_gpu_us": 61.94,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 26.96,
+        "q1_dec_complete_gpu_us": 60.66,
+        "q1_decoded_stripes": "0/5",
+        "urs_inv_gpu_us": 31.87,
+        "urs_dec_complete_gpu_us": 68.19,
+        "urs_decoded_stripes": "12/12",
+        "pet_dualq_total_complete_gpu_us": 250.42,
+        "pet_coarse_total_complete_gpu_us": 150.1,
+        "urs_total_complete_gpu_us": 158.63,
+        "bit_errors": 0
+      },
+      "p45": {
+        "q0_inv_gpu_us": 31.02,
+        "q0_dec_complete_gpu_us": 62.64,
+        "q0_decoded_stripes": "8/8",
+        "q1_inv_gpu_us": 26.26,
+        "q1_dec_complete_gpu_us": 60.86,
+        "q1_decoded_stripes": "0/5",
+        "urs_inv_gpu_us": 28.3,
+        "urs_dec_complete_gpu_us": 60.86,
+        "urs_decoded_stripes": "0/12",
+        "pet_dualq_total_complete_gpu_us": 251.34,
+        "pet_coarse_total_complete_gpu_us": 150.8,
+        "urs_total_complete_gpu_us": 151.3,
+        "bit_errors": 0
+      }
+    }
+  },
+  "exact_joint_dp_and_500k_mc": {
+    "measured_from_model": true,
+    "E0": 13697.36914,
+    "E1": 189.35629,
+    "G01": -194.36534,
+    "mc_500k_validation": {
+      "N83_K75_M5_p10": {
+        "dp_fail_pct": 43.5596,
+        "mc_fail_pct": 43.545,
+        "dp_sys_loss_pct": 6.5464,
+        "mc_sys_loss_pct": 6.5422
+      },
+      "N82_K74_M5_p10": {
+        "dp_fail_pct": 42.6816,
+        "mc_fail_pct": 42.648,
+        "dp_sys_loss_pct": 6.4693,
+        "mc_sys_loss_pct": 6.4602
+      },
+      "N94_K47_M8_p35": {
+        "dp_fail_pct": 0.5211,
+        "mc_fail_pct": 0.5174,
+        "dp_sys_loss_pct": 0.2739,
+        "mc_sys_loss_pct": 0.2718
+      },
+      "N96_K62_M12_p35": {
+        "dp_fail_pct": 42.4347,
+        "mc_fail_pct": 42.4912,
+        "dp_sys_loss_pct": 16.9219,
+        "mc_sys_loss_pct": 16.9374
+      },
+      "N75_K75_M5_p10": {
+        "dp_fail_pct": 98.3559,
+        "mc_fail_pct": 98.362,
+        "dp_sys_loss_pct": 10.0,
+        "mc_sys_loss_pct": 10.0085
+      }
+    },
+    "discrete_sweep": {
+      "p10": {
+        "Uniform (35.4%, 35.4%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 0.0,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 0.0,
+          "exact_p1_eff_loss_pct": 0.0,
+          "coupled_transport_mse": 9e-05
+        },
+        "Balanced-A (40.5%, 27.6%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 0.0912,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 0.0276,
+          "exact_p1_eff_loss_pct": 0.0276,
+          "coupled_transport_mse": 0.05345
+        },
+        "Balanced-B (45.2%, 19.2%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 4.5058,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 1.027,
+          "exact_p1_eff_loss_pct": 1.027,
+          "coupled_transport_mse": 1.94462
+        },
+        "PET-BP-Net (50.0%, 9.7%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 43.5596,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 6.5464,
+          "exact_p1_eff_loss_pct": 6.5464,
+          "coupled_transport_mse": 12.3961
+        },
+        "All-Q0 (53.2%, 0.0%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 98.3559,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 10.0,
+          "exact_p1_eff_loss_pct": 10.0,
+          "coupled_transport_mse": 18.93563
+        }
+      },
+      "p20": {
+        "Uniform (35.4%, 35.4%)": {
+          "stripe_fail_q0_pct": 0.08,
+          "stripe_fail_q1_pct": 0.08,
+          "exact_p0_sys_loss_pct": 0.03,
+          "exact_p1_raw_loss_pct": 0.03,
+          "exact_p1_eff_loss_pct": 0.06,
+          "coupled_transport_mse": 4.10742
+        },
+        "Balanced-A (40.5%, 27.6%)": {
+          "stripe_fail_q0_pct": 0.0461,
+          "stripe_fail_q1_pct": 9.1144,
+          "exact_p0_sys_loss_pct": 0.0198,
+          "exact_p1_raw_loss_pct": 2.8515,
+          "exact_p1_eff_loss_pct": 2.8707,
+          "coupled_transport_mse": 8.06923
+        },
+        "Balanced-B (45.2%, 19.2%)": {
+          "stripe_fail_q0_pct": 0.0015,
+          "stripe_fail_q1_pct": 49.6224,
+          "exact_p0_sys_loss_pct": 0.0007,
+          "exact_p1_raw_loss_pct": 12.5239,
+          "exact_p1_eff_loss_pct": 12.5246,
+          "coupled_transport_mse": 23.80872
+        },
+        "PET-BP-Net (50.0%, 9.7%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 93.2911,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 19.4661,
+          "exact_p1_eff_loss_pct": 19.4662,
+          "coupled_transport_mse": 36.86363
+        },
+        "All-Q0 (53.2%, 0.0%)": {
+          "stripe_fail_q0_pct": 0.0,
+          "stripe_fail_q1_pct": 99.9901,
+          "exact_p0_sys_loss_pct": 0.0,
+          "exact_p1_raw_loss_pct": 20.0,
+          "exact_p1_eff_loss_pct": 20.0,
+          "coupled_transport_mse": 37.87133
+        }
+      },
+      "p35": {
+        "Uniform (35.4%, 35.4%)": {
+          "stripe_fail_q0_pct": 42.4347,
+          "stripe_fail_q1_pct": 42.4347,
+          "exact_p0_sys_loss_pct": 16.9219,
+          "exact_p1_raw_loss_pct": 16.9219,
+          "exact_p1_eff_loss_pct": 30.9803,
+          "coupled_transport_mse": 2310.74066
+        },
+        "Balanced-A (40.5%, 27.6%)": {
+          "stripe_fail_q0_pct": 16.7167,
+          "stripe_fail_q1_pct": 86.152,
+          "exact_p0_sys_loss_pct": 7.4234,
+          "exact_p1_raw_loss_pct": 31.5383,
+          "exact_p1_eff_loss_pct": 36.6205,
+          "coupled_transport_mse": 1057.3
+        },
+        "Balanced-B (45.2%, 19.2%)": {
+          "stripe_fail_q0_pct": 3.8146,
+          "stripe_fail_q1_pct": 98.9103,
+          "exact_p0_sys_loss_pct": 1.84,
+          "exact_p1_raw_loss_pct": 34.8084,
+          "exact_p1_eff_loss_pct": 36.0079,
+          "coupled_transport_mse": 313.05799
+        },
+        "PET-BP-Net (50.0%, 9.7%)": {
+          "stripe_fail_q0_pct": 0.5211,
+          "stripe_fail_q1_pct": 99.9912,
+          "exact_p0_sys_loss_pct": 0.2739,
+          "exact_p1_raw_loss_pct": 34.9992,
+          "exact_p1_eff_loss_pct": 35.1772,
+          "coupled_transport_mse": 103.05705
+        },
+        "All-Q0 (53.2%, 0.0%)": {
+          "stripe_fail_q0_pct": 0.0717,
+          "stripe_fail_q1_pct": 100.0,
+          "exact_p0_sys_loss_pct": 0.0397,
+          "exact_p1_raw_loss_pct": 35.0,
+          "exact_p1_eff_loss_pct": 35.0258,
+          "coupled_transport_mse": 71.61147
+        }
+      }
+    }
+  },
+  "causal_unit_tests_and_ecn_audit": {
+    "unit_tests_passed": 7,
+    "ut6_lossless_f1_2_24_net_us": 1443.28,
+    "ecn_stability_audit": {
+      "F8": {
+        "n_trials": 20,
+        "init_agg_C": 0.5,
+        "mean_peak_agg_C": 1.14,
+        "median_settle_rtt_le_092C": 1.0,
+        "mean_q0_sw_drop_pct": 0.0,
+        "coarse_p0_ok_pct": 100.0,
+        "vic_admitted_p99_us": 31.9,
+        "vic_drop_pct": 0.0
+      },
+      "F16": {
+        "n_trials": 20,
+        "init_agg_C": 1.0,
+        "mean_peak_agg_C": 1.24,
+        "median_settle_rtt_le_092C": 5.0,
+        "mean_q0_sw_drop_pct": 0.1,
+        "coarse_p0_ok_pct": 100.0,
+        "vic_admitted_p99_us": 35.0,
+        "vic_drop_pct": 0.0
+      },
+      "F24": {
+        "n_trials": 20,
+        "init_agg_C": 1.5,
+        "mean_peak_agg_C": 1.62,
+        "median_settle_rtt_le_092C": 3.0,
+        "mean_q0_sw_drop_pct": 1.16,
+        "coarse_p0_ok_pct": 100.0,
+        "vic_admitted_p99_us": 36.3,
+        "vic_drop_pct": 1.0
+      },
+      "F32": {
+        "n_trials": 20,
+        "init_agg_C": 2.0,
+        "mean_peak_agg_C": 2.16,
+        "median_settle_rtt_le_092C": 4.0,
+        "mean_q0_sw_drop_pct": 2.77,
+        "coarse_p0_ok_pct": 100.0,
+        "vic_admitted_p99_us": 37.2,
+        "vic_drop_pct": 0.25
+      },
+      "F64": {
+        "n_trials": 5,
+        "init_agg_C": 4.0,
+        "mean_peak_agg_C": 4.0,
+        "median_settle_rtt_le_092C": 4.0,
+        "mean_q0_sw_drop_pct": 6.9,
+        "coarse_p0_ok_pct": 100.0,
+        "vic_admitted_p99_us": 46.2,
+        "vic_drop_pct": 7.0
+      },
+      "F128": {
+        "n_trials": 5,
+        "init_agg_C": 8.0,
+        "mean_peak_agg_C": 8.0,
+        "median_settle_rtt_le_092C": 5.0,
+        "mean_q0_sw_drop_pct": 21.21,
+        "coarse_p0_ok_pct": 91.72,
+        "vic_admitted_p99_us": 41.7,
+        "vic_drop_pct": 14.0
+      }
+    }
+  },
+  "tor_2MiB_scenarios": [
+    {
+      "label": "SweepA_F4_p0",
+      "params": {
+        "F": 4,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 720.3,
+          "fct_p99_ci95_us": [
+            720.2,
+            720.3
+          ],
+          "phys_delivered_L2_gbps": 97.4,
+          "wire_only_phys_L2_gbps": 97.4,
+          "bf16_equiv_usable_gbps": 93.16,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 65.0,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 65.0,
+          "vic_e2e_rto_pooled_p99_us": 66.2,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 720.3,
+          "fct_p99_ci95_us": [
+            720.1,
+            720.3
+          ],
+          "phys_delivered_L2_gbps": 97.4,
+          "wire_only_phys_L2_gbps": 97.4,
+          "bf16_equiv_usable_gbps": 93.16,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 420.5,
+          "fct_p99_ci95_us": [
+            420.5,
+            420.5
+          ],
+          "phys_delivered_L2_gbps": 84.78,
+          "wire_only_phys_L2_gbps": 84.78,
+          "bf16_equiv_usable_gbps": 159.58,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 62.6,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 62.6,
+          "vic_e2e_rto_pooled_p99_us": 66.2,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 720.4,
+          "fct_p99_ci95_us": [
+            720.4,
+            720.4
+          ],
+          "phys_delivered_L2_gbps": 97.4,
+          "wire_only_phys_L2_gbps": 97.4,
+          "bf16_equiv_usable_gbps": 93.16,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 420.5,
+          "fct_p99_ci95_us": [
+            420.4,
+            420.5
+          ],
+          "phys_delivered_L2_gbps": 84.78,
+          "wire_only_phys_L2_gbps": 84.78,
+          "bf16_equiv_usable_gbps": 159.58,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 245.3,
+          "fct_p99_ci95_us": [
+            245.2,
+            245.3
+          ],
+          "phys_delivered_L2_gbps": 73.74,
+          "wire_only_phys_L2_gbps": 73.74,
+          "bf16_equiv_usable_gbps": 273.55,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 811.9,
+          "fct_p99_ci95_us": [
+            810.9,
+            813.2
+          ],
+          "phys_delivered_L2_gbps": 86.91,
+          "wire_only_phys_L2_gbps": 86.91,
+          "bf16_equiv_usable_gbps": 83.13,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 155.9,
+          "fct_p99_us": 587.9,
+          "fct_p99_ci95_us": [
+            587.8,
+            587.9
+          ],
+          "phys_delivered_L2_gbps": 81.74,
+          "wire_only_phys_L2_gbps": 82.5,
+          "bf16_equiv_usable_gbps": 98.71,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 5.9,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 271.0,
+          "fct_p99_ci95_us": [
+            270.9,
+            271.0
+          ],
+          "phys_delivered_L2_gbps": 26.61,
+          "wire_only_phys_L2_gbps": 26.86,
+          "bf16_equiv_usable_gbps": 98.72,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 5.9,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.4
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 148.2,
+          "fct_p99_us": 373.6,
+          "fct_p99_ci95_us": [
+            373.6,
+            373.6
+          ],
+          "phys_delivered_L2_gbps": 53.26,
+          "wire_only_phys_L2_gbps": 53.75,
+          "bf16_equiv_usable_gbps": 98.71,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 4.4,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.4
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 320.6,
+          "fct_p99_ci95_us": [
+            320.6,
+            320.6
+          ],
+          "phys_delivered_L2_gbps": 35.86,
+          "wire_only_phys_L2_gbps": 36.19,
+          "bf16_equiv_usable_gbps": 98.72,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 387.4,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 735.6,
+          "fct_p99_ci95_us": [
+            735.5,
+            735.6
+          ],
+          "phys_delivered_L2_gbps": 62.68,
+          "wire_only_phys_L2_gbps": 68.51,
+          "bf16_equiv_usable_gbps": 91.14,
+          "exact8_ok_pct": 5.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 387.9,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 961.4,
+          "fct_p99_ci95_us": [
+            961.1,
+            961.6
+          ],
+          "phys_delivered_L2_gbps": 57.88,
+          "wire_only_phys_L2_gbps": 76.79,
+          "bf16_equiv_usable_gbps": 69.79,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 220.4,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.4
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 442.1,
+          "fct_p99_ci95_us": [
+            442.1,
+            442.2
+          ],
+          "phys_delivered_L2_gbps": 25.18,
+          "wire_only_phys_L2_gbps": 25.41,
+          "bf16_equiv_usable_gbps": 44.01,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 44.58,
+          "deadline_1500us_p0_ok_pct": 44.58,
+          "deadline_2000us_p0_ok_pct": 44.58,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 63.19,
+          "q0_sw_drop_pct": 63.19,
+          "max_sw_KiB": 511.7,
+          "vic_admitted_p99_us": 51.5,
+          "vic_drop_pct": 8.92,
+          "vic_e2e_rto_mean_trial_p99_us": 218.5,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepA_F8_p0",
+      "params": {
+        "F": 8,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1421.6,
+          "fct_p99_ci95_us": [
+            1421.4,
+            1421.7
+          ],
+          "phys_delivered_L2_gbps": 98.68,
+          "wire_only_phys_L2_gbps": 98.68,
+          "bf16_equiv_usable_gbps": 94.39,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 114.2,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 114.2,
+          "vic_e2e_rto_pooled_p99_us": 115.5,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1421.6,
+          "fct_p99_ci95_us": [
+            1421.4,
+            1421.8
+          ],
+          "phys_delivered_L2_gbps": 98.68,
+          "wire_only_phys_L2_gbps": 98.68,
+          "bf16_equiv_usable_gbps": 94.39,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 776.7,
+          "fct_p99_ci95_us": [
+            776.6,
+            776.9
+          ],
+          "phys_delivered_L2_gbps": 91.77,
+          "wire_only_phys_L2_gbps": 91.77,
+          "bf16_equiv_usable_gbps": 172.72,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 114.2,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 114.2,
+          "vic_e2e_rto_pooled_p99_us": 115.5,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1421.7,
+          "fct_p99_ci95_us": [
+            1421.6,
+            1421.9
+          ],
+          "phys_delivered_L2_gbps": 98.68,
+          "wire_only_phys_L2_gbps": 98.68,
+          "bf16_equiv_usable_gbps": 94.39,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 777.0,
+          "fct_p99_ci95_us": [
+            776.9,
+            777.1
+          ],
+          "phys_delivered_L2_gbps": 91.77,
+          "wire_only_phys_L2_gbps": 91.77,
+          "bf16_equiv_usable_gbps": 172.72,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 426.1,
+          "fct_p99_ci95_us": [
+            426.0,
+            426.1
+          ],
+          "phys_delivered_L2_gbps": 84.88,
+          "wire_only_phys_L2_gbps": 84.88,
+          "bf16_equiv_usable_gbps": 314.91,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1514.5,
+          "fct_p99_ci95_us": [
+            1504.1,
+            1533.5
+          ],
+          "phys_delivered_L2_gbps": 94.95,
+          "wire_only_phys_L2_gbps": 94.95,
+          "bf16_equiv_usable_gbps": 90.82,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 97.29,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 155.9,
+          "fct_p99_us": 1007.3,
+          "fct_p99_ci95_us": [
+            1007.2,
+            1007.3
+          ],
+          "phys_delivered_L2_gbps": 84.58,
+          "wire_only_phys_L2_gbps": 84.98,
+          "bf16_equiv_usable_gbps": 102.14,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.7,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 483.6,
+          "fct_p99_ci95_us": [
+            483.6,
+            483.7
+          ],
+          "phys_delivered_L2_gbps": 53.21,
+          "wire_only_phys_L2_gbps": 53.7,
+          "bf16_equiv_usable_gbps": 197.39,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 148.2,
+          "fct_p99_us": 586.3,
+          "fct_p99_ci95_us": [
+            586.2,
+            586.4
+          ],
+          "phys_delivered_L2_gbps": 84.36,
+          "wire_only_phys_L2_gbps": 84.98,
+          "bf16_equiv_usable_gbps": 156.36,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 533.3,
+          "fct_p99_ci95_us": [
+            533.2,
+            533.4
+          ],
+          "phys_delivered_L2_gbps": 67.04,
+          "wire_only_phys_L2_gbps": 67.67,
+          "bf16_equiv_usable_gbps": 197.39,
+          "exact8_ok_pct": 2.08,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 390.3,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 1164.6,
+          "fct_p99_ci95_us": [
+            1164.5,
+            1164.6
+          ],
+          "phys_delivered_L2_gbps": 75.84,
+          "wire_only_phys_L2_gbps": 99.72,
+          "bf16_equiv_usable_gbps": 115.17,
+          "exact8_ok_pct": 0.21,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 391.8,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 1404.7,
+          "fct_p99_ci95_us": [
+            1397.2,
+            1404.7
+          ],
+          "phys_delivered_L2_gbps": 71.31,
+          "wire_only_phys_L2_gbps": 90.34,
+          "bf16_equiv_usable_gbps": 98.17,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 483.7,
+          "vic_admitted_p99_us": 31.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 31.9,
+          "vic_e2e_rto_pooled_p99_us": 32.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 442.1,
+          "fct_p99_ci95_us": [
+            442.1,
+            442.1
+          ],
+          "phys_delivered_L2_gbps": 22.85,
+          "wire_only_phys_L2_gbps": 23.04,
+          "bf16_equiv_usable_gbps": 44.7,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 25.0,
+          "deadline_1500us_p0_ok_pct": 25.0,
+          "deadline_2000us_p0_ok_pct": 25.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 81.53,
+          "q0_sw_drop_pct": 81.53,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 35.0,
+          "vic_drop_pct": 14.5,
+          "vic_e2e_rto_mean_trial_p99_us": 224.5,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepA_F16_p0",
+      "params": {
+        "F": 16,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2872.3,
+          "fct_p99_ci95_us": [
+            2848.7,
+            2877.5
+          ],
+          "phys_delivered_L2_gbps": 99.34,
+          "wire_only_phys_L2_gbps": 99.34,
+          "bf16_equiv_usable_gbps": 94.55,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 212.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 212.4,
+          "vic_e2e_rto_pooled_p99_us": 214.5,
+          "excess_l2_pct": 0.5,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2893.2,
+          "fct_p99_ci95_us": [
+            2845.3,
+            2901.0
+          ],
+          "phys_delivered_L2_gbps": 99.34,
+          "wire_only_phys_L2_gbps": 99.34,
+          "bf16_equiv_usable_gbps": 94.56,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.5,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1524.6,
+          "fct_p99_ci95_us": [
+            1510.8,
+            1533.7
+          ],
+          "phys_delivered_L2_gbps": 95.74,
+          "wire_only_phys_L2_gbps": 95.74,
+          "bf16_equiv_usable_gbps": 178.51,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 72.92,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 212.0,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 212.0,
+          "vic_e2e_rto_pooled_p99_us": 214.5,
+          "excess_l2_pct": 1.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2824.9,
+          "fct_p99_ci95_us": [
+            2824.9,
+            2825.0
+          ],
+          "phys_delivered_L2_gbps": 99.34,
+          "wire_only_phys_L2_gbps": 99.34,
+          "bf16_equiv_usable_gbps": 95.02,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 4.69,
+          "deadline_2000us_p0_ok_pct": 12.6,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1490.0,
+          "fct_p99_ci95_us": [
+            1489.9,
+            1490.0
+          ],
+          "phys_delivered_L2_gbps": 95.71,
+          "wire_only_phys_L2_gbps": 95.71,
+          "bf16_equiv_usable_gbps": 180.14,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 787.8,
+          "fct_p99_ci95_us": [
+            787.6,
+            787.9
+          ],
+          "phys_delivered_L2_gbps": 91.82,
+          "wire_only_phys_L2_gbps": 91.82,
+          "bf16_equiv_usable_gbps": 340.65,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2898.2,
+          "fct_p99_ci95_us": [
+            2884.5,
+            2904.1
+          ],
+          "phys_delivered_L2_gbps": 97.54,
+          "wire_only_phys_L2_gbps": 97.54,
+          "bf16_equiv_usable_gbps": 93.29,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 155.9,
+          "fct_p99_us": 1846.1,
+          "fct_p99_ci95_us": [
+            1846.0,
+            1846.2
+          ],
+          "phys_delivered_L2_gbps": 84.81,
+          "wire_only_phys_L2_gbps": 85.01,
+          "bf16_equiv_usable_gbps": 102.42,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 14.8,
+          "vic_admitted_p99_us": 25.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.7,
+          "vic_e2e_rto_pooled_p99_us": 25.8
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 908.7,
+          "fct_p99_ci95_us": [
+            908.7,
+            908.7
+          ],
+          "phys_delivered_L2_gbps": 79.52,
+          "wire_only_phys_L2_gbps": 84.95,
+          "bf16_equiv_usable_gbps": 295.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 13.3,
+          "vic_admitted_p99_us": 25.8,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.8,
+          "vic_e2e_rto_pooled_p99_us": 26.0
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 148.2,
+          "fct_p99_us": 1011.8,
+          "fct_p99_ci95_us": [
+            1011.8,
+            1012.0
+          ],
+          "phys_delivered_L2_gbps": 84.7,
+          "wire_only_phys_L2_gbps": 85.01,
+          "bf16_equiv_usable_gbps": 156.99,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 14.8,
+          "vic_admitted_p99_us": 25.8,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.8,
+          "vic_e2e_rto_pooled_p99_us": 26.0
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 958.4,
+          "fct_p99_ci95_us": [
+            958.3,
+            958.4
+          ],
+          "phys_delivered_L2_gbps": 91.75,
+          "wire_only_phys_L2_gbps": 99.72,
+          "bf16_equiv_usable_gbps": 279.74,
+          "exact8_ok_pct": 6.15,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 396.2,
+          "vic_admitted_p99_us": 25.8,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.8,
+          "vic_e2e_rto_pooled_p99_us": 26.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 2018.9,
+          "fct_p99_ci95_us": [
+            2018.8,
+            2018.9
+          ],
+          "phys_delivered_L2_gbps": 86.04,
+          "wire_only_phys_L2_gbps": 99.86,
+          "bf16_equiv_usable_gbps": 132.89,
+          "exact8_ok_pct": 0.21,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.21,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 395.9,
+          "vic_admitted_p99_us": 25.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.9,
+          "vic_e2e_rto_pooled_p99_us": 26.0
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 2639.0,
+          "fct_p99_ci95_us": [
+            2633.5,
+            2644.2
+          ],
+          "phys_delivered_L2_gbps": 73.46,
+          "wire_only_phys_L2_gbps": 83.27,
+          "bf16_equiv_usable_gbps": 102.45,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.07,
+          "q0_sw_drop_pct": 0.07,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 35.1,
+          "vic_drop_pct": 0.08,
+          "vic_e2e_rto_mean_trial_p99_us": 37.7,
+          "vic_e2e_rto_pooled_p99_us": 35.6
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 442.2,
+          "fct_p99_ci95_us": [
+            442.1,
+            442.2
+          ],
+          "phys_delivered_L2_gbps": 11.56,
+          "wire_only_phys_L2_gbps": 11.61,
+          "bf16_equiv_usable_gbps": 12.04,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 6.67,
+          "deadline_1500us_p0_ok_pct": 6.67,
+          "deadline_2000us_p0_ok_pct": 6.67,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 90.75,
+          "q0_sw_drop_pct": 90.75,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 26.9,
+          "vic_drop_pct": 9.75,
+          "vic_e2e_rto_mean_trial_p99_us": 223.5,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepA_F32_p0",
+      "params": {
+        "F": 32,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 5954.5,
+          "fct_p99_ci95_us": [
+            5954.4,
+            5954.5
+          ],
+          "phys_delivered_L2_gbps": 99.75,
+          "wire_only_phys_L2_gbps": 99.75,
+          "bf16_equiv_usable_gbps": 90.2,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 411.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 411.5,
+          "vic_e2e_rto_pooled_p99_us": 412.6,
+          "excess_l2_pct": 5.8,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 5954.5,
+          "fct_p99_ci95_us": [
+            5954.5,
+            5954.6
+          ],
+          "phys_delivered_L2_gbps": 99.7,
+          "wire_only_phys_L2_gbps": 99.7,
+          "bf16_equiv_usable_gbps": 90.16,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 5.8,
+          "ooo_discard_pct": 0.0
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 3066.4,
+          "fct_p99_ci95_us": [
+            3066.3,
+            3066.5
+          ],
+          "phys_delivered_L2_gbps": 98.62,
+          "wire_only_phys_L2_gbps": 98.62,
+          "bf16_equiv_usable_gbps": 175.02,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 409.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 409.7,
+          "vic_e2e_rto_pooled_p99_us": 412.6,
+          "excess_l2_pct": 6.1,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 5631.1,
+          "fct_p99_ci95_us": [
+            5630.9,
+            5631.2
+          ],
+          "phys_delivered_L2_gbps": 99.67,
+          "wire_only_phys_L2_gbps": 99.67,
+          "bf16_equiv_usable_gbps": 95.33,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.1,
+          "deadline_2000us_p0_ok_pct": 0.78,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 2916.0,
+          "fct_p99_ci95_us": [
+            2916.0,
+            2916.1
+          ],
+          "phys_delivered_L2_gbps": 97.81,
+          "wire_only_phys_L2_gbps": 97.81,
+          "bf16_equiv_usable_gbps": 184.09,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 1511.1,
+          "fct_p99_ci95_us": [
+            1511.0,
+            1511.3
+          ],
+          "phys_delivered_L2_gbps": 95.74,
+          "wire_only_phys_L2_gbps": 95.74,
+          "bf16_equiv_usable_gbps": 355.17,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 80.42,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 5695.2,
+          "fct_p99_ci95_us": [
+            5688.4,
+            5704.0
+          ],
+          "phys_delivered_L2_gbps": 98.73,
+          "wire_only_phys_L2_gbps": 98.73,
+          "bf16_equiv_usable_gbps": 94.43,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 155.9,
+          "fct_p99_us": 3522.7,
+          "fct_p99_ci95_us": [
+            3522.7,
+            3522.8
+          ],
+          "phys_delivered_L2_gbps": 84.91,
+          "wire_only_phys_L2_gbps": 85.01,
+          "bf16_equiv_usable_gbps": 102.54,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 32.6,
+          "vic_admitted_p99_us": 27.0,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.0,
+          "vic_e2e_rto_pooled_p99_us": 27.1
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 1759.3,
+          "fct_p99_ci95_us": [
+            1759.3,
+            1759.3
+          ],
+          "phys_delivered_L2_gbps": 82.2,
+          "wire_only_phys_L2_gbps": 85.01,
+          "bf16_equiv_usable_gbps": 304.95,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 34.1,
+          "vic_admitted_p99_us": 27.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.5,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 148.2,
+          "fct_p99_us": 1861.8,
+          "fct_p99_ci95_us": [
+            1861.8,
+            1861.9
+          ],
+          "phys_delivered_L2_gbps": 84.86,
+          "wire_only_phys_L2_gbps": 85.02,
+          "bf16_equiv_usable_gbps": 157.28,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 32.6,
+          "vic_admitted_p99_us": 27.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.5,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1808.9,
+          "fct_p99_ci95_us": [
+            1808.9,
+            1808.9
+          ],
+          "phys_delivered_L2_gbps": 95.64,
+          "wire_only_phys_L2_gbps": 99.86,
+          "bf16_equiv_usable_gbps": 296.59,
+          "exact8_ok_pct": 13.75,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 411.2,
+          "vic_admitted_p99_us": 27.6,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.6,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 3716.2,
+          "fct_p99_ci95_us": [
+            3716.2,
+            3716.3
+          ],
+          "phys_delivered_L2_gbps": 92.4,
+          "wire_only_phys_L2_gbps": 99.93,
+          "bf16_equiv_usable_gbps": 144.41,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 417.0,
+          "vic_admitted_p99_us": 27.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.4,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 4818.1,
+          "fct_p99_ci95_us": [
+            4811.8,
+            4829.8
+          ],
+          "phys_delivered_L2_gbps": 76.99,
+          "wire_only_phys_L2_gbps": 82.29,
+          "bf16_equiv_usable_gbps": 111.67,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 2.75,
+          "q0_sw_drop_pct": 2.75,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 37.3,
+          "vic_drop_pct": 0.42,
+          "vic_e2e_rto_mean_trial_p99_us": 50.0,
+          "vic_e2e_rto_pooled_p99_us": 37.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 247.2,
+          "fct_p99_us": 442.2,
+          "fct_p99_ci95_us": [
+            442.2,
+            442.2
+          ],
+          "phys_delivered_L2_gbps": 5.81,
+          "wire_only_phys_L2_gbps": 5.82,
+          "bf16_equiv_usable_gbps": 5.67,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 3.12,
+          "deadline_1500us_p0_ok_pct": 3.12,
+          "deadline_2000us_p0_ok_pct": 3.12,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 95.37,
+          "q0_sw_drop_pct": 95.37,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.2,
+          "vic_drop_pct": 5.0,
+          "vic_e2e_rto_mean_trial_p99_us": 187.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_F8_p1",
+      "params": {
+        "F": 8,
+        "p_link": 0.01,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 40
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2483.1,
+          "fct_p99_ci95_us": [
+            2412.4,
+            2511.0
+          ],
+          "phys_delivered_L2_gbps": 97.77,
+          "wire_only_phys_L2_gbps": 97.77,
+          "bf16_equiv_usable_gbps": 61.85,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 26.25,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 172.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 172.7,
+          "vic_e2e_rto_pooled_p99_us": 203.6,
+          "excess_l2_pct": 52.3,
+          "ooo_discard_pct": 37.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2720.3,
+          "fct_p99_ci95_us": [
+            2389.4,
+            2795.4
+          ],
+          "phys_delivered_L2_gbps": 97.88,
+          "wire_only_phys_L2_gbps": 97.88,
+          "bf16_equiv_usable_gbps": 61.43,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 22.5,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 53.4,
+          "ooo_discard_pct": 37.8
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1422.3,
+          "fct_p99_ci95_us": [
+            1390.1,
+            1475.4
+          ],
+          "phys_delivered_L2_gbps": 93.46,
+          "wire_only_phys_L2_gbps": 93.46,
+          "bf16_equiv_usable_gbps": 114.37,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 169.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 169.9,
+          "vic_e2e_rto_pooled_p99_us": 198.0,
+          "excess_l2_pct": 56.4,
+          "ooo_discard_pct": 38.7
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1455.6,
+          "fct_p99_ci95_us": [
+            1446.3,
+            1461.5
+          ],
+          "phys_delivered_L2_gbps": 97.47,
+          "wire_only_phys_L2_gbps": 97.47,
+          "bf16_equiv_usable_gbps": 93.23,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 810.2,
+          "fct_p99_ci95_us": [
+            794.2,
+            811.8
+          ],
+          "phys_delivered_L2_gbps": 90.56,
+          "wire_only_phys_L2_gbps": 90.56,
+          "bf16_equiv_usable_gbps": 170.45,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 459.4,
+          "fct_p99_ci95_us": [
+            447.0,
+            462.6
+          ],
+          "phys_delivered_L2_gbps": 83.03,
+          "wire_only_phys_L2_gbps": 83.03,
+          "bf16_equiv_usable_gbps": 308.04,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2027.8,
+          "fct_p99_ci95_us": [
+            1824.1,
+            2132.8
+          ],
+          "phys_delivered_L2_gbps": 82.23,
+          "wire_only_phys_L2_gbps": 82.23,
+          "bf16_equiv_usable_gbps": 78.66,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 62.19,
+          "deadline_2000us_p0_ok_pct": 98.75,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 159.0,
+          "fct_p99_us": 1066.7,
+          "fct_p99_ci95_us": [
+            1050.6,
+            1066.7
+          ],
+          "phys_delivered_L2_gbps": 83.75,
+          "wire_only_phys_L2_gbps": 84.15,
+          "bf16_equiv_usable_gbps": 102.14,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.99,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.6,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 533.6,
+          "fct_p99_ci95_us": [
+            533.6,
+            533.6
+          ],
+          "phys_delivered_L2_gbps": 52.71,
+          "wire_only_phys_L2_gbps": 53.2,
+          "bf16_equiv_usable_gbps": 7.4,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 3.75,
+          "deadline_1500us_p0_ok_pct": 3.75,
+          "deadline_2000us_p0_ok_pct": 3.75,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 0.94,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 7.4,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 150.9,
+          "fct_p99_us": 615.6,
+          "fct_p99_ci95_us": [
+            607.5,
+            615.9
+          ],
+          "phys_delivered_L2_gbps": 83.43,
+          "wire_only_phys_L2_gbps": 84.04,
+          "bf16_equiv_usable_gbps": 156.35,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 1.1,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 533.3,
+          "fct_p99_ci95_us": [
+            533.3,
+            533.3
+          ],
+          "phys_delivered_L2_gbps": 66.38,
+          "wire_only_phys_L2_gbps": 66.99,
+          "bf16_equiv_usable_gbps": 19.12,
+          "exact8_ok_pct": 0.31,
+          "coarse_p0_ok_pct": 9.69,
+          "deadline_1500us_p0_ok_pct": 9.69,
+          "deadline_2000us_p0_ok_pct": 9.69,
+          "trial_p0_fail_u95_pct": 99.87,
+          "q0_drop_pct": 0.99,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 390.3,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 260.6,
+          "fct_p99_us": 1178.0,
+          "fct_p99_ci95_us": [
+            1178.0,
+            1178.0
+          ],
+          "phys_delivered_L2_gbps": 74.22,
+          "wire_only_phys_L2_gbps": 98.72,
+          "bf16_equiv_usable_gbps": 113.85,
+          "exact8_ok_pct": 0.31,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.98,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 391.8,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 260.6,
+          "fct_p99_us": 1418.2,
+          "fct_p99_ci95_us": [
+            1404.2,
+            1418.2
+          ],
+          "phys_delivered_L2_gbps": 70.13,
+          "wire_only_phys_L2_gbps": 89.65,
+          "bf16_equiv_usable_gbps": 97.39,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.83,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 482.3,
+          "vic_admitted_p99_us": 31.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 31.9,
+          "vic_e2e_rto_pooled_p99_us": 32.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 260.6,
+          "fct_p99_us": 455.6,
+          "fct_p99_ci95_us": [
+            455.6,
+            455.6
+          ],
+          "phys_delivered_L2_gbps": 22.62,
+          "wire_only_phys_L2_gbps": 22.81,
+          "bf16_equiv_usable_gbps": 32.4,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 18.12,
+          "deadline_1500us_p0_ok_pct": 18.12,
+          "deadline_2000us_p0_ok_pct": 18.12,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 81.74,
+          "q0_sw_drop_pct": 81.53,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 38.3,
+          "vic_drop_pct": 14.0,
+          "vic_e2e_rto_mean_trial_p99_us": 225.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_F8_p5",
+      "params": {
+        "F": 8,
+        "p_link": 0.05,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 40
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 6016.0,
+          "fct_p99_ci95_us": [
+            5664.7,
+            7090.8
+          ],
+          "phys_delivered_L2_gbps": 93.4,
+          "wire_only_phys_L2_gbps": 93.4,
+          "bf16_equiv_usable_gbps": 26.24,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 170.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 170.7,
+          "vic_e2e_rto_pooled_p99_us": 196.4,
+          "excess_l2_pct": 243.0,
+          "ooo_discard_pct": 214.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 6374.1,
+          "fct_p99_ci95_us": [
+            5463.1,
+            6469.3
+          ],
+          "phys_delivered_L2_gbps": 93.77,
+          "wire_only_phys_L2_gbps": 93.77,
+          "bf16_equiv_usable_gbps": 26.67,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 238.1,
+          "ooo_discard_pct": 209.0
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 2995.2,
+          "fct_p99_ci95_us": [
+            2923.7,
+            3020.8
+          ],
+          "phys_delivered_L2_gbps": 90.83,
+          "wire_only_phys_L2_gbps": 90.83,
+          "bf16_equiv_usable_gbps": 51.8,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 5.31,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 177.0,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 177.0,
+          "vic_e2e_rto_pooled_p99_us": 199.5,
+          "excess_l2_pct": 234.5,
+          "ooo_discard_pct": 206.5
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1538.1,
+          "fct_p99_ci95_us": [
+            1524.8,
+            1539.6
+          ],
+          "phys_delivered_L2_gbps": 93.09,
+          "wire_only_phys_L2_gbps": 93.09,
+          "bf16_equiv_usable_gbps": 89.04,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 84.38,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 899.2,
+          "fct_p99_ci95_us": [
+            866.3,
+            958.8
+          ],
+          "phys_delivered_L2_gbps": 85.11,
+          "wire_only_phys_L2_gbps": 85.11,
+          "bf16_equiv_usable_gbps": 160.2,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 482.7,
+          "fct_p99_ci95_us": [
+            474.0,
+            488.4
+          ],
+          "phys_delivered_L2_gbps": 78.41,
+          "wire_only_phys_L2_gbps": 78.41,
+          "bf16_equiv_usable_gbps": 290.9,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 3770.9,
+          "fct_p99_ci95_us": [
+            3385.0,
+            4012.9
+          ],
+          "phys_delivered_L2_gbps": 46.33,
+          "wire_only_phys_L2_gbps": 46.33,
+          "bf16_equiv_usable_gbps": 44.32,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 1.25,
+          "deadline_2000us_p0_ok_pct": 15.62,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 160.4,
+          "fct_p99_us": 1147.8,
+          "fct_p99_ci95_us": [
+            1139.9,
+            1148.2
+          ],
+          "phys_delivered_L2_gbps": 80.42,
+          "wire_only_phys_L2_gbps": 80.8,
+          "bf16_equiv_usable_gbps": 102.14,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 4.92,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.7,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 533.7,
+          "fct_p99_ci95_us": [
+            533.6,
+            533.8
+          ],
+          "phys_delivered_L2_gbps": 50.71,
+          "wire_only_phys_L2_gbps": 51.18,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 4.7,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 7.4,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 152.2,
+          "fct_p99_us": 661.5,
+          "fct_p99_ci95_us": [
+            657.7,
+            662.6
+          ],
+          "phys_delivered_L2_gbps": 79.88,
+          "wire_only_phys_L2_gbps": 80.46,
+          "bf16_equiv_usable_gbps": 156.35,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 5.31,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 533.3,
+          "fct_p99_ci95_us": [
+            533.3,
+            533.4
+          ],
+          "phys_delivered_L2_gbps": 63.56,
+          "wire_only_phys_L2_gbps": 64.15,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 5.15,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 390.3,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 261.8,
+          "fct_p99_us": 1179.1,
+          "fct_p99_ci95_us": [
+            1179.1,
+            1179.1
+          ],
+          "phys_delivered_L2_gbps": 70.92,
+          "wire_only_phys_L2_gbps": 94.42,
+          "bf16_equiv_usable_gbps": 113.74,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 5.31,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 391.8,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 261.8,
+          "fct_p99_us": 1419.4,
+          "fct_p99_ci95_us": [
+            1419.3,
+            1419.4
+          ],
+          "phys_delivered_L2_gbps": 66.93,
+          "wire_only_phys_L2_gbps": 85.7,
+          "bf16_equiv_usable_gbps": 96.9,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 4.91,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 482.2,
+          "vic_admitted_p99_us": 31.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 31.9,
+          "vic_e2e_rto_pooled_p99_us": 32.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 261.8,
+          "fct_p99_us": 456.7,
+          "fct_p99_ci95_us": [
+            456.7,
+            456.7
+          ],
+          "phys_delivered_L2_gbps": 21.63,
+          "wire_only_phys_L2_gbps": 21.82,
+          "bf16_equiv_usable_gbps": 11.73,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 6.56,
+          "deadline_1500us_p0_ok_pct": 6.56,
+          "deadline_2000us_p0_ok_pct": 6.56,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 82.49,
+          "q0_sw_drop_pct": 81.53,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 35.5,
+          "vic_drop_pct": 14.38,
+          "vic_e2e_rto_mean_trial_p99_us": 224.2,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_F8_p10",
+      "params": {
+        "F": 8,
+        "p_link": 0.1,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 11507.9,
+          "fct_p99_ci95_us": [
+            10548.1,
+            11581.1
+          ],
+          "phys_delivered_L2_gbps": 88.71,
+          "wire_only_phys_L2_gbps": 88.71,
+          "bf16_equiv_usable_gbps": 13.87,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 168.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 168.7,
+          "vic_e2e_rto_pooled_p99_us": 194.3,
+          "excess_l2_pct": 514.5,
+          "ooo_discard_pct": 487.1
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 11278.2,
+          "fct_p99_ci95_us": [
+            10972.9,
+            11486.9
+          ],
+          "phys_delivered_L2_gbps": 88.97,
+          "wire_only_phys_L2_gbps": 88.97,
+          "bf16_equiv_usable_gbps": 13.93,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 515.5,
+          "ooo_discard_pct": 488.4
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 6167.1,
+          "fct_p99_ci95_us": [
+            5771.2,
+            6223.7
+          ],
+          "phys_delivered_L2_gbps": 86.96,
+          "wire_only_phys_L2_gbps": 86.96,
+          "bf16_equiv_usable_gbps": 27.85,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 170.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 170.4,
+          "vic_e2e_rto_pooled_p99_us": 194.2,
+          "excess_l2_pct": 496.1,
+          "ooo_discard_pct": 467.5
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1674.2,
+          "fct_p99_ci95_us": [
+            1632.5,
+            1741.0
+          ],
+          "phys_delivered_L2_gbps": 87.26,
+          "wire_only_phys_L2_gbps": 87.26,
+          "bf16_equiv_usable_gbps": 83.46,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 31.88,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 934.9,
+          "fct_p99_ci95_us": [
+            908.6,
+            961.5
+          ],
+          "phys_delivered_L2_gbps": 80.54,
+          "wire_only_phys_L2_gbps": 80.54,
+          "bf16_equiv_usable_gbps": 151.59,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 581.1,
+          "fct_p99_ci95_us": [
+            520.0,
+            582.4
+          ],
+          "phys_delivered_L2_gbps": 72.82,
+          "wire_only_phys_L2_gbps": 72.82,
+          "bf16_equiv_usable_gbps": 270.14,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 5668.4,
+          "fct_p99_ci95_us": [
+            5511.0,
+            5847.2
+          ],
+          "phys_delivered_L2_gbps": 28.28,
+          "wire_only_phys_L2_gbps": 28.28,
+          "bf16_equiv_usable_gbps": 27.05,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 156.2,
+          "fct_p99_us": 1225.2,
+          "fct_p99_ci95_us": [
+            1221.5,
+            1232.8
+          ],
+          "phys_delivered_L2_gbps": 75.97,
+          "wire_only_phys_L2_gbps": 76.34,
+          "bf16_equiv_usable_gbps": 102.14,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 10.18,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.7,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 533.8,
+          "fct_p99_ci95_us": [
+            533.7,
+            534.0
+          ],
+          "phys_delivered_L2_gbps": 47.72,
+          "wire_only_phys_L2_gbps": 48.16,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 10.31,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 151.4,
+          "fct_p99_us": 716.6,
+          "fct_p99_ci95_us": [
+            702.9,
+            729.1
+          ],
+          "phys_delivered_L2_gbps": 75.83,
+          "wire_only_phys_L2_gbps": 76.39,
+          "bf16_equiv_usable_gbps": 156.35,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 10.11,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 533.4,
+          "fct_p99_ci95_us": [
+            533.3,
+            533.5
+          ],
+          "phys_delivered_L2_gbps": 60.4,
+          "wire_only_phys_L2_gbps": 60.96,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 9.89,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 390.3,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 1176.3,
+          "fct_p99_ci95_us": [
+            1176.2,
+            1176.3
+          ],
+          "phys_delivered_L2_gbps": 67.81,
+          "wire_only_phys_L2_gbps": 90.05,
+          "bf16_equiv_usable_gbps": 114.03,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 9.69,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 392.6,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 1416.5,
+          "fct_p99_ci95_us": [
+            1416.3,
+            1416.6
+          ],
+          "phys_delivered_L2_gbps": 63.7,
+          "wire_only_phys_L2_gbps": 81.26,
+          "bf16_equiv_usable_gbps": 97.37,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 9.94,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 483.7,
+          "vic_admitted_p99_us": 31.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 31.9,
+          "vic_e2e_rto_pooled_p99_us": 32.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 453.7,
+          "fct_p99_ci95_us": [
+            453.7,
+            453.8
+          ],
+          "phys_delivered_L2_gbps": 20.5,
+          "wire_only_phys_L2_gbps": 20.67,
+          "bf16_equiv_usable_gbps": 2.98,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 1.67,
+          "deadline_1500us_p0_ok_pct": 1.67,
+          "deadline_2000us_p0_ok_pct": 1.67,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 83.44,
+          "q0_sw_drop_pct": 81.54,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 37.3,
+          "vic_drop_pct": 14.17,
+          "vic_e2e_rto_mean_trial_p99_us": 225.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_F8_p20",
+      "params": {
+        "F": 8,
+        "p_link": 0.2,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 40
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 24505.1,
+          "fct_p99_ci95_us": [
+            23382.5,
+            24703.5
+          ],
+          "phys_delivered_L2_gbps": 78.66,
+          "wire_only_phys_L2_gbps": 78.66,
+          "bf16_equiv_usable_gbps": 6.02,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 170.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 170.7,
+          "vic_e2e_rto_pooled_p99_us": 189.6,
+          "excess_l2_pct": 1151.3,
+          "ooo_discard_pct": 1127.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 24361.8,
+          "fct_p99_ci95_us": [
+            23736.6,
+            24536.4
+          ],
+          "phys_delivered_L2_gbps": 78.57,
+          "wire_only_phys_L2_gbps": 78.57,
+          "bf16_equiv_usable_gbps": 6.03,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 1148.6,
+          "ooo_discard_pct": 1124.8
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 13164.5,
+          "fct_p99_ci95_us": [
+            12213.9,
+            13170.4
+          ],
+          "phys_delivered_L2_gbps": 76.52,
+          "wire_only_phys_L2_gbps": 76.52,
+          "bf16_equiv_usable_gbps": 11.76,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 167.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 167.3,
+          "vic_e2e_rto_pooled_p99_us": 192.8,
+          "excess_l2_pct": 1131.5,
+          "ooo_discard_pct": 1107.0
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 1918.7,
+          "fct_p99_ci95_us": [
+            1874.0,
+            1921.2
+          ],
+          "phys_delivered_L2_gbps": 76.31,
+          "wire_only_phys_L2_gbps": 76.31,
+          "bf16_equiv_usable_gbps": 72.99,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.62,
+          "deadline_2000us_p0_ok_pct": 99.69,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1075.7,
+          "fct_p99_ci95_us": [
+            1044.1,
+            1108.3
+          ],
+          "phys_delivered_L2_gbps": 70.91,
+          "wire_only_phys_L2_gbps": 70.91,
+          "bf16_equiv_usable_gbps": 133.48,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 668.3,
+          "fct_p99_ci95_us": [
+            625.3,
+            745.5
+          ],
+          "phys_delivered_L2_gbps": 62.32,
+          "wire_only_phys_L2_gbps": 62.32,
+          "bf16_equiv_usable_gbps": 231.19,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 11260.1,
+          "fct_p99_ci95_us": [
+            10672.3,
+            12012.8
+          ],
+          "phys_delivered_L2_gbps": 13.82,
+          "wire_only_phys_L2_gbps": 13.82,
+          "bf16_equiv_usable_gbps": 13.21,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 156.8,
+          "fct_p99_us": 1445.6,
+          "fct_p99_ci95_us": [
+            1418.7,
+            1451.0
+          ],
+          "phys_delivered_L2_gbps": 64.64,
+          "wire_only_phys_L2_gbps": 67.69,
+          "bf16_equiv_usable_gbps": 97.98,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 20.36,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.6,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 533.8,
+          "fct_p99_ci95_us": [
+            533.7,
+            533.9
+          ],
+          "phys_delivered_L2_gbps": 42.65,
+          "wire_only_phys_L2_gbps": 43.04,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 19.84,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 7.4,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 159.7,
+          "fct_p99_us": 816.1,
+          "fct_p99_ci95_us": [
+            804.7,
+            823.2
+          ],
+          "phys_delivered_L2_gbps": 67.77,
+          "wire_only_phys_L2_gbps": 68.27,
+          "bf16_equiv_usable_gbps": 156.36,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 19.67,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 533.4,
+          "fct_p99_ci95_us": [
+            533.3,
+            533.4
+          ],
+          "phys_delivered_L2_gbps": 53.6,
+          "wire_only_phys_L2_gbps": 54.1,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 19.94,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 390.3,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 258.4,
+          "fct_p99_us": 1175.9,
+          "fct_p99_ci95_us": [
+            1175.8,
+            1175.9
+          ],
+          "phys_delivered_L2_gbps": 59.94,
+          "wire_only_phys_L2_gbps": 79.58,
+          "bf16_equiv_usable_gbps": 114.06,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 20.24,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 392.6,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.7
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 258.4,
+          "fct_p99_us": 1416.0,
+          "fct_p99_ci95_us": [
+            1408.5,
+            1416.0
+          ],
+          "phys_delivered_L2_gbps": 56.7,
+          "wire_only_phys_L2_gbps": 72.42,
+          "bf16_equiv_usable_gbps": 97.29,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 7.22,
+          "q0_drop_pct": 19.75,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 482.3,
+          "vic_admitted_p99_us": 31.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 31.9,
+          "vic_e2e_rto_pooled_p99_us": 32.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 258.4,
+          "fct_p99_us": 453.4,
+          "fct_p99_ci95_us": [
+            453.4,
+            453.4
+          ],
+          "phys_delivered_L2_gbps": 18.17,
+          "wire_only_phys_L2_gbps": 18.32,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 85.36,
+          "q0_sw_drop_pct": 81.54,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 35.4,
+          "vic_drop_pct": 14.5,
+          "vic_e2e_rto_mean_trial_p99_us": 225.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_F8_p35",
+      "params": {
+        "F": 8,
+        "p_link": 0.35,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 56925.5,
+          "fct_p99_ci95_us": [
+            56274.5,
+            57177.2
+          ],
+          "phys_delivered_L2_gbps": 63.89,
+          "wire_only_phys_L2_gbps": 63.89,
+          "bf16_equiv_usable_gbps": 2.52,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 169.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 169.7,
+          "vic_e2e_rto_pooled_p99_us": 192.5,
+          "excess_l2_pct": 2326.2,
+          "ooo_discard_pct": 2307.4
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 58850.2,
+          "fct_p99_ci95_us": [
+            56478.0,
+            59296.5
+          ],
+          "phys_delivered_L2_gbps": 63.78,
+          "wire_only_phys_L2_gbps": 63.78,
+          "bf16_equiv_usable_gbps": 2.5,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 2348.4,
+          "ooo_discard_pct": 2330.2
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 29208.0,
+          "fct_p99_ci95_us": [
+            28492.0,
+            29771.8
+          ],
+          "phys_delivered_L2_gbps": 62.31,
+          "wire_only_phys_L2_gbps": 62.31,
+          "bf16_equiv_usable_gbps": 5.04,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 169.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 169.7,
+          "vic_e2e_rto_pooled_p99_us": 189.9,
+          "excess_l2_pct": 2233.3,
+          "ooo_discard_pct": 2214.6
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 2418.5,
+          "fct_p99_ci95_us": [
+            2383.0,
+            2689.2
+          ],
+          "phys_delivered_L2_gbps": 60.84,
+          "wire_only_phys_L2_gbps": 60.84,
+          "bf16_equiv_usable_gbps": 58.2,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1460.4,
+          "fct_p99_ci95_us": [
+            1346.4,
+            1510.2
+          ],
+          "phys_delivered_L2_gbps": 55.94,
+          "wire_only_phys_L2_gbps": 55.94,
+          "bf16_equiv_usable_gbps": 105.29,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 99.17,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 942.2,
+          "fct_p99_ci95_us": [
+            821.2,
+            1156.0
+          ],
+          "phys_delivered_L2_gbps": 48.8,
+          "wire_only_phys_L2_gbps": 48.8,
+          "bf16_equiv_usable_gbps": 181.05,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 22433.9,
+          "fct_p99_ci95_us": [
+            22108.0,
+            22626.7
+          ],
+          "phys_delivered_L2_gbps": 6.72,
+          "wire_only_phys_L2_gbps": 6.72,
+          "bf16_equiv_usable_gbps": 6.43,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 158.6,
+          "fct_p99_us": 1528.0,
+          "fct_p99_ci95_us": [
+            1527.9,
+            1528.1
+          ],
+          "phys_delivered_L2_gbps": 47.53,
+          "wire_only_phys_L2_gbps": 55.57,
+          "bf16_equiv_usable_gbps": 0.18,
+          "exact8_ok_pct": 0.21,
+          "coarse_p0_ok_pct": 0.21,
+          "deadline_1500us_p0_ok_pct": 0.21,
+          "deadline_2000us_p0_ok_pct": 0.21,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 34.62,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 7.2,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 533.9,
+          "fct_p99_ci95_us": [
+            533.8,
+            534.0
+          ],
+          "phys_delivered_L2_gbps": 34.85,
+          "wire_only_phys_L2_gbps": 35.17,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 34.5,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.4,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 150.1,
+          "fct_p99_us": 990.6,
+          "fct_p99_ci95_us": [
+            969.0,
+            1009.7
+          ],
+          "phys_delivered_L2_gbps": 51.06,
+          "wire_only_phys_L2_gbps": 55.56,
+          "bf16_equiv_usable_gbps": 144.1,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 99.58,
+          "deadline_1500us_p0_ok_pct": 99.58,
+          "deadline_2000us_p0_ok_pct": 99.58,
+          "trial_p0_fail_u95_pct": 10.12,
+          "q0_drop_pct": 34.63,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 8.9,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 533.4,
+          "fct_p99_ci95_us": [
+            533.4,
+            533.4
+          ],
+          "phys_delivered_L2_gbps": 43.55,
+          "wire_only_phys_L2_gbps": 43.96,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 35.23,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 390.3,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 250.4,
+          "fct_p99_us": 1167.8,
+          "fct_p99_ci95_us": [
+            1167.7,
+            1167.8
+          ],
+          "phys_delivered_L2_gbps": 49.15,
+          "wire_only_phys_L2_gbps": 64.81,
+          "bf16_equiv_usable_gbps": 114.6,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 99.79,
+          "deadline_1500us_p0_ok_pct": 99.79,
+          "deadline_2000us_p0_ok_pct": 99.79,
+          "trial_p0_fail_u95_pct": 7.66,
+          "q0_drop_pct": 35.1,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 391.8,
+          "vic_admitted_p99_us": 25.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.5,
+          "vic_e2e_rto_pooled_p99_us": 25.6
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 250.4,
+          "fct_p99_us": 1408.1,
+          "fct_p99_ci95_us": [
+            1402.1,
+            1408.4
+          ],
+          "phys_delivered_L2_gbps": 46.24,
+          "wire_only_phys_L2_gbps": 58.72,
+          "bf16_equiv_usable_gbps": 96.81,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 98.96,
+          "deadline_1500us_p0_ok_pct": 98.96,
+          "deadline_2000us_p0_ok_pct": 98.96,
+          "trial_p0_fail_u95_pct": 14.61,
+          "q0_drop_pct": 34.93,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 483.7,
+          "vic_admitted_p99_us": 31.9,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 31.9,
+          "vic_e2e_rto_pooled_p99_us": 32.8
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 250.4,
+          "fct_p99_us": 445.4,
+          "fct_p99_ci95_us": [
+            445.4,
+            445.4
+          ],
+          "phys_delivered_L2_gbps": 14.75,
+          "wire_only_phys_L2_gbps": 14.88,
+          "bf16_equiv_usable_gbps": 1.12,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.62,
+          "deadline_1500us_p0_ok_pct": 0.62,
+          "deadline_2000us_p0_ok_pct": 0.62,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 88.1,
+          "q0_sw_drop_pct": 81.53,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 36.0,
+          "vic_drop_pct": 14.25,
+          "vic_e2e_rto_mean_trial_p99_us": 224.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepC_F32_p10",
+      "params": {
+        "F": 32,
+        "p_link": 0.1,
+        "L_burst": 8.0,
+        "dynamic_stagger": false,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 59763.3,
+          "fct_p99_ci95_us": [
+            58870.1,
+            60779.3
+          ],
+          "phys_delivered_L2_gbps": 89.72,
+          "wire_only_phys_L2_gbps": 89.72,
+          "bf16_equiv_usable_gbps": 9.56,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 496.0,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 496.0,
+          "vic_e2e_rto_pooled_p99_us": 573.1,
+          "excess_l2_pct": 799.0,
+          "ooo_discard_pct": 784.6
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 60320.1,
+          "fct_p99_ci95_us": [
+            58719.8,
+            61049.2
+          ],
+          "phys_delivered_L2_gbps": 89.73,
+          "wire_only_phys_L2_gbps": 89.73,
+          "bf16_equiv_usable_gbps": 9.58,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 797.2,
+          "ooo_discard_pct": 783.3
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 31733.1,
+          "fct_p99_ci95_us": [
+            30099.1,
+            32391.5
+          ],
+          "phys_delivered_L2_gbps": 89.33,
+          "wire_only_phys_L2_gbps": 89.33,
+          "bf16_equiv_usable_gbps": 19.31,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 477.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 477.4,
+          "vic_e2e_rto_pooled_p99_us": 545.5,
+          "excess_l2_pct": 773.4,
+          "ooo_discard_pct": 759.4
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 6332.5,
+          "fct_p99_ci95_us": [
+            6311.1,
+            6373.2
+          ],
+          "phys_delivered_L2_gbps": 89.05,
+          "wire_only_phys_L2_gbps": 89.05,
+          "bf16_equiv_usable_gbps": 85.17,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 3322.7,
+          "fct_p99_ci95_us": [
+            3311.7,
+            3348.6
+          ],
+          "phys_delivered_L2_gbps": 86.98,
+          "wire_only_phys_L2_gbps": 86.98,
+          "bf16_equiv_usable_gbps": 163.72,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 1723.3,
+          "fct_p99_ci95_us": [
+            1709.9,
+            1763.0
+          ],
+          "phys_delivered_L2_gbps": 85.17,
+          "wire_only_phys_L2_gbps": 85.17,
+          "bf16_equiv_usable_gbps": 315.96,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 19.84,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 7509.6,
+          "fct_p99_ci95_us": [
+            7401.2,
+            7608.5
+          ],
+          "phys_delivered_L2_gbps": 76.46,
+          "wire_only_phys_L2_gbps": 76.46,
+          "bf16_equiv_usable_gbps": 73.13,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 156.2,
+          "fct_p99_us": 4471.0,
+          "fct_p99_ci95_us": [
+            4417.6,
+            4508.7
+          ],
+          "phys_delivered_L2_gbps": 76.37,
+          "wire_only_phys_L2_gbps": 76.47,
+          "bf16_equiv_usable_gbps": 102.54,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 10.05,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 31.7,
+          "vic_admitted_p99_us": 27.0,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.0,
+          "vic_e2e_rto_pooled_p99_us": 27.1
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 1811.3,
+          "fct_p99_ci95_us": [
+            1811.1,
+            1811.3
+          ],
+          "phys_delivered_L2_gbps": 71.9,
+          "wire_only_phys_L2_gbps": 76.49,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 10.02,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 34.1,
+          "vic_admitted_p99_us": 27.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.5,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 151.4,
+          "fct_p99_us": 2338.8,
+          "fct_p99_ci95_us": [
+            2319.4,
+            2371.8
+          ],
+          "phys_delivered_L2_gbps": 76.44,
+          "wire_only_phys_L2_gbps": 76.58,
+          "bf16_equiv_usable_gbps": 157.28,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 9.93,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 32.6,
+          "vic_admitted_p99_us": 27.5,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.5,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1810.7,
+          "fct_p99_ci95_us": [
+            1810.0,
+            1810.8
+          ],
+          "phys_delivered_L2_gbps": 86.05,
+          "wire_only_phys_L2_gbps": 89.86,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 10.02,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 411.2,
+          "vic_admitted_p99_us": 27.6,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.6,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 3727.9,
+          "fct_p99_ci95_us": [
+            3727.8,
+            3727.9
+          ],
+          "phys_delivered_L2_gbps": 82.89,
+          "wire_only_phys_L2_gbps": 89.92,
+          "bf16_equiv_usable_gbps": 143.96,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 10.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 417.0,
+          "vic_admitted_p99_us": 27.4,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 27.4,
+          "vic_e2e_rto_pooled_p99_us": 27.6
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 4846.8,
+          "fct_p99_ci95_us": [
+            4830.8,
+            4863.9
+          ],
+          "phys_delivered_L2_gbps": 68.94,
+          "wire_only_phys_L2_gbps": 73.86,
+          "bf16_equiv_usable_gbps": 111.17,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 12.54,
+          "q0_sw_drop_pct": 2.74,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 37.2,
+          "vic_drop_pct": 0.33,
+          "vic_e2e_rto_mean_trial_p99_us": 47.4,
+          "vic_e2e_rto_pooled_p99_us": 37.9
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 453.8,
+          "fct_p99_ci95_us": [
+            453.7,
+            453.8
+          ],
+          "phys_delivered_L2_gbps": 5.23,
+          "wire_only_phys_L2_gbps": 5.24,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 95.82,
+          "q0_sw_drop_pct": 95.37,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.2,
+          "vic_drop_pct": 5.0,
+          "vic_e2e_rto_mean_trial_p99_us": 187.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    },
+    {
+      "label": "SweepD_DynF8to24_p10",
+      "params": {
+        "F": 24,
+        "p_link": 0.1,
+        "L_burst": 8.0,
+        "dynamic_stagger": true,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 44212.5,
+          "fct_p99_ci95_us": [
+            43454.9,
+            44425.5
+          ],
+          "phys_delivered_L2_gbps": 89.58,
+          "wire_only_phys_L2_gbps": 89.58,
+          "bf16_equiv_usable_gbps": 9.87,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 391.7,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 391.7,
+          "vic_e2e_rto_pooled_p99_us": 460.4,
+          "excess_l2_pct": 770.5,
+          "ooo_discard_pct": 753.9
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 43884.7,
+          "fct_p99_ci95_us": [
+            42818.2,
+            44332.5
+          ],
+          "phys_delivered_L2_gbps": 89.66,
+          "wire_only_phys_L2_gbps": 89.66,
+          "bf16_equiv_usable_gbps": 10.02,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 758.2,
+          "ooo_discard_pct": 741.9
+        },
+        "RoCEv2_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 22650.2,
+          "fct_p99_ci95_us": [
+            21320.6,
+            23889.5
+          ],
+          "phys_delivered_L2_gbps": 88.99,
+          "wire_only_phys_L2_gbps": 88.99,
+          "bf16_equiv_usable_gbps": 20.27,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 256.0,
+          "vic_admitted_p99_us": 379.6,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 379.6,
+          "vic_e2e_rto_pooled_p99_us": 433.4,
+          "excess_l2_pct": 729.8,
+          "ooo_discard_pct": 713.3
+        },
+        "IRN_SelectiveARQ": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 4740.1,
+          "fct_p99_ci95_us": [
+            4721.3,
+            4751.8
+          ],
+          "phys_delivered_L2_gbps": 88.8,
+          "wire_only_phys_L2_gbps": 88.8,
+          "bf16_equiv_usable_gbps": 84.94,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Compressed_8b": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 2501.7,
+          "fct_p99_ci95_us": [
+            2476.7,
+            2510.9
+          ],
+          "phys_delivered_L2_gbps": 86.45,
+          "wire_only_phys_L2_gbps": 86.45,
+          "bf16_equiv_usable_gbps": 162.71,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.35,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "IRN_Coarse_4b": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 1287.4,
+          "fct_p99_ci95_us": [
+            1272.7,
+            1293.3
+          ],
+          "phys_delivered_L2_gbps": 83.02,
+          "wire_only_phys_L2_gbps": 83.02,
+          "bf16_equiv_usable_gbps": 307.98,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 100.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "DCTCP_SACK_RTO": {
+          "codec_used_complete_gpu_us": 0.0,
+          "fct_p99_us": 6530.4,
+          "fct_p99_ci95_us": [
+            6252.2,
+            6705.3
+          ],
+          "phys_delivered_L2_gbps": 66.53,
+          "wire_only_phys_L2_gbps": 66.53,
+          "bf16_equiv_usable_gbps": 63.64,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 0.0,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 25.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 25.3,
+          "vic_e2e_rto_pooled_p99_us": 25.3,
+          "excess_l2_pct": 0.0,
+          "ooo_discard_pct": 0.0
+        },
+        "UniformRS_Radix16_Paced": {
+          "codec_used_complete_gpu_us": 156.2,
+          "fct_p99_us": 3358.4,
+          "fct_p99_ci95_us": [
+            3334.5,
+            3382.5
+          ],
+          "phys_delivered_L2_gbps": 70.22,
+          "wire_only_phys_L2_gbps": 70.32,
+          "bf16_equiv_usable_gbps": 94.13,
+          "exact8_ok_pct": 100.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 9.92,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 20.5,
+          "vic_admitted_p99_us": 26.1,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 26.1,
+          "vic_e2e_rto_pooled_p99_us": 26.5
+        },
+        "BPNet_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 45.7,
+          "fct_p99_us": 1384.5,
+          "fct_p99_ci95_us": [
+            1384.4,
+            1384.6
+          ],
+          "phys_delivered_L2_gbps": 56.12,
+          "wire_only_phys_L2_gbps": 59.85,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 10.27,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 20.8,
+          "vic_admitted_p99_us": 26.2,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 26.2,
+          "vic_e2e_rto_pooled_p99_us": 26.4
+        },
+        "PET_CoarseOnly_Paced": {
+          "codec_used_complete_gpu_us": 151.4,
+          "fct_p99_us": 1822.0,
+          "fct_p99_ci95_us": [
+            1791.6,
+            1852.6
+          ],
+          "phys_delivered_L2_gbps": 67.19,
+          "wire_only_phys_L2_gbps": 67.34,
+          "bf16_equiv_usable_gbps": 138.33,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 100.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 9.97,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 19.3,
+          "vic_admitted_p99_us": 26.1,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 26.1,
+          "vic_e2e_rto_pooled_p99_us": 26.4
+        },
+        "BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 45.2,
+          "fct_p99_us": 1384.1,
+          "fct_p99_ci95_us": [
+            1384.0,
+            1384.2
+          ],
+          "phys_delivered_L2_gbps": 78.04,
+          "wire_only_phys_L2_gbps": 81.73,
+          "bf16_equiv_usable_gbps": 0.0,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 9.83,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 397.8,
+          "vic_admitted_p99_us": 26.2,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 26.2,
+          "vic_e2e_rto_pooled_p99_us": 26.4
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 2876.5,
+          "fct_p99_ci95_us": [
+            2876.4,
+            2876.6
+          ],
+          "phys_delivered_L2_gbps": 75.15,
+          "wire_only_phys_L2_gbps": 83.45,
+          "bf16_equiv_usable_gbps": 124.76,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 9.96,
+          "q0_sw_drop_pct": 0.0,
+          "max_sw_KiB": 405.1,
+          "vic_admitted_p99_us": 26.3,
+          "vic_drop_pct": 0.0,
+          "vic_e2e_rto_mean_trial_p99_us": 26.3,
+          "vic_e2e_rto_pooled_p99_us": 26.4
+        },
+        "PET_BPNet_DualQ_ECN": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 3231.5,
+          "fct_p99_ci95_us": [
+            3224.4,
+            3235.9
+          ],
+          "phys_delivered_L2_gbps": 70.62,
+          "wire_only_phys_L2_gbps": 77.61,
+          "bf16_equiv_usable_gbps": 112.91,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 100.0,
+          "deadline_1500us_p0_ok_pct": 0.0,
+          "deadline_2000us_p0_ok_pct": 0.0,
+          "trial_p0_fail_u95_pct": 4.87,
+          "q0_drop_pct": 12.3,
+          "q0_sw_drop_pct": 2.69,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 35.9,
+          "vic_drop_pct": 0.5,
+          "vic_e2e_rto_mean_trial_p99_us": 51.3,
+          "vic_e2e_rto_pooled_p99_us": 36.6
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "codec_used_complete_gpu_us": 258.8,
+          "fct_p99_us": 453.7,
+          "fct_p99_ci95_us": [
+            453.7,
+            453.7
+          ],
+          "phys_delivered_L2_gbps": 13.89,
+          "wire_only_phys_L2_gbps": 13.93,
+          "bf16_equiv_usable_gbps": 1.64,
+          "exact8_ok_pct": 0.0,
+          "coarse_p0_ok_pct": 0.9,
+          "deadline_1500us_p0_ok_pct": 0.9,
+          "deadline_2000us_p0_ok_pct": 0.9,
+          "trial_p0_fail_u95_pct": 100.0,
+          "q0_drop_pct": 88.94,
+          "q0_sw_drop_pct": 87.67,
+          "max_sw_KiB": 512.0,
+          "vic_admitted_p99_us": 36.4,
+          "vic_drop_pct": 9.83,
+          "vic_e2e_rto_mean_trial_p99_us": 224.0,
+          "vic_e2e_rto_pooled_p99_us": 225.0
+        }
+      }
+    }
+  ],
+  "irn_rto_sensitivity_same_seed": {
+    "rto_75us_p99_us": 2418.5,
+    "rto_200us_p99_us": 2418.5,
+    "rto_300us_p99_us": 2418.5
+  },
+  "kv_full_36layer_75MB": {
+    "clean_controls": {
+      "bf16": {
+        "ppl": 2.8974,
+        "kl": 0.0,
+        "top1_pct": 100.0
+      },
+      "radix16_8b": {
+        "ppl": 2.8958,
+        "kl": 0.00057,
+        "top1_pct": 99.17
+      },
+      "radix16_coarse_4b": {
+        "ppl": 2.897,
+        "kl": 0.02141,
+        "top1_pct": 94.92
+      },
+      "fp8_e4m3": {
+        "ppl": 2.8956,
+        "kl": 0.00076,
+        "top1_pct": 99.25
+      }
+    },
+    "full_36layer_scenarios": {
+      "K1_F8_p0": {
+        "params": {
+          "F": 8,
+          "p_link": 0.0,
+          "L_burst": 8.0,
+          "n_layers": 36,
+          "n_seeds": 10,
+          "n_migrations": 80
+        },
+        "schemes": {
+          "UniformRS_Radix16_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 46.77,
+            "early_1rtt_ack_p99_ms": 31.23,
+            "unoverlapped_codec_p99_ms": 52.23,
+            "sched_35layer_floor_ms": 45.76,
+            "ppl_mean": 2.8958,
+            "ppl_ci95": [
+              2.8958,
+              2.8958
+            ],
+            "kl_mean": 0.00057,
+            "kl_ci95": [
+              0.00057,
+              0.00057
+            ],
+            "top1_mean_pct": 99.17,
+            "top1_ci95": [
+              99.17,
+              99.17
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "UniformRS_FP8_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 46.77,
+            "early_1rtt_ack_p99_ms": 31.23,
+            "ppl_mean": 2.8956,
+            "ppl_ci95": [
+              2.8956,
+              2.8956
+            ],
+            "kl_mean": 0.00076,
+            "kl_ci95": [
+              0.00076,
+              0.00076
+            ],
+            "top1_mean_pct": 99.25,
+            "top1_ci95": [
+              99.25,
+              99.25
+            ],
+            "fp8_pkt_surv_pct": 100.0,
+            "all36_layers_intact_pct": 100.0
+          },
+          "BPNet_CoarseOnly_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.38,
+            "early_1rtt_ack_p99_ms": 15.38,
+            "unoverlapped_codec_p99_ms": 16.98,
+            "sched_35layer_floor_ms": 14.9,
+            "ppl_mean": 2.897,
+            "ppl_ci95": [
+              2.897,
+              2.897
+            ],
+            "kl_mean": 0.02141,
+            "kl_ci95": [
+              0.02141,
+              0.02141
+            ],
+            "top1_mean_pct": 94.92,
+            "top1_ci95": [
+              94.92,
+              94.92
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "PET_CoarseOnly_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.4,
+            "early_1rtt_ack_p99_ms": 16.35,
+            "unoverlapped_codec_p99_ms": 35.59,
+            "sched_35layer_floor_ms": 29.82,
+            "ppl_mean": 2.897,
+            "ppl_ci95": [
+              2.897,
+              2.897
+            ],
+            "kl_mean": 0.02141,
+            "kl_ci95": [
+              0.02141,
+              0.02141
+            ],
+            "top1_mean_pct": 94.92,
+            "top1_ci95": [
+              94.92,
+              94.92
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "BPNet_DualQ_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.43,
+            "early_1rtt_ack_p99_ms": 15.43,
+            "unoverlapped_codec_p99_ms": 17.01,
+            "sched_35layer_floor_ms": 14.9,
+            "ppl_mean": 2.8883,
+            "ppl_ci95": [
+              2.8852,
+              2.8911
+            ],
+            "kl_mean": 0.01366,
+            "kl_ci95": [
+              0.01245,
+              0.01473
+            ],
+            "top1_mean_pct": 96.06,
+            "top1_ci95": [
+              95.74,
+              96.37
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 28.18,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "PET_BPNet_DualQ_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.98,
+            "early_1rtt_ack_p99_ms": 30.98,
+            "unoverlapped_codec_p99_ms": 39.63,
+            "sched_35layer_floor_ms": 29.82,
+            "ppl_mean": 2.8895,
+            "ppl_ci95": [
+              2.8806,
+              2.8984
+            ],
+            "kl_mean": 0.00782,
+            "kl_ci95": [
+              0.00717,
+              0.00862
+            ],
+            "top1_mean_pct": 97.09,
+            "top1_ci95": [
+              96.79,
+              97.33
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 42.66,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "IRN_Coarse_4b": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 13.0,
+            "ppl_mean": 2.897,
+            "kl_mean": 0.02141,
+            "top1_mean_pct": 94.92,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0
+          },
+          "IRN_Compressed_8b": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 26.21,
+            "ppl_mean": 2.8958,
+            "kl_mean": 0.00057,
+            "top1_mean_pct": 99.17,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0
+          }
+        }
+      },
+      "K2_F8_p10": {
+        "params": {
+          "F": 8,
+          "p_link": 0.1,
+          "L_burst": 8.0,
+          "n_layers": 36,
+          "n_seeds": 10,
+          "n_migrations": 80
+        },
+        "schemes": {
+          "UniformRS_Radix16_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 47.01,
+            "early_1rtt_ack_p99_ms": 36.97,
+            "unoverlapped_codec_p99_ms": 52.48,
+            "sched_35layer_floor_ms": 45.76,
+            "ppl_mean": 2.8958,
+            "ppl_ci95": [
+              2.8958,
+              2.8958
+            ],
+            "kl_mean": 0.00057,
+            "kl_ci95": [
+              0.00057,
+              0.00057
+            ],
+            "top1_mean_pct": 99.17,
+            "top1_ci95": [
+              99.17,
+              99.17
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "UniformRS_FP8_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 47.01,
+            "early_1rtt_ack_p99_ms": 36.97,
+            "ppl_mean": 2.8956,
+            "ppl_ci95": [
+              2.8956,
+              2.8956
+            ],
+            "kl_mean": 0.00076,
+            "kl_ci95": [
+              0.00076,
+              0.00076
+            ],
+            "top1_mean_pct": 99.25,
+            "top1_ci95": [
+              99.25,
+              99.25
+            ],
+            "fp8_pkt_surv_pct": 100.0,
+            "all36_layers_intact_pct": 100.0
+          },
+          "BPNet_CoarseOnly_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.43,
+            "early_1rtt_ack_p99_ms": 15.43,
+            "unoverlapped_codec_p99_ms": 17.03,
+            "sched_35layer_floor_ms": 14.9,
+            "ppl_mean": 2.9942,
+            "ppl_ci95": [
+              2.9582,
+              3.0391
+            ],
+            "kl_mean": 0.07504,
+            "kl_ci95": [
+              0.05666,
+              0.09462
+            ],
+            "top1_mean_pct": 91.8,
+            "top1_ci95": [
+              90.6,
+              92.87
+            ],
+            "mean_36L_p0_blk_surv_pct": 90.15,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 36.0,
+            "max_affected_layers": 36
+          },
+          "PET_CoarseOnly_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.51,
+            "early_1rtt_ack_p99_ms": 19.28,
+            "unoverlapped_codec_p99_ms": 35.81,
+            "sched_35layer_floor_ms": 29.82,
+            "ppl_mean": 2.897,
+            "ppl_ci95": [
+              2.897,
+              2.897
+            ],
+            "kl_mean": 0.02141,
+            "kl_ci95": [
+              0.02141,
+              0.02141
+            ],
+            "top1_mean_pct": 94.92,
+            "top1_ci95": [
+              94.92,
+              94.92
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "BPNet_DualQ_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.43,
+            "early_1rtt_ack_p99_ms": 15.43,
+            "unoverlapped_codec_p99_ms": 17.01,
+            "sched_35layer_floor_ms": 14.9,
+            "ppl_mean": 2.9269,
+            "ppl_ci95": [
+              2.8711,
+              2.9985
+            ],
+            "kl_mean": 0.03984,
+            "kl_ci95": [
+              0.03706,
+              0.04257
+            ],
+            "top1_mean_pct": 93.81,
+            "top1_ci95": [
+              93.51,
+              94.15
+            ],
+            "mean_36L_p0_blk_surv_pct": 90.08,
+            "mean_36L_p1_blk_surv_pct": 23.9,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 36.0,
+            "max_affected_layers": 36
+          },
+          "PET_BPNet_DualQ_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.99,
+            "early_1rtt_ack_p99_ms": 30.99,
+            "unoverlapped_codec_p99_ms": 40.05,
+            "sched_35layer_floor_ms": 29.82,
+            "ppl_mean": 2.8836,
+            "ppl_ci95": [
+              2.8718,
+              2.8924
+            ],
+            "kl_mean": 0.0108,
+            "kl_ci95": [
+              0.00905,
+              0.01289
+            ],
+            "top1_mean_pct": 96.8,
+            "top1_ci95": [
+              96.57,
+              97.01
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 37.76,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "IRN_Coarse_4b": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.8,
+            "ppl_mean": 2.897,
+            "kl_mean": 0.02141,
+            "top1_mean_pct": 94.92,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0
+          },
+          "IRN_Compressed_8b": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.24,
+            "ppl_mean": 2.8958,
+            "kl_mean": 0.00057,
+            "top1_mean_pct": 99.17,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0
+          }
+        }
+      },
+      "K3_F8_p35": {
+        "params": {
+          "F": 8,
+          "p_link": 0.35,
+          "L_burst": 8.0,
+          "n_layers": 36,
+          "n_seeds": 10,
+          "n_migrations": 80
+        },
+        "schemes": {
+          "UniformRS_Radix16_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 47.29,
+            "early_1rtt_ack_p99_ms": 47.29,
+            "unoverlapped_codec_p99_ms": 52.84,
+            "sched_35layer_floor_ms": 45.76,
+            "ppl_mean": 3.0074,
+            "ppl_ci95": [
+              2.9517,
+              3.061
+            ],
+            "kl_mean": 0.05479,
+            "kl_ci95": [
+              0.04814,
+              0.06172
+            ],
+            "top1_mean_pct": 92.99,
+            "top1_ci95": [
+              92.52,
+              93.44
+            ],
+            "mean_36L_p0_blk_surv_pct": 84.17,
+            "mean_36L_p1_blk_surv_pct": 71.2,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 35.65,
+            "max_affected_layers": 36
+          },
+          "UniformRS_FP8_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 47.29,
+            "early_1rtt_ack_p99_ms": 47.29,
+            "ppl_mean": 2.9819,
+            "ppl_ci95": [
+              2.958,
+              3.0028
+            ],
+            "kl_mean": 0.05207,
+            "kl_ci95": [
+              0.04283,
+              0.06216
+            ],
+            "top1_mean_pct": 93.03,
+            "top1_ci95": [
+              92.27,
+              93.75
+            ],
+            "fp8_pkt_surv_pct": 77.69,
+            "all36_layers_intact_pct": 0.0
+          },
+          "BPNet_CoarseOnly_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.43,
+            "early_1rtt_ack_p99_ms": 15.43,
+            "unoverlapped_codec_p99_ms": 17.03,
+            "sched_35layer_floor_ms": 14.9,
+            "ppl_mean": 3.2947,
+            "ppl_ci95": [
+              3.2108,
+              3.3742
+            ],
+            "kl_mean": 0.19603,
+            "kl_ci95": [
+              0.17164,
+              0.21752
+            ],
+            "top1_mean_pct": 86.84,
+            "top1_ci95": [
+              86.1,
+              87.74
+            ],
+            "mean_36L_p0_blk_surv_pct": 64.75,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 36.0,
+            "max_affected_layers": 36
+          },
+          "PET_CoarseOnly_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.88,
+            "early_1rtt_ack_p99_ms": 27.77,
+            "unoverlapped_codec_p99_ms": 36.14,
+            "sched_35layer_floor_ms": 29.82,
+            "ppl_mean": 2.8971,
+            "ppl_ci95": [
+              2.8961,
+              2.8982
+            ],
+            "kl_mean": 0.02173,
+            "kl_ci95": [
+              0.02141,
+              0.0223
+            ],
+            "top1_mean_pct": 94.91,
+            "top1_ci95": [
+              94.85,
+              94.97
+            ],
+            "mean_36L_p0_blk_surv_pct": 99.95,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 75.0,
+            "mean_affected_layers_per_migration": 0.287,
+            "max_affected_layers": 3
+          },
+          "BPNet_DualQ_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 15.43,
+            "early_1rtt_ack_p99_ms": 15.43,
+            "unoverlapped_codec_p99_ms": 17.01,
+            "sched_35layer_floor_ms": 14.9,
+            "ppl_mean": 3.3383,
+            "ppl_ci95": [
+              3.2594,
+              3.4137
+            ],
+            "kl_mean": 0.20001,
+            "kl_ci95": [
+              0.18314,
+              0.2179
+            ],
+            "top1_mean_pct": 86.24,
+            "top1_ci95": [
+              85.55,
+              86.89
+            ],
+            "mean_36L_p0_blk_surv_pct": 64.61,
+            "mean_36L_p1_blk_surv_pct": 10.93,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 36.0,
+            "max_affected_layers": 36
+          },
+          "PET_BPNet_DualQ_Paced": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 30.99,
+            "early_1rtt_ack_p99_ms": 30.99,
+            "unoverlapped_codec_p99_ms": 39.75,
+            "sched_35layer_floor_ms": 29.82,
+            "ppl_mean": 2.8814,
+            "ppl_ci95": [
+              2.8723,
+              2.8885
+            ],
+            "kl_mean": 0.01356,
+            "kl_ci95": [
+              0.01289,
+              0.01417
+            ],
+            "top1_mean_pct": 96.06,
+            "top1_ci95": [
+              95.95,
+              96.15
+            ],
+            "mean_36L_p0_blk_surv_pct": 99.98,
+            "mean_36L_p1_blk_surv_pct": 27.5,
+            "all36_layers_p0_intact_pct": 78.8,
+            "mean_affected_layers_per_migration": 0.237,
+            "max_affected_layers": 2
+          },
+          "IRN_Coarse_4b": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 23.7,
+            "ppl_mean": 2.897,
+            "kl_mean": 0.02141,
+            "top1_mean_pct": 94.92,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0
+          },
+          "IRN_Compressed_8b": {
+            "n_migrations": 80,
+            "openloop_pipelined_p99_ms": 43.59,
+            "ppl_mean": 2.8958,
+            "kl_mean": 0.00057,
+            "top1_mean_pct": 99.17,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0
+          }
+        },
+        "paired_kl_diff_ci95": {
+          "URS_R16_minus_PET_DualQ": [
+            0.04123,
+            0.03486,
+            0.04772
+          ],
+          "PET_Coarse_minus_PET_DualQ": [
+            0.00817,
+            0.0074,
+            0.00909
+          ]
+        }
+      },
+      "K4_F16_p10": {
+        "params": {
+          "F": 16,
+          "p_link": 0.1,
+          "L_burst": 8.0,
+          "n_layers": 36,
+          "n_seeds": 10,
+          "n_migrations": 160
+        },
+        "schemes": {
+          "UniformRS_Radix16_Paced": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 93.98,
+            "early_1rtt_ack_p99_ms": 73.12,
+            "unoverlapped_codec_p99_ms": 99.44,
+            "sched_35layer_floor_ms": 91.53,
+            "ppl_mean": 2.8958,
+            "ppl_ci95": [
+              2.8958,
+              2.8958
+            ],
+            "kl_mean": 0.00057,
+            "kl_ci95": [
+              0.00057,
+              0.00057
+            ],
+            "top1_mean_pct": 99.17,
+            "top1_ci95": [
+              99.17,
+              99.17
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "UniformRS_FP8_Paced": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 93.98,
+            "early_1rtt_ack_p99_ms": 73.12,
+            "ppl_mean": 2.8956,
+            "ppl_ci95": [
+              2.8956,
+              2.8956
+            ],
+            "kl_mean": 0.00076,
+            "kl_ci95": [
+              0.00076,
+              0.00076
+            ],
+            "top1_mean_pct": 99.25,
+            "top1_ci95": [
+              99.25,
+              99.25
+            ],
+            "fp8_pkt_surv_pct": 100.0,
+            "all36_layers_intact_pct": 100.0
+          },
+          "BPNet_CoarseOnly_Paced": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 30.75,
+            "early_1rtt_ack_p99_ms": 30.75,
+            "unoverlapped_codec_p99_ms": 32.35,
+            "sched_35layer_floor_ms": 29.79,
+            "ppl_mean": 2.8984,
+            "ppl_ci95": [
+              2.8622,
+              2.9365
+            ],
+            "kl_mean": 0.04973,
+            "kl_ci95": [
+              0.0433,
+              0.05938
+            ],
+            "top1_mean_pct": 92.88,
+            "top1_ci95": [
+              92.38,
+              93.23
+            ],
+            "mean_36L_p0_blk_surv_pct": 89.96,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 36.0,
+            "max_affected_layers": 36
+          },
+          "PET_CoarseOnly_Paced": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 60.87,
+            "early_1rtt_ack_p99_ms": 37.55,
+            "unoverlapped_codec_p99_ms": 66.17,
+            "sched_35layer_floor_ms": 59.64,
+            "ppl_mean": 2.897,
+            "ppl_ci95": [
+              2.897,
+              2.897
+            ],
+            "kl_mean": 0.02141,
+            "kl_ci95": [
+              0.02141,
+              0.02141
+            ],
+            "top1_mean_pct": 94.92,
+            "top1_ci95": [
+              94.92,
+              94.92
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "BPNet_DualQ_Paced": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 30.75,
+            "early_1rtt_ack_p99_ms": 30.75,
+            "unoverlapped_codec_p99_ms": 32.34,
+            "sched_35layer_floor_ms": 29.79,
+            "ppl_mean": 2.9168,
+            "ppl_ci95": [
+              2.882,
+              2.9772
+            ],
+            "kl_mean": 0.04478,
+            "kl_ci95": [
+              0.04006,
+              0.04928
+            ],
+            "top1_mean_pct": 93.21,
+            "top1_ci95": [
+              92.57,
+              93.85
+            ],
+            "mean_36L_p0_blk_surv_pct": 90.01,
+            "mean_36L_p1_blk_surv_pct": 15.15,
+            "all36_layers_p0_intact_pct": 0.0,
+            "mean_affected_layers_per_migration": 36.0,
+            "max_affected_layers": 36
+          },
+          "PET_BPNet_DualQ_Paced": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 61.67,
+            "early_1rtt_ack_p99_ms": 61.67,
+            "unoverlapped_codec_p99_ms": 70.72,
+            "sched_35layer_floor_ms": 59.64,
+            "ppl_mean": 2.8925,
+            "ppl_ci95": [
+              2.8802,
+              2.9048
+            ],
+            "kl_mean": 0.01055,
+            "kl_ci95": [
+              0.01004,
+              0.0112
+            ],
+            "top1_mean_pct": 96.46,
+            "top1_ci95": [
+              96.34,
+              96.57
+            ],
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 34.51,
+            "all36_layers_p0_intact_pct": 100.0,
+            "mean_affected_layers_per_migration": 0.0,
+            "max_affected_layers": 0
+          },
+          "IRN_Coarse_4b": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 29.51,
+            "ppl_mean": 2.897,
+            "kl_mean": 0.02141,
+            "top1_mean_pct": 94.92,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 0.0,
+            "all36_layers_p0_intact_pct": 100.0
+          },
+          "IRN_Compressed_8b": {
+            "n_migrations": 160,
+            "openloop_pipelined_p99_ms": 58.4,
+            "ppl_mean": 2.8958,
+            "kl_mean": 0.00057,
+            "top1_mean_pct": 99.17,
+            "mean_36L_p0_blk_surv_pct": 100.0,
+            "mean_36L_p1_blk_surv_pct": 100.0,
+            "all36_layers_p0_intact_pct": 100.0
+          }
+        }
+      }
+    },
+    "gsm8k_autoregressive_K3_40prob": {
+      "n_questions": 40,
+      "max_new_tokens": 320,
+      "seed_mapping": "problem_i -> K3_network_seed_(i mod 10)",
+      "Clean_BF16": {
+        "gt_exact": 36,
+        "gt_acc_pct": 90.0,
+        "match_clean_cnt": 40,
+        "match_clean_pct": 100.0
+      },
+      "IRN_Coarse_4b": {
+        "gt_exact": 36,
+        "gt_acc_pct": 90.0,
+        "match_clean_cnt": 35,
+        "match_clean_pct": 87.5
+      },
+      "PET_BPNet_DualQ_Paced": {
+        "gt_exact": 37,
+        "gt_acc_pct": 92.5,
+        "match_clean_cnt": 36,
+        "match_clean_pct": 90.0
+      },
+      "PET_CoarseOnly_Paced": {
+        "gt_exact": 35,
+        "gt_acc_pct": 87.5,
+        "match_clean_cnt": 34,
+        "match_clean_pct": 85.0
+      },
+      "UniformRS_Radix16_Paced": {
+        "gt_exact": 33,
+        "gt_acc_pct": 82.5,
+        "match_clean_cnt": 34,
+        "match_clean_pct": 85.0
+      },
+      "UniformRS_FP8_Paced": {
+        "gt_exact": 34,
+        "gt_acc_pct": 85.0,
+        "match_clean_cnt": 35,
+        "match_clean_pct": 87.5
+      },
+      "mcnemar_paired_tests": {
+        "PET_DualQ_vs_URS_R16_gt_acc": {
+          "both_ok": 33,
+          "a_only_ok": 4,
+          "b_only_ok": 0,
+          "neither_ok": 3,
+          "exact_two_sided_p": 0.125
+        },
+        "PET_DualQ_vs_URS_R16_match_clean": {
+          "both_ok": 33,
+          "a_only_ok": 3,
+          "b_only_ok": 1,
+          "neither_ok": 3,
+          "exact_two_sided_p": 0.625
+        },
+        "PET_DualQ_vs_URS_FP8_gt_acc": {
+          "both_ok": 34,
+          "a_only_ok": 3,
+          "b_only_ok": 0,
+          "neither_ok": 3,
+          "exact_two_sided_p": 0.25
+        },
+        "PET_DualQ_vs_URS_FP8_match_clean": {
+          "both_ok": 34,
+          "a_only_ok": 2,
+          "b_only_ok": 1,
+          "neither_ok": 3,
+          "exact_two_sided_p": 1.0
+        },
+        "PET_DualQ_vs_IRN_Coarse4b_gt_acc": {
+          "both_ok": 35,
+          "a_only_ok": 2,
+          "b_only_ok": 1,
+          "neither_ok": 2,
+          "exact_two_sided_p": 1.0
+        },
+        "PET_DualQ_vs_PET_Coarse_gt_acc": {
+          "both_ok": 34,
+          "a_only_ok": 3,
+          "b_only_ok": 1,
+          "neither_ok": 2,
+          "exact_two_sided_p": 0.625
+        }
+      }
+    }
+  },
+  "elapsed_s": 4016.14
+}

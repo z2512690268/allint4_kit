@@ -1,0 +1,259 @@
+{
+  "ticket": "EXP-005M-REAL-2ADIC-ORACLE-AND-SCHED-E5M3",
+  "gpu": "NVIDIA H20",
+  "elapsed_s": 267.13,
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "model": "Llama-3.1-8B-Instruct",
+      "bf16_ppl": {
+        "heldout_gsm8k": 3.65308,
+        "heldout_bbh": 5.2898
+      },
+      "real_2adic_and_oracle_audit": {
+        "W8A8_unrot_delta8": {
+          "mode": "W8A8_unrot_delta8",
+          "bits": 8,
+          "rotation": "unrotated",
+          "sh_offset": 18,
+          "total_groups_audited": 79691776,
+          "total_outputs_audited": 1835008,
+          "sh_lt_0_groups": 205733,
+          "sh_lt_0_pct": 0.258161,
+          "e_sum_gt_m1_groups": 0,
+          "e_sum_gt_m1_pct": 0.0,
+          "valuation_fail_groups": 43826,
+          "valuation_fail_pct": 0.054994,
+          "outputs_with_zero_val_fail": 1818655,
+          "outputs_zero_val_fail_pct": 99.1088,
+          "exact_bit_match_given_zero_val_fail_pct": 100.0,
+          "outputs_with_saturation_overflow": 0,
+          "max_pos_sum": 76507759872,
+          "min_neg_sum": -76546557696,
+          "max_l1_sum": 83245658880,
+          "min_asymmetric_headroom_bits": 26.844,
+          "min_l1_headroom_bits": 26.723,
+          "max_q32_lsb_err_on_val_fail": 24.125,
+          "max_rel_err_on_val_fail": 0.0001745,
+          "sh_range_observed": [
+            -5,
+            16
+          ]
+        },
+        "W4A4_h128_delta0": {
+          "mode": "W4A4_h128_delta0",
+          "bits": 4,
+          "rotation": "h128",
+          "sh_offset": 26,
+          "total_groups_audited": 79691776,
+          "total_outputs_audited": 1835008,
+          "sh_lt_0_groups": 0,
+          "sh_lt_0_pct": 0.0,
+          "e_sum_gt_m1_groups": 0,
+          "e_sum_gt_m1_pct": 0.0,
+          "valuation_fail_groups": 0,
+          "valuation_fail_pct": 0.0,
+          "outputs_with_zero_val_fail": 1835008,
+          "outputs_zero_val_fail_pct": 100.0,
+          "exact_bit_match_given_zero_val_fail_pct": 100.0,
+          "outputs_with_saturation_overflow": 0,
+          "max_pos_sum": 75235983360,
+          "min_neg_sum": -74634493952,
+          "max_l1_sum": 80167960576,
+          "min_asymmetric_headroom_bits": 26.869,
+          "min_l1_headroom_bits": 26.778,
+          "max_q32_lsb_err_on_val_fail": 0.0,
+          "max_rel_err_on_val_fail": 0.0,
+          "sh_range_observed": [
+            4,
+            20
+          ]
+        }
+      },
+      "table5_selected_schedule_e5m3_equivalence": {
+        "Llama_H128_p10_r63": {
+          "prefix_r": 63,
+          "q_mac_pct": 13.221,
+          "fp32_gsm8k": {
+            "ppl": 3.90903,
+            "rel_delta_pct": 7.006,
+            "ci95_pct": [
+              5.862,
+              8.162
+            ]
+          },
+          "e5m3_gsm8k": {
+            "ppl": 3.90086,
+            "rel_delta_pct": 6.783,
+            "ci95_pct": [
+              5.65,
+              7.927
+            ]
+          },
+          "fp32_bbh": {
+            "ppl": 5.57586,
+            "rel_delta_pct": 5.408,
+            "ci95_pct": [
+              3.661,
+              7.184
+            ]
+          },
+          "e5m3_bbh": {
+            "ppl": 5.58634,
+            "rel_delta_pct": 5.606,
+            "ci95_pct": [
+              4.281,
+              6.947
+            ]
+          },
+          "gsm_e5m3_vs_fp32_rel_diff_pct": 0.2091,
+          "bbh_e5m3_vs_fp32_rel_diff_pct": 0.1879
+        }
+      }
+    },
+    "Qwen3-8B": {
+      "model": "Qwen3-8B",
+      "bf16_ppl": {
+        "heldout_gsm8k": 3.6936,
+        "heldout_bbh": 5.44165
+      },
+      "real_2adic_and_oracle_audit": {
+        "W8A8_unrot_delta8": {
+          "mode": "W8A8_unrot_delta8",
+          "bits": 8,
+          "rotation": "unrotated",
+          "sh_offset": 18,
+          "total_groups_audited": 84934656,
+          "total_outputs_audited": 2064384,
+          "sh_lt_0_groups": 4809,
+          "sh_lt_0_pct": 0.005662,
+          "e_sum_gt_m1_groups": 1380,
+          "e_sum_gt_m1_pct": 0.001625,
+          "valuation_fail_groups": 726,
+          "valuation_fail_pct": 0.000855,
+          "outputs_with_zero_val_fail": 2063734,
+          "outputs_zero_val_fail_pct": 99.9685,
+          "exact_bit_match_given_zero_val_fail_pct": 100.0,
+          "outputs_with_saturation_overflow": 0,
+          "max_pos_sum": 965100504064,
+          "min_neg_sum": -983738697216,
+          "max_l1_sum": 1707885596672,
+          "min_asymmetric_headroom_bits": 23.161,
+          "min_l1_headroom_bits": 22.365,
+          "max_q32_lsb_err_on_val_fail": 2.5,
+          "max_rel_err_on_val_fail": 2.872e-05,
+          "sh_range_observed": [
+            -3,
+            21
+          ]
+        },
+        "W4A4_h128_delta0": {
+          "mode": "W4A4_h128_delta0",
+          "bits": 4,
+          "rotation": "h128",
+          "sh_offset": 26,
+          "total_groups_audited": 84934656,
+          "total_outputs_audited": 2064384,
+          "sh_lt_0_groups": 0,
+          "sh_lt_0_pct": 0.0,
+          "e_sum_gt_m1_groups": 0,
+          "e_sum_gt_m1_pct": 0.0,
+          "valuation_fail_groups": 0,
+          "valuation_fail_pct": 0.0,
+          "outputs_with_zero_val_fail": 2064384,
+          "outputs_zero_val_fail_pct": 100.0,
+          "exact_bit_match_given_zero_val_fail_pct": 100.0,
+          "outputs_with_saturation_overflow": 0,
+          "max_pos_sum": 1716486406144,
+          "min_neg_sum": -1587612876800,
+          "max_l1_sum": 3079236222976,
+          "min_asymmetric_headroom_bits": 22.357,
+          "min_l1_headroom_bits": 21.514,
+          "max_q32_lsb_err_on_val_fail": 0.0,
+          "max_rel_err_on_val_fail": 0.0,
+          "sh_range_observed": [
+            5,
+            25
+          ]
+        }
+      },
+      "table5_selected_schedule_e5m3_equivalence": {
+        "Qwen_H128_p5_r15": {
+          "prefix_r": 15,
+          "q_mac_pct": 3.502,
+          "fp32_gsm8k": {
+            "ppl": 3.91074,
+            "rel_delta_pct": 5.879,
+            "ci95_pct": [
+              3.051,
+              8.785
+            ]
+          },
+          "e5m3_gsm8k": {
+            "ppl": 3.85479,
+            "rel_delta_pct": 4.364,
+            "ci95_pct": [
+              1.474,
+              7.337
+            ]
+          },
+          "fp32_bbh": {
+            "ppl": 5.85242,
+            "rel_delta_pct": 7.549,
+            "ci95_pct": [
+              5.607,
+              9.526
+            ]
+          },
+          "e5m3_bbh": {
+            "ppl": 5.83272,
+            "rel_delta_pct": 7.187,
+            "ci95_pct": [
+              5.576,
+              8.822
+            ]
+          },
+          "gsm_e5m3_vs_fp32_rel_diff_pct": 1.4307,
+          "bbh_e5m3_vs_fp32_rel_diff_pct": 0.3366
+        },
+        "Qwen_H128_p7p5_r8": {
+          "prefix_r": 8,
+          "q_mac_pct": 1.872,
+          "fp32_gsm8k": {
+            "ppl": 3.87016,
+            "rel_delta_pct": 4.78,
+            "ci95_pct": [
+              2.154,
+              7.474
+            ]
+          },
+          "e5m3_gsm8k": {
+            "ppl": 3.80551,
+            "rel_delta_pct": 3.03,
+            "ci95_pct": [
+              0.609,
+              5.509
+            ]
+          },
+          "fp32_bbh": {
+            "ppl": 5.83872,
+            "rel_delta_pct": 7.297,
+            "ci95_pct": [
+              5.113,
+              9.526
+            ]
+          },
+          "e5m3_bbh": {
+            "ppl": 5.80032,
+            "rel_delta_pct": 6.591,
+            "ci95_pct": [
+              5.171,
+              8.031
+            ]
+          },
+          "gsm_e5m3_vs_fp32_rel_diff_pct": 1.6705,
+          "bbh_e5m3_vs_fp32_rel_diff_pct": 0.6578
+        }
+      }
+    }
+  }
+}

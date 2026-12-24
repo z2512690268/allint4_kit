@@ -1,0 +1,227 @@
+{
+  "hardware": {
+    "platform": "Linux-5.4.241-1-tlinux4-0017.7-x86_64-with-glibc2.38",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8476C",
+    "simd_backend": "X86_64_AVX2"
+  },
+  "benchmarks": {
+    "Qwen3-4B_Embed_2560": {
+      "name": "Qwen3-4B_Embed_2560",
+      "N": 151736,
+      "D": 2560,
+      "metric": "cosine",
+      "n_queries": 200,
+      "rho_raw": 2.8789,
+      "rho_rot": 2.8328,
+      "crest_contraction_x": 1.016,
+      "FP32_Flat_AVX2": {
+        "qps_1t": 8.23,
+        "qps_16t": 65.21,
+        "p50_ms_1t": 118.748,
+        "p99_ms_1t": 141.69,
+        "bytes_scanned": 1553776640,
+        "ram_mb": 1481.8
+      },
+      "BitPlane_H128_Exact": {
+        "recall_at_10": 0.98,
+        "false_drops": 40,
+        "build_sec": 3.45,
+        "qps_1t": 23.58,
+        "qps_16t": 310.84,
+        "speedup_1t_vs_fp32": 2.87,
+        "speedup_16t_vs_fp32": 4.77,
+        "p50_ms_1t": 38.995,
+        "p99_ms_1t": 97.081,
+        "stage1_prune_pct": 96.164,
+        "stage2_surv_pct": 3.8355,
+        "stage3_surv_pct": 0.4977,
+        "mean_fp32_fallbacks": 45.705,
+        "bytes_scanned": 217775394.4,
+        "io_reduction_vs_fp32": 7.135,
+        "ram_plane0_mb": 199.12,
+        "ram_full_3plane_mb": 573.04
+      },
+      "BitPlane_Plane0_Approx": {
+        "recall_at_10": 0.9025,
+        "qps_1t": 44.47
+      },
+      "BitPlane_Unrotated_Exact": {
+        "recall_at_10": 0.985,
+        "qps_1t": 22.25,
+        "stage1_prune_pct": 95.402,
+        "stage2_surv_pct": 4.5982,
+        "bytes_scanned": 219746051.6,
+        "survivor_reduction_from_H128_x": 1.2
+      },
+      "tiering": {
+        "zero_copy_us": 2.235,
+        "monolithic_reencode_us": 1347303.65,
+        "speedup_x": 602820.4
+      }
+    },
+    "Qwen3-4B_GSM8K_HiddenStates_2560": {
+      "name": "Qwen3-4B_GSM8K_HiddenStates_2560",
+      "N": 19800,
+      "D": 2560,
+      "metric": "cosine",
+      "n_queries": 200,
+      "rho_raw": 3.4261,
+      "rho_rot": 2.7865,
+      "crest_contraction_x": 1.23,
+      "FP32_Flat_AVX2": {
+        "qps_1t": 64.87,
+        "qps_16t": 562.6,
+        "p50_ms_1t": 14.55,
+        "p99_ms_1t": 20.188,
+        "bytes_scanned": 202752000,
+        "ram_mb": 193.36
+      },
+      "BitPlane_H128_Exact": {
+        "recall_at_10": 1.0,
+        "false_drops": 0,
+        "build_sec": 0.57,
+        "qps_1t": 236.58,
+        "qps_16t": 2507.57,
+        "speedup_1t_vs_fp32": 3.65,
+        "speedup_16t_vs_fp32": 4.46,
+        "p50_ms_1t": 3.429,
+        "p99_ms_1t": 16.785,
+        "stage1_prune_pct": 95.986,
+        "stage2_surv_pct": 4.0144,
+        "stage3_surv_pct": 0.4763,
+        "mean_fp32_fallbacks": 0.455,
+        "bytes_scanned": 28407747.3,
+        "io_reduction_vs_fp32": 7.137,
+        "ram_plane0_mb": 25.98,
+        "ram_full_3plane_mb": 74.78
+      },
+      "BitPlane_Plane0_Approx": {
+        "recall_at_10": 0.959,
+        "qps_1t": 564.96
+      },
+      "BitPlane_Unrotated_Exact": {
+        "recall_at_10": 1.0,
+        "qps_1t": 32.63,
+        "stage1_prune_pct": 53.276,
+        "stage2_surv_pct": 46.7235,
+        "bytes_scanned": 39436428.3,
+        "survivor_reduction_from_H128_x": 11.64
+      },
+      "tiering": {
+        "zero_copy_us": 1.431,
+        "monolithic_reencode_us": 143867.8,
+        "speedup_x": 100536.6
+      }
+    },
+    "Llama-3.1-8B_Embed_4096": {
+      "name": "Llama-3.1-8B_Embed_4096",
+      "N": 128056,
+      "D": 4096,
+      "metric": "cosine",
+      "n_queries": 200,
+      "rho_raw": 2.849,
+      "rho_rot": 2.8356,
+      "crest_contraction_x": 1.005,
+      "FP32_Flat_AVX2": {
+        "qps_1t": 5.97,
+        "qps_16t": 55.25,
+        "p50_ms_1t": 162.516,
+        "p99_ms_1t": 228.332,
+        "bytes_scanned": 2098069504,
+        "ram_mb": 2000.88
+      },
+      "BitPlane_H128_Exact": {
+        "recall_at_10": 1.0,
+        "false_drops": 0,
+        "build_sec": 4.53,
+        "qps_1t": 2.71,
+        "qps_16t": 39.35,
+        "speedup_1t_vs_fp32": 0.45,
+        "speedup_16t_vs_fp32": 0.71,
+        "p50_ms_1t": 386.876,
+        "p99_ms_1t": 728.334,
+        "stage1_prune_pct": 44.338,
+        "stage2_surv_pct": 55.6622,
+        "stage3_surv_pct": 0.1328,
+        "mean_fp32_fallbacks": 0.585,
+        "bytes_scanned": 428178000.9,
+        "io_reduction_vs_fp32": 4.9,
+        "ram_plane0_mb": 267.7,
+        "ram_full_3plane_mb": 770.84
+      },
+      "BitPlane_Plane0_Approx": {
+        "recall_at_10": 0.968,
+        "qps_1t": 31.35
+      },
+      "BitPlane_Unrotated_Exact": {
+        "recall_at_10": 1.0,
+        "qps_1t": 2.73,
+        "stage1_prune_pct": 43.766,
+        "stage2_surv_pct": 56.2339,
+        "bytes_scanned": 429690952.2,
+        "survivor_reduction_from_H128_x": 1.01
+      },
+      "tiering": {
+        "zero_copy_us": 2.142,
+        "monolithic_reencode_us": 1566390.56,
+        "speedup_x": 731274.8
+      }
+    },
+    "LLM_Anisotropic_500Kx1536": {
+      "name": "LLM_Anisotropic_500Kx1536",
+      "N": 499900,
+      "D": 1536,
+      "metric": "cosine",
+      "n_queries": 100,
+      "rho_raw": 5.9952,
+      "rho_rot": 2.5536,
+      "crest_contraction_x": 2.348,
+      "FP32_Flat_AVX2": {
+        "qps_1t": 4.06,
+        "qps_16t": 34.8,
+        "p50_ms_1t": 242.861,
+        "p99_ms_1t": 336.613,
+        "bytes_scanned": 3071385600,
+        "ram_mb": 2929.1
+      },
+      "BitPlane_H128_Exact": {
+        "recall_at_10": 1.0,
+        "false_drops": 0,
+        "build_sec": 6.87,
+        "qps_1t": 20.66,
+        "qps_16t": 196.16,
+        "speedup_1t_vs_fp32": 5.09,
+        "speedup_16t_vs_fp32": 5.64,
+        "p50_ms_1t": 47.66,
+        "p99_ms_1t": 54.048,
+        "stage1_prune_pct": 99.827,
+        "stage2_surv_pct": 0.1731,
+        "stage3_surv_pct": 0.0264,
+        "mean_fp32_fallbacks": 1.26,
+        "bytes_scanned": 416709739.6,
+        "io_reduction_vs_fp32": 7.371,
+        "ram_plane0_mb": 396.65,
+        "ram_full_3plane_mb": 1140.37
+      },
+      "BitPlane_Plane0_Approx": {
+        "recall_at_10": 0.906,
+        "qps_1t": 22.17
+      },
+      "BitPlane_Unrotated_Exact": {
+        "recall_at_10": 1.0,
+        "qps_1t": 18.41,
+        "stage1_prune_pct": 99.472,
+        "stage2_surv_pct": 0.5283,
+        "bytes_scanned": 418170790.0,
+        "survivor_reduction_from_H128_x": 3.05
+      },
+      "tiering": {
+        "zero_copy_us": 5.27,
+        "monolithic_reencode_us": 2215172.25,
+        "speedup_x": 420336.3
+      }
+    }
+  },
+  "total_elapsed_sec": 403.01
+}

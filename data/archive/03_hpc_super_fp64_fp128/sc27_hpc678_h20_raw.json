@@ -1,0 +1,148 @@
+{
+  "experiment": "Exp-G3 H20 Hardware Gap-Closure (HPC-6 Quad-FP128 S=29 + HPC-7 1M FSM Prefix Scan + HPC-8 Bit-Plane HBM BW)",
+  "gpu": "NVIDIA H20",
+  "hpc6_quad_fp128_s29": {
+    "N": 1024,
+    "kappa_ill_conditioned": 1.0551385846943282e+23,
+    "exact_oracle_str": "2.9101484881150000000000273261556710580000E+5",
+    "fp64_val": 343597383680.0,
+    "fp64_rel_err": 1180685.7762358047,
+    "fp64_splitk8_drift": 309237645312.0,
+    "sweep_ill_conditioned": [
+      {
+        "S_slices": 6,
+        "mantissa_bits": 24,
+        "rel_err_vs_true_dot": 1.0,
+        "rel_err_vs_input_scale": 9.477428031785022e-24,
+        "split_k8_drift": 0.0,
+        "split_k16_drift": 0.0,
+        "bit_exact_split_k": true,
+        "gpu_ms": 22.451
+      },
+      {
+        "S_slices": 14,
+        "mantissa_bits": 56,
+        "rel_err_vs_true_dot": 1.0,
+        "rel_err_vs_input_scale": 9.477428031785022e-24,
+        "split_k8_drift": 0.0,
+        "split_k16_drift": 0.0,
+        "bit_exact_split_k": true,
+        "gpu_ms": 0.549
+      },
+      {
+        "S_slices": 22,
+        "mantissa_bits": 88,
+        "rel_err_vs_true_dot": 7.844577933762469e-05,
+        "rel_err_vs_input_scale": 7.434642280696265e-28,
+        "split_k8_drift": 0.0,
+        "split_k16_drift": 0.0,
+        "bit_exact_split_k": true,
+        "gpu_ms": 0.268
+      },
+      {
+        "S_slices": 29,
+        "mantissa_bits": 116,
+        "rel_err_vs_true_dot": 3.7928947585760625e-13,
+        "rel_err_vs_input_scale": 3.594688710653926e-36,
+        "split_k8_drift": 0.0,
+        "split_k16_drift": 0.0,
+        "bit_exact_split_k": true,
+        "gpu_ms": 0.311
+      },
+      {
+        "S_slices": 32,
+        "mantissa_bits": 128,
+        "rel_err_vs_true_dot": 3.959390797639369e-17,
+        "rel_err_vs_input_scale": 3.752484133433902e-40,
+        "split_k8_drift": 0.0,
+        "split_k16_drift": 0.0,
+        "bit_exact_split_k": true,
+        "gpu_ms": 0.431
+      }
+    ],
+    "well_conditioned_S29_116bit": {
+      "S_slices": 29,
+      "mantissa_bits": 116,
+      "ieee_fp128_mantissa_bits": 113,
+      "rel_err_vs_decimal80": 3.793138899782273e-36,
+      "bit_exact_splitK8": true
+    }
+  },
+  "hpc7_1m_fsm_prefix_scan": {
+    "L_tokens": 1048576,
+    "num_states": 8,
+    "parallel_depth_log2L": 20,
+    "cpu_c_O3_serial_ms": 1.7643,
+    "gpu_cuda_blelloch_scan_ms": 0.24188,
+    "gpu_cuda_speedup_vs_c_O3_x": 7.29,
+    "gpu_pytorch_8x8_matmul_scan_ms": 61.3601,
+    "gpu_pytorch_speedup_vs_c_O3_x": 0.03,
+    "all_1M_states_exact_match_cuda": true,
+    "all_1M_states_exact_match_pytorch": true,
+    "final_state": 4
+  },
+  "hpc8_bitplane_hbm_bandwidth": {
+    "matrix_shape": "8192x8192",
+    "l2_defeat_copies": 8,
+    "interleaved_8b": {
+      "layout": "interleaved_8b",
+      "matrix_shape": "8192x8192",
+      "bytes_moved_MiB": 64.0,
+      "latency_ms": 0.027861,
+      "achieved_hbm_GBs": 2408.74
+    },
+    "bitplane_first_sweep": [
+      {
+        "plane1_fetch_frac_p": 0.0,
+        "effective_bits_per_weight": 4.0,
+        "bytes_moved_MiB": 32.0,
+        "latency_ms": 0.017718,
+        "achieved_hbm_GBs": 1893.85,
+        "measured_speedup_vs_interleaved_x": 1.573,
+        "theoretical_bandwidth_speedup_x": 2.0,
+        "efficiency_vs_ideal_pct": 78.62
+      },
+      {
+        "plane1_fetch_frac_p": 0.125,
+        "effective_bits_per_weight": 4.5,
+        "bytes_moved_MiB": 36.0,
+        "latency_ms": 0.018905,
+        "achieved_hbm_GBs": 1996.78,
+        "measured_speedup_vs_interleaved_x": 1.474,
+        "theoretical_bandwidth_speedup_x": 1.778,
+        "efficiency_vs_ideal_pct": 82.9
+      },
+      {
+        "plane1_fetch_frac_p": 0.25,
+        "effective_bits_per_weight": 5.0,
+        "bytes_moved_MiB": 40.0,
+        "latency_ms": 0.020088,
+        "achieved_hbm_GBs": 2087.99,
+        "measured_speedup_vs_interleaved_x": 1.387,
+        "theoretical_bandwidth_speedup_x": 1.6,
+        "efficiency_vs_ideal_pct": 86.68
+      },
+      {
+        "plane1_fetch_frac_p": 0.5,
+        "effective_bits_per_weight": 6.0,
+        "bytes_moved_MiB": 48.0,
+        "latency_ms": 0.02217,
+        "achieved_hbm_GBs": 2270.26,
+        "measured_speedup_vs_interleaved_x": 1.257,
+        "theoretical_bandwidth_speedup_x": 1.333,
+        "efficiency_vs_ideal_pct": 94.25
+      },
+      {
+        "plane1_fetch_frac_p": 1.0,
+        "effective_bits_per_weight": 8.0,
+        "bytes_moved_MiB": 64.0,
+        "latency_ms": 0.027239,
+        "achieved_hbm_GBs": 2463.72,
+        "measured_speedup_vs_interleaved_x": 1.023,
+        "theoretical_bandwidth_speedup_x": 1.0,
+        "efficiency_vs_ideal_pct": 102.28
+      }
+    ]
+  },
+  "total_elapsed_s": 6.6
+}

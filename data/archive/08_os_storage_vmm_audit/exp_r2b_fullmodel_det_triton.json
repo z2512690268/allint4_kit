@@ -1,0 +1,254 @@
+{
+  "experiment": "EXP-OSDI-R2B_fullmodel_det_and_triton_tc_baseline",
+  "device": "NVIDIA H20",
+  "competitive_kernel_bench": [
+    {
+      "M": 1,
+      "N": 4096,
+      "K": 4096,
+      "cublas_bf16_us": 13.29,
+      "triton_tc_batch_inv_bf16_us": 27.23,
+      "triton_bi_vs_cublas_ratio": 2.049,
+      "fast_t1_us": 91.73,
+      "q32_t1_us": 101.62,
+      "q32_tax_t1_pct": 10.78,
+      "fast_t2_us": 117.56,
+      "q32_t2_us": 119.78,
+      "q32_tax_t2_pct": 1.89,
+      "fast_t3_us": 104.08,
+      "q32_t3_us": 119.78,
+      "q32_tax_t3_pct": 15.09,
+      "overflow_count": 0
+    },
+    {
+      "M": 8,
+      "N": 4096,
+      "K": 4096,
+      "cublas_bf16_us": 13.74,
+      "triton_tc_batch_inv_bf16_us": 26.28,
+      "triton_bi_vs_cublas_ratio": 1.913,
+      "fast_t1_us": 108.95,
+      "q32_t1_us": 118.31,
+      "q32_tax_t1_pct": 8.59,
+      "fast_t2_us": 150.24,
+      "q32_t2_us": 158.12,
+      "q32_tax_t2_pct": 5.25,
+      "fast_t3_us": 175.41,
+      "q32_t3_us": 188.84,
+      "q32_tax_t3_pct": 7.65,
+      "overflow_count": 0
+    },
+    {
+      "M": 32,
+      "N": 4096,
+      "K": 4096,
+      "cublas_bf16_us": 13.1,
+      "triton_tc_batch_inv_bf16_us": 26.81,
+      "triton_bi_vs_cublas_ratio": 2.047,
+      "fast_t1_us": 304.46,
+      "q32_t1_us": 334.47,
+      "q32_tax_t1_pct": 9.86,
+      "fast_t2_us": 430.91,
+      "q32_t2_us": 455.93,
+      "q32_tax_t2_pct": 5.81,
+      "fast_t3_us": 519.02,
+      "q32_t3_us": 552.68,
+      "q32_tax_t3_pct": 6.49,
+      "overflow_count": 0
+    },
+    {
+      "M": 64,
+      "N": 4096,
+      "K": 4096,
+      "cublas_bf16_us": 25.71,
+      "triton_tc_batch_inv_bf16_us": 39.36,
+      "triton_bi_vs_cublas_ratio": 1.531,
+      "fast_t1_us": 549.64,
+      "q32_t1_us": 602.68,
+      "q32_tax_t1_pct": 9.65,
+      "fast_t2_us": 785.64,
+      "q32_t2_us": 832.4,
+      "q32_tax_t2_pct": 5.95,
+      "fast_t3_us": 969.82,
+      "q32_t3_us": 1023.39,
+      "q32_tax_t3_pct": 5.52,
+      "overflow_count": 0
+    },
+    {
+      "M": 1,
+      "N": 14336,
+      "K": 4096,
+      "cublas_bf16_us": 38.27,
+      "triton_tc_batch_inv_bf16_us": 56.68,
+      "triton_bi_vs_cublas_ratio": 1.481,
+      "fast_t1_us": 95.29,
+      "q32_t1_us": 105.52,
+      "q32_tax_t1_pct": 10.73,
+      "fast_t2_us": 241.53,
+      "q32_t2_us": 247.03,
+      "q32_tax_t2_pct": 2.28,
+      "fast_t3_us": 238.93,
+      "q32_t3_us": 255.27,
+      "q32_tax_t3_pct": 6.84,
+      "overflow_count": 0
+    },
+    {
+      "M": 8,
+      "N": 14336,
+      "K": 4096,
+      "cublas_bf16_us": 39.14,
+      "triton_tc_batch_inv_bf16_us": 57.24,
+      "triton_bi_vs_cublas_ratio": 1.462,
+      "fast_t1_us": 274.5,
+      "q32_t1_us": 300.48,
+      "q32_tax_t1_pct": 9.47,
+      "fast_t2_us": 443.06,
+      "q32_t2_us": 458.39,
+      "q32_tax_t2_pct": 3.46,
+      "fast_t3_us": 485.0,
+      "q32_t3_us": 516.71,
+      "q32_tax_t3_pct": 6.54,
+      "overflow_count": 0
+    },
+    {
+      "M": 32,
+      "N": 14336,
+      "K": 4096,
+      "cublas_bf16_us": 42.83,
+      "triton_tc_batch_inv_bf16_us": 57.14,
+      "triton_bi_vs_cublas_ratio": 1.334,
+      "fast_t1_us": 917.96,
+      "q32_t1_us": 1018.66,
+      "q32_tax_t1_pct": 10.97,
+      "fast_t2_us": 1384.31,
+      "q32_t2_us": 1466.4,
+      "q32_tax_t2_pct": 5.93,
+      "fast_t3_us": 1738.07,
+      "q32_t3_us": 1821.34,
+      "q32_tax_t3_pct": 4.79,
+      "overflow_count": 0
+    },
+    {
+      "M": 64,
+      "N": 14336,
+      "K": 4096,
+      "cublas_bf16_us": 62.35,
+      "triton_tc_batch_inv_bf16_us": 101.44,
+      "triton_bi_vs_cublas_ratio": 1.627,
+      "fast_t1_us": 1792.62,
+      "q32_t1_us": 1971.25,
+      "q32_tax_t1_pct": 9.96,
+      "fast_t2_us": 2648.34,
+      "q32_t2_us": 2805.5,
+      "q32_tax_t2_pct": 5.93,
+      "fast_t3_us": 3333.91,
+      "q32_t3_us": 3490.9,
+      "q32_tax_t3_pct": 4.71,
+      "overflow_count": 0
+    }
+  ],
+  "full36_q32_e2e_and_reload": {
+    "model": "Qwen3-4B-Instruct-2507",
+    "n_layers": 36,
+    "n_q32_linear_modules": 252,
+    "empirical_max_ex_ew_plus_log2G": 6.2479,
+    "theorem1_headroom_bits": 9.7521,
+    "cumulative_overflow_count": 0,
+    "greedy_b1_vs_b32_64tok": [
+      {
+        "prompt_idx": 0,
+        "tokens": 64,
+        "divergent_tokens": 28,
+        "first_divergent_step": 36,
+        "exact_match": false
+      },
+      {
+        "prompt_idx": 1,
+        "tokens": 64,
+        "divergent_tokens": 0,
+        "first_divergent_step": -1,
+        "exact_match": true
+      },
+      {
+        "prompt_idx": 2,
+        "tokens": 64,
+        "divergent_tokens": 0,
+        "first_divergent_step": -1,
+        "exact_match": true
+      },
+      {
+        "prompt_idx": 3,
+        "tokens": 64,
+        "divergent_tokens": 0,
+        "first_divergent_step": -1,
+        "exact_match": true
+      }
+    ],
+    "greedy_exact_prompts": 3,
+    "whole_model_evict_reload": {
+      "evicted_bytes": 1816657920,
+      "evicted_gib": 1.6919,
+      "output_bytes_total": 5773568,
+      "byte_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "hmac_receipt_verified": true,
+      "receipt_digest": "be1cce8ee97bba71"
+    }
+  },
+  "tp1_2_4_triton_tc_vs_q32_v2": {
+    "triton_tc_bi": {
+      "output_total_bytes": 655360,
+      "tp1_sha": "2680b3a63e1f5551",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 3.1948089599609375e-05,
+          "byte_mismatches": 231036,
+          "mismatch_pct": 35.253,
+          "sha256_identical": false
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 4.124641418457031e-05,
+          "byte_mismatches": 243149,
+          "mismatch_pct": 37.102,
+          "sha256_identical": false
+        }
+      }
+    },
+    "q32_v2_t2": {
+      "output_total_bytes": 1310720,
+      "tp1_sha": "a2b74620b93bf7ce",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "mismatch_pct": 0.0,
+          "sha256_identical": true
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "mismatch_pct": 0.0,
+          "sha256_identical": true
+        }
+      }
+    },
+    "q32_v2_t3": {
+      "output_total_bytes": 1310720,
+      "tp1_sha": "8d12fe20b19e46cd",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "mismatch_pct": 0.0,
+          "sha256_identical": true
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "mismatch_pct": 0.0,
+          "sha256_identical": true
+        }
+      }
+    }
+  }
+}

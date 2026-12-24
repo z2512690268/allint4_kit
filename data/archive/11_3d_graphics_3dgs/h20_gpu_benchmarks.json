@@ -1,0 +1,202 @@
+{
+  "hardware": {
+    "gpu_name": "NVIDIA H20",
+    "cuda_version": "12.9",
+    "torch_version": "2.13.0+cu129",
+    "host": "nvidia-h20-node"
+  },
+  "scaling_1m_2m_gpu": [
+    {
+      "num_gaussians": 65536,
+      "num_blocks": 512,
+      "fp32_mb": 15.466496,
+      "fp16_mb": 7.733248,
+      "plane0_mb": 2.071552,
+      "plane0_cuda_allocated_mb": 2.054144,
+      "plane01_mb": 4.004864,
+      "plane012_mb": 5.938176,
+      "plane0_vs_fp32_ratio": 7.466139396935245,
+      "plane0_vs_ply_ratio": 7.845773603559071,
+      "encode_ms": 1.616064365953207,
+      "encode_mgauss_per_s": 40.552840209025184,
+      "decode_ms": {
+        "plane1": 0.23298226296901703,
+        "plane2": 0.3087436780333519,
+        "plane3": 0.49137622117996216
+      },
+      "decode_plane0_mgauss_per_s": 281.2917994908276,
+      "lod_zero_copy_switch_us": 234.42984092980623,
+      "monolithic_requant_us": 166.45165160298347,
+      "lod_speedup_vs_monolithic": 0.7100275755970119
+    },
+    {
+      "num_gaussians": 262144,
+      "num_blocks": 2048,
+      "fp32_mb": 61.865984,
+      "fp16_mb": 30.932992,
+      "plane0_mb": 8.286208,
+      "plane0_cuda_allocated_mb": 8.216576,
+      "plane01_mb": 16.019456,
+      "plane012_mb": 23.752704,
+      "plane0_vs_fp32_ratio": 7.466139396935245,
+      "plane0_vs_ply_ratio": 7.845773603559071,
+      "encode_ms": 2.452086005359888,
+      "encode_mgauss_per_s": 106.90652751452966,
+      "decode_ms": {
+        "plane1": 0.8502805605530739,
+        "plane2": 1.154996920377016,
+        "plane3": 1.4535192400217056
+      },
+      "decode_plane0_mgauss_per_s": 308.30294394768435,
+      "lod_zero_copy_switch_us": 268.234359100461,
+      "monolithic_requant_us": 340.00659361481667,
+      "lod_speedup_vs_monolithic": 1.2675728596256195
+    },
+    {
+      "num_gaussians": 1048576,
+      "num_blocks": 8192,
+      "fp32_mb": 247.463936,
+      "fp16_mb": 123.731968,
+      "plane0_mb": 33.144832,
+      "plane0_cuda_allocated_mb": 32.866304,
+      "plane01_mb": 64.077824,
+      "plane012_mb": 95.010816,
+      "plane0_vs_fp32_ratio": 7.466139396935245,
+      "plane0_vs_ply_ratio": 7.845773603559071,
+      "encode_ms": 8.257927683492502,
+      "encode_mgauss_per_s": 126.97810397348123,
+      "decode_ms": {
+        "plane1": 3.3605919840435186,
+        "plane2": 4.59879341845711,
+        "plane3": 5.843141271422307
+      },
+      "decode_plane0_mgauss_per_s": 312.02121679119654,
+      "lod_zero_copy_switch_us": 209.93815269321203,
+      "monolithic_requant_us": 1098.1216095387936,
+      "lod_speedup_vs_monolithic": 5.230691017575574
+    },
+    {
+      "num_gaussians": 2097152,
+      "num_blocks": 16384,
+      "fp32_mb": 494.927872,
+      "fp16_mb": 247.463936,
+      "plane0_mb": 66.289664,
+      "plane0_cuda_allocated_mb": 65.732608,
+      "plane01_mb": 128.155648,
+      "plane012_mb": 190.021632,
+      "plane0_vs_fp32_ratio": 7.466139396935245,
+      "plane0_vs_ply_ratio": 7.845773603559071,
+      "encode_ms": 16.08110296850403,
+      "encode_mgauss_per_s": 130.4109552751089,
+      "decode_ms": {
+        "plane1": 6.66663966452082,
+        "plane2": 9.119654539972544,
+        "plane3": 11.6418005588154
+      },
+      "decode_plane0_mgauss_per_s": 314.57407412625435,
+      "lod_zero_copy_switch_us": 253.4935949370265,
+      "monolithic_requant_us": 2240.5436262488365,
+      "lod_speedup_vs_monolithic": 8.838659717636801
+    }
+  ],
+  "trained_3dgs_eval": {
+    "train_num_gaussians": 4096,
+    "train_steps": 180,
+    "train_time_s": 10.07526397285983,
+    "image_resolution": "192x192",
+    "num_test_views": 4,
+    "lpips_available": false,
+    "methods": [
+      {
+        "method": "FP32_3DGS",
+        "bytes_per_gaussian": 236.0,
+        "compression_vs_fp32": 1.0,
+        "psnr_vs_fp32": 100.0,
+        "ssim_vs_fp32": 1.0,
+        "ms_ssim_vs_fp32": 1.0,
+        "psnr_vs_gt": 19.050337567615983,
+        "ssim_vs_gt": 0.7586540579795837
+      },
+      {
+        "method": "FP16_3DGS",
+        "bytes_per_gaussian": 118.0,
+        "compression_vs_fp32": 2.0,
+        "psnr_vs_fp32": 68.40518832572988,
+        "ssim_vs_fp32": 0.9999771267175674,
+        "ms_ssim_vs_fp32": 0.9999832480326962,
+        "psnr_vs_gt": 19.051215228796814,
+        "ssim_vs_gt": 0.7586856484413147
+      },
+      {
+        "method": "BitPlane_Stage0_BaseGeo8",
+        "bytes_per_gaussian": 9.14,
+        "compression_vs_fp32": 25.82056892778993,
+        "psnr_vs_fp32": 19.65894271717367,
+        "ssim_vs_fp32": 0.8247901648283005,
+        "ms_ssim_vs_fp32": 0.733102916758311,
+        "psnr_vs_gt": 18.967748137818415,
+        "ssim_vs_gt": 0.7310061305761337
+      },
+      {
+        "method": "BitPlane_Plane0_INT4",
+        "bytes_per_gaussian": 31.59,
+        "compression_vs_fp32": 7.470718581829693,
+        "psnr_vs_fp32": 27.01553723179586,
+        "ssim_vs_fp32": 0.9009339511394501,
+        "ms_ssim_vs_fp32": 0.8855045622673767,
+        "psnr_vs_gt": 18.87258556461082,
+        "ssim_vs_gt": 0.7302002906799316
+      },
+      {
+        "method": "BitPlane_Plane0_Geo8",
+        "bytes_per_gaussian": 33.09,
+        "compression_vs_fp32": 7.1320640676941665,
+        "psnr_vs_fp32": 32.82119385020353,
+        "ssim_vs_fp32": 0.985566258430481,
+        "ms_ssim_vs_fp32": 0.9820997009639452,
+        "psnr_vs_gt": 19.062200505136072,
+        "ssim_vs_gt": 0.7549368441104889
+      },
+      {
+        "method": "BitPlane_Plane01_INT8",
+        "bytes_per_gaussian": 61.09,
+        "compression_vs_fp32": 3.8631527254869864,
+        "psnr_vs_fp32": 48.21850056864199,
+        "ssim_vs_fp32": 0.9988510459661484,
+        "ms_ssim_vs_fp32": 0.9987896340935931,
+        "psnr_vs_gt": 19.068363811880285,
+        "ssim_vs_gt": 0.758718952536583
+      },
+      {
+        "method": "BitPlane_Plane012_INT12",
+        "bytes_per_gaussian": 90.59,
+        "compression_vs_fp32": 2.6051440556352796,
+        "psnr_vs_fp32": 66.69325181343498,
+        "ssim_vs_fp32": 0.9999734312295914,
+        "ms_ssim_vs_fp32": 0.9999631491293651,
+        "psnr_vs_gt": 19.051396466505093,
+        "ssim_vs_gt": 0.7586404830217361
+      },
+      {
+        "method": "Scalar_INT4_NoRHT_NoMorton",
+        "bytes_per_gaussian": 31.59,
+        "compression_vs_fp32": 7.470718581829693,
+        "psnr_vs_fp32": 26.0494794657877,
+        "ssim_vs_fp32": 0.8635197281837463,
+        "ms_ssim_vs_fp32": 0.841896887846943,
+        "psnr_vs_gt": 18.885847655596756,
+        "ssim_vs_gt": 0.7281967401504517
+      },
+      {
+        "method": "Scalar_INT8_NoRHT_NoMorton",
+        "bytes_per_gaussian": 61.09,
+        "compression_vs_fp32": 3.8631527254869864,
+        "psnr_vs_fp32": 46.06850813131403,
+        "ssim_vs_fp32": 0.9982191324234009,
+        "ms_ssim_vs_fp32": 0.9981148787116156,
+        "psnr_vs_gt": 19.0254207291529,
+        "ssim_vs_gt": 0.75776007771492
+      }
+    ]
+  }
+}

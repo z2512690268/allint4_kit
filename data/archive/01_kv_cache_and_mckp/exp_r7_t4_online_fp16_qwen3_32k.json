@@ -1,0 +1,179 @@
+{
+  "experiment": "ICML-R7-T4 Matched-Precision Online Score (FP16-true b_w=16 exact 0.0625b) for Headline Table 4 & Fig 4",
+  "model": "Qwen3-4B-Instruct-2507",
+  "eval_jsonl": "test-00000-of-00001.jsonl",
+  "raw_corpus_tokens": 82184,
+  "w_hist_dtype": "float16",
+  "w_hist_floor": 6.103515625e-05,
+  "w_hist_charged_bits": 16,
+  "elapsed_s": 3476.29,
+  "context_results": [
+    {
+      "ctx_len": 32768,
+      "n_niah": 12,
+      "n_ppl": 1,
+      "budgets": {
+        "1.5": {
+          "target_b": 1.5,
+          "achieved_terminal_b": 1.4998,
+          "achieved_post_warmup_max_b": 1.5,
+          "ppl": 7.0932,
+          "niah_ok": 0,
+          "niah_n": 12,
+          "niah_pct": 0.0,
+          "niah_ci95": [
+            0.0,
+            26.46
+          ],
+          "by_quartile": {
+            "q1": 0.0,
+            "q2": 0.0,
+            "q3": 0.0,
+            "q4": 0.0
+          },
+          "tiers": {
+            "f0_pct": 69.31,
+            "f1_pct": 30.48,
+            "f2_pct": 0.0,
+            "f3_pct": 0.0,
+            "f4_pct": 0.21
+          },
+          "per_case": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "2.5": {
+          "target_b": 2.5,
+          "achieved_terminal_b": 2.4999,
+          "achieved_post_warmup_max_b": 2.5,
+          "ppl": 6.7984,
+          "niah_ok": 2,
+          "niah_n": 12,
+          "niah_pct": 16.67,
+          "niah_ci95": [
+            2.09,
+            48.41
+          ],
+          "by_quartile": {
+            "q1": 0.0,
+            "q2": 33.3,
+            "q3": 33.3,
+            "q4": 0.0
+          },
+          "tiers": {
+            "f0_pct": 47.23,
+            "f1_pct": 52.39,
+            "f2_pct": 0.17,
+            "f3_pct": 0.0,
+            "f4_pct": 0.21
+          },
+          "per_case": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "3.5": {
+          "target_b": 3.5,
+          "achieved_terminal_b": 3.5,
+          "achieved_post_warmup_max_b": 3.5,
+          "ppl": 6.6205,
+          "niah_ok": 9,
+          "niah_n": 12,
+          "niah_pct": 75.0,
+          "niah_ci95": [
+            42.81,
+            94.51
+          ],
+          "by_quartile": {
+            "q1": 100.0,
+            "q2": 66.7,
+            "q3": 66.7,
+            "q4": 66.7
+          },
+          "tiers": {
+            "f0_pct": 26.76,
+            "f1_pct": 70.88,
+            "f2_pct": 2.14,
+            "f3_pct": 0.0,
+            "f4_pct": 0.21
+          },
+          "per_case": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "4.5": {
+          "target_b": 4.5,
+          "achieved_terminal_b": 4.4998,
+          "achieved_post_warmup_max_b": 4.5,
+          "ppl": 6.4744,
+          "niah_ok": 12,
+          "niah_n": 12,
+          "niah_pct": 100.0,
+          "niah_ci95": [
+            73.54,
+            100.0
+          ],
+          "by_quartile": {
+            "q1": 100.0,
+            "q2": 100.0,
+            "q3": 100.0,
+            "q4": 100.0
+          },
+          "tiers": {
+            "f0_pct": 13.91,
+            "f1_pct": 73.21,
+            "f2_pct": 12.68,
+            "f3_pct": 0.0,
+            "f4_pct": 0.21
+          },
+          "per_case": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ]
+}

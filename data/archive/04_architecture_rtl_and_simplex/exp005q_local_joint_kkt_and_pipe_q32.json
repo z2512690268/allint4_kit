@@ -1,0 +1,919 @@
+{
+  "ticket": "EXP-005Q-LOCAL-PIPE3-Q32-JOINT-KKT",
+  "elapsed_s": 2.57,
+  "pipe3_q32_arb4_synth": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "module": "pe_q32_g128_pipe4_arb4",
+      "elapsed_s": 1.78,
+      "num_cells": 3541,
+      "chip_area_um2": 320.78916,
+      "critical_path_delay_ps": 1562.99,
+      "fmax_GHz": 0.6398,
+      "vdd_V": 0.7,
+      "dff_count": 209,
+      "comb_cell_count": 3332,
+      "area_per_mac_um2": 20.0493,
+      "comb_area_um2": 221.703,
+      "seq_area_um2": 79.228,
+      "static_leakage_uW": 0.1385,
+      "raw_CV2_per_mac_fJ": 122.934,
+      "active_energy_per_mac_fJ": 27.1788,
+      "sensitivity_energy_fJ": {
+        "alpha0.10_wire1.0": 12.6118,
+        "alpha0.20_wire1.3": 27.1788,
+        "alpha0.35_wire1.8": 60.0317
+      },
+      "throughput_density_GMAC_s_mm2": 31911.3,
+      "amortized_g128_energy_per_mac_fJ": 3.3973,
+      "shared_1to4_area_per_lane_um2": 5.0123,
+      "unit_area_lane_equiv_um2": 20.0493
+    },
+    "Nangate_45nm_Typical": {
+      "module": "pe_q32_g128_pipe4_arb4",
+      "elapsed_s": 1.84,
+      "num_cells": 2948,
+      "chip_area_um2": 3885.994,
+      "critical_path_delay_ps": 1604.67,
+      "fmax_GHz": 0.6232,
+      "vdd_V": 1.1,
+      "dff_count": 209,
+      "comb_cell_count": 2739,
+      "area_per_mac_um2": 242.8746,
+      "comb_area_um2": 2774.114,
+      "seq_area_um2": 1111.88,
+      "static_leakage_uW": 81.8753,
+      "raw_CV2_per_mac_fJ": 867.0806,
+      "active_energy_per_mac_fJ": 179.2353,
+      "sensitivity_energy_fJ": {
+        "alpha0.10_wire1.0": 81.2403,
+        "alpha0.20_wire1.3": 179.2353,
+        "alpha0.35_wire1.8": 403.0392
+      },
+      "throughput_density_GMAC_s_mm2": 2565.9,
+      "amortized_g128_energy_per_mac_fJ": 22.4044,
+      "shared_1to4_area_per_lane_um2": 60.7187,
+      "unit_area_lane_equiv_um2": 242.8746
+    }
+  },
+  "joint_cost_519_unpipelined_14p4": {
+    "qwen_p7p5_2p174": {
+      "best_T": {
+        "n": [
+          7,
+          11,
+          0
+        ],
+        "units": 5,
+        "A_used": 518.87,
+        "T": 9253.124,
+        "D_occ": 17.8332
+      },
+      "best_D": {
+        "n": [
+          1,
+          11,
+          0
+        ],
+        "units": 3,
+        "A_used": 351.71,
+        "T": 6441.411,
+        "D_occ": 18.3146
+      },
+      "hom_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 9193.056,
+        "D_occ": 17.9149
+      },
+      "hom_D": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 472.8,
+        "T": 8652.288,
+        "D_occ": 18.3001
+      },
+      "T_gain_pct": 0.6534,
+      "D_gain_pct": 0.0792
+    },
+    "qwen_p5_2p959": {
+      "best_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 8994.211,
+        "D_occ": 17.5274
+      },
+      "best_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 118.2,
+        "T": 2116.285,
+        "D_occ": 17.9043
+      },
+      "hom_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 8994.211,
+        "D_occ": 17.5274
+      },
+      "hom_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 118.2,
+        "T": 2116.285,
+        "D_occ": 17.9043
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0
+    },
+    "qwen_hfull_3p865": {
+      "best_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 8775.148,
+        "D_occ": 17.1006
+      },
+      "best_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 118.2,
+        "T": 2064.741,
+        "D_occ": 17.4682
+      },
+      "hom_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 8775.148,
+        "D_occ": 17.1006
+      },
+      "hom_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 118.2,
+        "T": 2064.741,
+        "D_occ": 17.4682
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0
+    },
+    "llama_p10_9p615": {
+      "best_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 7600.316,
+        "D_occ": 14.8111
+      },
+      "best_D": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 472.8,
+        "T": 7153.238,
+        "D_occ": 15.1295
+      },
+      "hom_T": {
+        "n": [
+          0,
+          17,
+          0
+        ],
+        "units": 5,
+        "A_used": 513.15,
+        "T": 7600.316,
+        "D_occ": 14.8111
+      },
+      "hom_D": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 472.8,
+        "T": 7153.238,
+        "D_occ": 15.1295
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0
+    }
+  },
+  "joint_cost_519_pipelined_arb4": {
+    "qwen_p7p5_2p174": {
+      "best_T": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 495.397,
+        "T": 8652.288,
+        "D_occ": 17.4654
+      },
+      "best_D": {
+        "n": [
+          1,
+          15,
+          0
+        ],
+        "units": 4,
+        "A_used": 492.507,
+        "T": 8605.454,
+        "D_occ": 17.4727
+      },
+      "hom_T": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 495.397,
+        "T": 8652.288,
+        "D_occ": 17.4654
+      },
+      "hom_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 2163.072,
+        "D_occ": 17.4654
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0418
+    },
+    "qwen_p5_2p959": {
+      "best_T": {
+        "n": [
+          3,
+          12,
+          1
+        ],
+        "units": 4,
+        "A_used": 518.427,
+        "T": 8465.139,
+        "D_occ": 16.3285
+      },
+      "best_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 2116.285,
+        "D_occ": 17.0876
+      },
+      "hom_T": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 495.397,
+        "T": 8465.139,
+        "D_occ": 17.0876
+      },
+      "hom_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 2116.285,
+        "D_occ": 17.0876
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0
+    },
+    "qwen_hfull_3p865": {
+      "best_T": {
+        "n": [
+          3,
+          12,
+          1
+        ],
+        "units": 4,
+        "A_used": 518.427,
+        "T": 8258.963,
+        "D_occ": 15.9308
+      },
+      "best_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 2064.741,
+        "D_occ": 16.6714
+      },
+      "hom_T": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 495.397,
+        "T": 8258.963,
+        "D_occ": 16.6714
+      },
+      "hom_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 2064.741,
+        "D_occ": 16.6714
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0
+    },
+    "llama_p10_9p615": {
+      "best_T": {
+        "n": [
+          3,
+          12,
+          1
+        ],
+        "units": 4,
+        "A_used": 518.427,
+        "T": 7153.238,
+        "D_occ": 13.798
+      },
+      "best_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 1788.31,
+        "D_occ": 14.4394
+      },
+      "hom_T": {
+        "n": [
+          0,
+          16,
+          0
+        ],
+        "units": 4,
+        "A_used": 495.397,
+        "T": 7153.238,
+        "D_occ": 14.4394
+      },
+      "hom_D": {
+        "n": [
+          0,
+          4,
+          0
+        ],
+        "units": 1,
+        "A_used": 123.849,
+        "T": 1788.31,
+        "D_occ": 14.4394
+      },
+      "T_gain_pct": 0.0,
+      "D_gain_pct": 0.0
+    }
+  },
+  "whole_unit_llama_9p615_sweep": {
+    "500": {
+      "unpipelined_14p4": {
+        "I4_Topt": {
+          "n": [
+            0,
+            16,
+            0
+          ],
+          "units": 4,
+          "A_used": 472.8,
+          "T": 7153.238,
+          "D_occ": 15.1295
+        },
+        "I6_Topt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 459.24,
+          "T": 6912.442,
+          "D_occ": 15.0519
+        },
+        "T_gain_pct": 3.484,
+        "D_occ_of_Topt_diff_pct": 0.516,
+        "I4_Dopt": {
+          "n": [
+            0,
+            16,
+            0
+          ],
+          "units": 4,
+          "A_used": 472.8,
+          "T": 7153.238,
+          "D_occ": 15.1295
+        },
+        "I6_Dopt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 459.24,
+          "T": 6912.442,
+          "D_occ": 15.0519
+        },
+        "D_occ_indep_diff_pct": 0.516
+      },
+      "pipelined_arb4_symmetric": {
+        "I4_Topt": {
+          "n": [
+            0,
+            16,
+            0
+          ],
+          "units": 4,
+          "A_used": 495.397,
+          "T": 7153.238,
+          "D_occ": 14.4394
+        },
+        "I6_Topt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 476.188,
+          "T": 6912.442,
+          "D_occ": 14.5162
+        },
+        "T_gain_pct": 3.484,
+        "D_occ_of_Topt_diff_pct": -0.529,
+        "I4_Dopt": {
+          "n": [
+            0,
+            4,
+            0
+          ],
+          "units": 1,
+          "A_used": 123.849,
+          "T": 1788.31,
+          "D_occ": 14.4394
+        },
+        "I6_Dopt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 476.188,
+          "T": 6912.442,
+          "D_occ": 14.5162
+        },
+        "D_occ_indep_diff_pct": -0.529
+      }
+    },
+    "519": {
+      "unpipelined_14p4": {
+        "I4_Topt": {
+          "n": [
+            0,
+            17,
+            0
+          ],
+          "units": 5,
+          "A_used": 513.15,
+          "T": 7600.316,
+          "D_occ": 14.8111
+        },
+        "I6_Topt": {
+          "n6": 13,
+          "units": 4,
+          "A_used": 507.38,
+          "T": 7488.479,
+          "D_occ": 14.7591
+        },
+        "T_gain_pct": 1.493,
+        "D_occ_of_Topt_diff_pct": 0.352,
+        "I4_Dopt": {
+          "n": [
+            0,
+            16,
+            0
+          ],
+          "units": 4,
+          "A_used": 472.8,
+          "T": 7153.238,
+          "D_occ": 15.1295
+        },
+        "I6_Dopt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 459.24,
+          "T": 6912.442,
+          "D_occ": 15.0519
+        },
+        "D_occ_indep_diff_pct": 0.516
+      },
+      "pipelined_arb4_symmetric": {
+        "I4_Topt": {
+          "n": [
+            0,
+            16,
+            0
+          ],
+          "units": 4,
+          "A_used": 495.397,
+          "T": 7153.238,
+          "D_occ": 14.4394
+        },
+        "I6_Topt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 476.188,
+          "T": 6912.442,
+          "D_occ": 14.5162
+        },
+        "T_gain_pct": 3.484,
+        "D_occ_of_Topt_diff_pct": -0.529,
+        "I4_Dopt": {
+          "n": [
+            0,
+            4,
+            0
+          ],
+          "units": 1,
+          "A_used": 123.849,
+          "T": 1788.31,
+          "D_occ": 14.4394
+        },
+        "I6_Dopt": {
+          "n6": 12,
+          "units": 3,
+          "A_used": 476.188,
+          "T": 6912.442,
+          "D_occ": 14.5162
+        },
+        "D_occ_indep_diff_pct": -0.529
+      }
+    },
+    "750": {
+      "unpipelined_14p4": {
+        "I4_Topt": {
+          "n": [
+            0,
+            25,
+            0
+          ],
+          "units": 7,
+          "A_used": 749.55,
+          "T": 11176.935,
+          "D_occ": 14.9115
+        },
+        "I6_Topt": {
+          "n6": 19,
+          "units": 5,
+          "A_used": 730.42,
+          "T": 10944.7,
+          "D_occ": 14.9841
+        },
+        "T_gain_pct": 2.122,
+        "D_occ_of_Topt_diff_pct": -0.485,
+        "I4_Dopt": {
+          "n": [
+            0,
+            24,
+            0
+          ],
+          "units": 6,
+          "A_used": 709.2,
+          "T": 10729.857,
+          "D_occ": 15.1295
+        },
+        "I6_Dopt": {
+          "n6": 16,
+          "units": 4,
+          "A_used": 612.32,
+          "T": 9216.59,
+          "D_occ": 15.0519
+        },
+        "D_occ_indep_diff_pct": 0.516
+      },
+      "pipelined_arb4_symmetric": {
+        "I4_Topt": {
+          "n": [
+            0,
+            24,
+            0
+          ],
+          "units": 6,
+          "A_used": 743.096,
+          "T": 10729.857,
+          "D_occ": 14.4394
+        },
+        "I6_Topt": {
+          "n6": 18,
+          "units": 5,
+          "A_used": 723.687,
+          "T": 10368.664,
+          "D_occ": 14.3276
+        },
+        "T_gain_pct": 3.484,
+        "D_occ_of_Topt_diff_pct": 0.78,
+        "I4_Dopt": {
+          "n": [
+            0,
+            4,
+            0
+          ],
+          "units": 1,
+          "A_used": 123.849,
+          "T": 1788.31,
+          "D_occ": 14.4394
+        },
+        "I6_Dopt": {
+          "n6": 16,
+          "units": 4,
+          "A_used": 634.917,
+          "T": 9216.59,
+          "D_occ": 14.5162
+        },
+        "D_occ_indep_diff_pct": -0.529
+      }
+    },
+    "1000": {
+      "unpipelined_14p4": {
+        "I4_Topt": {
+          "n": [
+            0,
+            33,
+            0
+          ],
+          "units": 9,
+          "A_used": 985.95,
+          "T": 14753.554,
+          "D_occ": 14.9638
+        },
+        "I6_Topt": {
+          "n6": 25,
+          "units": 7,
+          "A_used": 966.62,
+          "T": 14400.922,
+          "D_occ": 14.8982
+        },
+        "T_gain_pct": 2.449,
+        "D_occ_of_Topt_diff_pct": 0.44,
+        "I4_Dopt": {
+          "n": [
+            0,
+            32,
+            0
+          ],
+          "units": 8,
+          "A_used": 945.6,
+          "T": 14306.477,
+          "D_occ": 15.1295
+        },
+        "I6_Dopt": {
+          "n6": 24,
+          "units": 6,
+          "A_used": 918.48,
+          "T": 13824.885,
+          "D_occ": 15.0519
+        },
+        "D_occ_indep_diff_pct": 0.516
+      },
+      "pipelined_arb4_symmetric": {
+        "I4_Topt": {
+          "n": [
+            0,
+            32,
+            0
+          ],
+          "units": 8,
+          "A_used": 990.794,
+          "T": 14306.477,
+          "D_occ": 14.4394
+        },
+        "I6_Topt": {
+          "n6": 24,
+          "units": 6,
+          "A_used": 952.376,
+          "T": 13824.885,
+          "D_occ": 14.5162
+        },
+        "T_gain_pct": 3.484,
+        "D_occ_of_Topt_diff_pct": -0.529,
+        "I4_Dopt": {
+          "n": [
+            0,
+            4,
+            0
+          ],
+          "units": 1,
+          "A_used": 123.849,
+          "T": 1788.31,
+          "D_occ": 14.4394
+        },
+        "I6_Dopt": {
+          "n6": 24,
+          "units": 6,
+          "A_used": 952.376,
+          "T": 13824.885,
+          "D_occ": 14.5162
+        },
+        "D_occ_indep_diff_pct": -0.529
+      }
+    }
+  },
+  "energy_decomposition": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "INT4_static": {
+        "e_dyn_sw_plus_clk_fJ": 27.085,
+        "e_leak_fJ": 0.018,
+        "e_total_fJ": 27.103,
+        "leak_share_pct": 0.066
+      },
+      "INT4_comp": {
+        "e_dyn_sw_plus_clk_fJ": 34.6024,
+        "e_leak_fJ": 0.0242,
+        "e_total_fJ": 34.6266,
+        "leak_share_pct": 0.07
+      },
+      "INT6_static": {
+        "e_dyn_sw_plus_clk_fJ": 46.5486,
+        "e_leak_fJ": 0.0323,
+        "e_total_fJ": 46.5809,
+        "leak_share_pct": 0.069
+      },
+      "INT8_static": {
+        "e_dyn_sw_plus_clk_fJ": 75.7715,
+        "e_leak_fJ": 0.0574,
+        "e_total_fJ": 75.8289,
+        "leak_share_pct": 0.076
+      },
+      "FP4_E2M1": {
+        "e_dyn_sw_plus_clk_fJ": 23.2435,
+        "e_leak_fJ": 0.0118,
+        "e_total_fJ": 23.2553,
+        "leak_share_pct": 0.051
+      },
+      "HET_ICG": {
+        "e_dyn_sw_plus_clk_fJ": 98.2883,
+        "e_leak_fJ": 0.0908,
+        "e_total_fJ": 98.3791,
+        "leak_share_pct": 0.092
+      },
+      "HET_ICG_q20_clean": {
+        "e_dyn_weighted_fJ": 36.8223,
+        "e_mux_dyn_fJ": 0.1,
+        "e_leak_active_bank_fJ": 0.0259,
+        "e_leak_idle_bank_and_icg_fJ": 0.0649,
+        "e_leak_total_once_fJ": 0.0908,
+        "e_total_no_mux_fJ": 36.9131,
+        "e_total_with_mux_fJ": 37.0131
+      }
+    },
+    "Nangate_45nm_Typical": {
+      "INT4_static": {
+        "e_dyn_sw_plus_clk_fJ": 240.1821,
+        "e_leak_fJ": 14.4758,
+        "e_total_fJ": 254.6579,
+        "leak_share_pct": 5.684
+      },
+      "INT4_comp": {
+        "e_dyn_sw_plus_clk_fJ": 315.303,
+        "e_leak_fJ": 16.6175,
+        "e_total_fJ": 331.9205,
+        "leak_share_pct": 5.006
+      },
+      "INT6_static": {
+        "e_dyn_sw_plus_clk_fJ": 461.029,
+        "e_leak_fJ": 23.9578,
+        "e_total_fJ": 484.9868,
+        "leak_share_pct": 4.94
+      },
+      "INT8_static": {
+        "e_dyn_sw_plus_clk_fJ": 682.5309,
+        "e_leak_fJ": 40.9012,
+        "e_total_fJ": 723.4321,
+        "leak_share_pct": 5.654
+      },
+      "FP4_E2M1": {
+        "e_dyn_sw_plus_clk_fJ": 210.4705,
+        "e_leak_fJ": 12.0574,
+        "e_total_fJ": 222.5279,
+        "leak_share_pct": 5.418
+      },
+      "HET_ICG": {
+        "e_dyn_sw_plus_clk_fJ": 923.4017,
+        "e_leak_fJ": 54.091,
+        "e_total_fJ": 977.4927,
+        "leak_share_pct": 5.534
+      },
+      "HET_ICG_q20_clean": {
+        "e_dyn_weighted_fJ": 328.6519,
+        "e_mux_dyn_fJ": 49.98,
+        "e_leak_active_bank_fJ": 19.7609,
+        "e_leak_idle_bank_and_icg_fJ": 34.3301,
+        "e_leak_total_once_fJ": 54.091,
+        "e_total_no_mux_fJ": 382.7429,
+        "e_total_with_mux_fJ": 432.7229
+      }
+    }
+  },
+  "p04_exact_checks": {
+    "overlap_sweep": {
+      "q=2.174%": {
+        "D_conc": 27.735,
+        "D_comp": 20.839,
+        "u_star_pct": 75.14
+      },
+      "q=2.959%": {
+        "D_conc": 27.345,
+        "D_comp": 20.388,
+        "u_star_pct": 74.56
+      },
+      "q=9.615%": {
+        "D_conc": 24.434,
+        "D_comp": 17.228,
+        "u_star_pct": 70.51
+      },
+      "q=14.656%": {
+        "D_conc": 22.612,
+        "D_comp": 15.419,
+        "u_star_pct": 68.19
+      },
+      "q=20.0%": {
+        "D_conc": 20.954,
+        "D_comp": 13.874,
+        "u_star_pct": 66.21
+      }
+    },
+    "aig_window_closing": {
+      "q_max_pct": 49.99,
+      "F_crit_fJ": 36.7481,
+      "drop_from_39p46_pct": 6.872
+    },
+    "defcorr_uniform_2402ps": {
+      "c_min_2402": 14.1714,
+      "c_def_2402": 17.6168,
+      "abs_throughput_ratio_vs_1736_I4c": 0.7936
+    }
+  }
+}

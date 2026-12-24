@@ -1,0 +1,341 @@
+"""
+100% Zero-Float Pure-Integer Causal LM Inference Engine (AllINT4 Dogfooding Engine).
+
+Executes the ENTIRE multi-layer Transformer forward pass (all 28–36+ layers of
+Qwen3 / Qwen2.5 / Llama-3 style Causal LMs) strictly in integer tensors
+(`int8` / `int32` / `int64`) with ZERO floating-point weights, ZERO floating-point
+activations, and ZERO floating-point GPU/CPU kernels inside `forward()`:
+
+  - Linear projections (q/k/v/o/gate/up/down/lm_head):
+      S-slice hole-free Radix-16 INT4 + E8M0 group-128 + Triton exact Q32 int64 GEMM
+  - RMSNorm (input, post_attn, optional Qwen3 q_norm/k_norm, final_norm):
+      Triton pure-int64 Newton isqrt (`q26` FP32-beating or `q16` fast tier)
+  - RoPE:
+      Triton pure-int64 split-word Q26 (or Q15) rotary embedding
+  - Causal GQA Attention (`QK^T -> Softmax -> PV`):
+      Triton pure-int64 batched matmul (`triton_int64_bmm`) + Triton pure-int64 Softmax
+  - SwiGLU MLP:
+      Triton pure-int64 SiLU + exact integer shift-multiply
+
+Guarantees:
+  - Strict `0 ULP` batch-size invariance (`bs=1 == bs=8 == bs=16`) across all layers!
+  - Zero float tensors retained in model state (`count_float_buffers() == 0`)!
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Sequence, Tuple
+
+import torch
+
+from allint4.core import triton_pure_int as tpi
+
+
+@torch.no_grad()
+def encode_radix16_s2_e8m0(W_ext: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Offline boundary encoder: convert external weight matrix [N, K] into exact
+    S=2 hole-free Radix-16 INT4 planes + E8M0 exponents:
+      W ~= sum_g 2^(e_w[n,g]) * (w0 + w1 / 16),  w0, w1 in [-8, 7].
+    Uses exact bottom-up carry so residual clipping is 0%.
+    """
+    N, K = W_ext.shape
+    assert K % 128 == 0, f"K={K} must be divisible by 128"
+    W_blk = W_ext.detach().to(torch.float32).view(N, K // 128, 128)
+    max_abs = W_blk.abs().amax(dim=-1, keepdim=True).clamp(min=1e-30)
+    e_w = torch.ceil(torch.log2(max_abs / 7.4)).clamp(-32, 16)
+    delta1 = torch.pow(2.0, e_w) / 16.0
+    q_tot = torch.round(W_blk / delta1).clamp(-128, 127).to(torch.int32)
+    w1 = ((q_tot + 8) & 15) - 8
+    w0 = (q_tot - w1) >> 4
+    need_up = (w0 > 7).any(dim=-1, keepdim=True)
+    if need_up.any():
+        e_w = torch.where(need_up, e_w + 1.0, e_w)
+        delta1 = torch.pow(2.0, e_w) / 16.0
+        q_tot = torch.round(W_blk / delta1).clamp(-128, 127).to(torch.int32)
+        w1 = ((q_tot + 8) & 15) - 8
+        w0 = ((q_tot - w1) >> 4).clamp(-8, 7)
+    w_planes = torch.stack([w0.reshape(N, K), w1.reshape(N, K)], dim=0).to(torch.int8).contiguous()
+    e_w_i8 = e_w.squeeze(-1).to(torch.int8).contiguous()
+    return w_planes, e_w_i8
+
+
+@dataclass
+class PureIntLayerWeights:
+    in_norm: torch.Tensor
+    post_norm: torch.Tensor
+    q: Tuple[torch.Tensor, torch.Tensor]
+    k: Tuple[torch.Tensor, torch.Tensor]
+    v: Tuple[torch.Tensor, torch.Tensor]
+    o: Tuple[torch.Tensor, torch.Tensor]
+    gate: Tuple[torch.Tensor, torch.Tensor]
+    up: Tuple[torch.Tensor, torch.Tensor]
+    down: Tuple[torch.Tensor, torch.Tensor]
+    q_norm: Optional[torch.Tensor] = None
+    k_norm: Optional[torch.Tensor] = None
+    q_bias: Optional[torch.Tensor] = None
+    k_bias: Optional[torch.Tensor] = None
+    v_bias: Optional[torch.Tensor] = None
+
+
+class PureIntCausalLM:
+    """
+    100% zero-float pure-integer Causal LM runner on GPU (Triton pure-int64/int32/int8).
+
+    Supports two runtime precision tiers:
+      - `precision="q26"` (default, FP32-beating):
+          Q26 activations/weights + Q18 linear input + FP32-beating Q26/Q30 Triton
+          RMSNorm / Softmax / SiLU / RoPE.
+      - `precision="q16"` (fast):
+          Q16 activations/weights + Q12 linear input + fast Q16/Q24 Triton nonlinearities.
+    """
+
+    def __init__(
+        self,
+        emb_q: torch.Tensor,
+        final_norm_q: torch.Tensor,
+        lm_head_planes: torch.Tensor,
+        lm_head_exp: torch.Tensor,
+        cos_q: torch.Tensor,
+        sin_q: torch.Tensor,
+        layers: List[PureIntLayerWeights],
+        n_q_heads: int,
+        n_kv_heads: int,
+        head_dim: int,
+        precision: str = "q26",
+        eps: float = 1e-6,
+    ) -> None:
+        assert precision in ("q16", "q26"), f"Unsupported precision={precision}"
+        self.precision = precision
+        self.frac_bits = 26 if precision == "q26" else 16
+        self.emb_q = emb_q
+        self.final_norm_q = final_norm_q
+        self.lm_head = (lm_head_planes, lm_head_exp)
+        self.cos_q = cos_q
+        self.sin_q = sin_q
+        self.layers = layers
+        self.n_q_heads = int(n_q_heads)
+        self.n_kv_heads = int(n_kv_heads)
+        self.head_dim = int(head_dim)
+        self.inv_sqrt_d_q16 = int(round((1.0 / math.sqrt(self.head_dim)) * (1 << 16)))
+        self.inv_sqrt_d_q20 = int(round((1.0 / math.sqrt(self.head_dim)) * (1 << 20)))
+        self.eps_q26_sq = max(1, int(round(eps * float(1 << 52))))
+        self.eps_q24 = max(1, int(round(eps * float(1 << 24))))
+        assert self.count_float_tensors() == 0, "PureIntCausalLM must hold ZERO float tensors!"
+
+    def count_float_tensors(self) -> int:
+        cnt = 0
+        tensors = [self.emb_q, self.final_norm_q, self.lm_head[0], self.lm_head[1], self.cos_q, self.sin_q]
+        for lyr in self.layers:
+            tensors.extend([lyr.in_norm, lyr.post_norm, *lyr.q, *lyr.k, *lyr.v, *lyr.o, *lyr.gate, *lyr.up, *lyr.down])
+            for opt in (lyr.q_norm, lyr.k_norm, lyr.q_bias, lyr.k_bias, lyr.v_bias):
+                if opt is not None:
+                    tensors.append(opt)
+        for t in tensors:
+            if t.is_floating_point():
+                cnt += 1
+        return cnt
+
+    @classmethod
+    @torch.no_grad()
+    def from_hf_model(
+        cls,
+        hf_model,
+        device: torch.device,
+        precision: str = "q26",
+        max_len: int = 1024,
+        lm_head_subset_ids: Optional[Sequence[int]] = None,
+    ) -> "PureIntCausalLM":
+        """
+        Offline boundary ingestion: convert a HuggingFace Qwen3 / Qwen2.5 / Llama-3 model
+        into 100% pure-integer tensors on `device`. Caller may immediately `del hf_model`.
+        """
+        cfg = hf_model.config
+        frac_bits = 26 if precision == "q26" else 16
+        scale = float(1 << frac_bits)
+        rope_scale = float(1 << 26) if precision == "q26" else float(1 << 15)
+        head_dim = int(getattr(cfg, "head_dim", cfg.hidden_size // cfg.num_attention_heads))
+        rope_theta = float(getattr(cfg, "rope_theta", 10000.0))
+        eps = float(getattr(cfg, "rms_norm_eps", 1e-6))
+
+        inv_freq = 1.0 / (rope_theta ** (torch.arange(0, head_dim, 2, dtype=torch.float64) / head_dim))
+        pos = torch.arange(max_len, dtype=torch.float64)
+        freqs = torch.outer(pos, inv_freq)
+        cos_q = torch.round(torch.cos(freqs) * rope_scale).to(torch.int64).to(device).contiguous()
+        sin_q = torch.round(torch.sin(freqs) * rope_scale).to(torch.int64).to(device).contiguous()
+
+        def _to_q(t: torch.Tensor) -> torch.Tensor:
+            return torch.round(t.detach().to(torch.float64) * scale).to(torch.int64).to(device).contiguous()
+
+        emb_q = _to_q(hf_model.model.embed_tokens.weight)
+        final_norm_q = _to_q(hf_model.model.norm.weight)
+
+        lm_w = hf_model.lm_head.weight.detach()
+        if lm_head_subset_ids is not None:
+            lm_w = lm_w[list(lm_head_subset_ids)]
+        lm_planes, lm_exp = encode_radix16_s2_e8m0(lm_w.to(device))
+
+        layers: List[PureIntLayerWeights] = []
+        for lyr in hf_model.model.layers:
+            sa = lyr.self_attn
+            mlp = lyr.mlp
+            layers.append(
+                PureIntLayerWeights(
+                    in_norm=_to_q(lyr.input_layernorm.weight),
+                    post_norm=_to_q(lyr.post_attention_layernorm.weight),
+                    q=encode_radix16_s2_e8m0(sa.q_proj.weight.detach().to(device)),
+                    k=encode_radix16_s2_e8m0(sa.k_proj.weight.detach().to(device)),
+                    v=encode_radix16_s2_e8m0(sa.v_proj.weight.detach().to(device)),
+                    o=encode_radix16_s2_e8m0(sa.o_proj.weight.detach().to(device)),
+                    gate=encode_radix16_s2_e8m0(mlp.gate_proj.weight.detach().to(device)),
+                    up=encode_radix16_s2_e8m0(mlp.up_proj.weight.detach().to(device)),
+                    down=encode_radix16_s2_e8m0(mlp.down_proj.weight.detach().to(device)),
+                    q_norm=_to_q(sa.q_norm.weight) if hasattr(sa, "q_norm") and sa.q_norm is not None else None,
+                    k_norm=_to_q(sa.k_norm.weight) if hasattr(sa, "k_norm") and sa.k_norm is not None else None,
+                    q_bias=_to_q(sa.q_proj.bias) if getattr(sa.q_proj, "bias", None) is not None else None,
+                    k_bias=_to_q(sa.k_proj.bias) if getattr(sa.k_proj, "bias", None) is not None else None,
+                    v_bias=_to_q(sa.v_proj.bias) if getattr(sa.v_proj, "bias", None) is not None else None,
+                )
+            )
+
+        return cls(
+            emb_q=emb_q,
+            final_norm_q=final_norm_q,
+            lm_head_planes=lm_planes,
+            lm_head_exp=lm_exp,
+            cos_q=cos_q,
+            sin_q=sin_q,
+            layers=layers,
+            n_q_heads=cfg.num_attention_heads,
+            n_kv_heads=cfg.num_key_value_heads,
+            head_dim=head_dim,
+            precision=precision,
+            eps=eps,
+        )
+
+    @torch.no_grad()
+    def _linear(self, x_q: torch.Tensor, w_pair: Tuple[torch.Tensor, torch.Tensor], bias_q: Optional[torch.Tensor] = None) -> torch.Tensor:
+        """100% pure-integer Triton Q32 multi-slice INT4 linear (ZERO float ops)."""
+        assert x_q.dtype == torch.int64
+        w_planes, e_w = w_pair
+        orig = x_q.shape
+        x2 = x_q.reshape(-1, orig[-1])
+        if self.precision == "q26":
+            # Q26 >> 8 -> Q18 int32 (fits |x| < 8192 with 18 frac bits); E_BASE=-16 -> y in Q34 -> >> 8 => Q26!
+            x_i32 = ((x2 + 128) >> 8).to(torch.int32).contiguous()
+            y_q34 = tpi.triton_q32_int4_linear(x_i32, w_planes, e_w, e_base=-16)
+            y_q = (y_q34 + 128) >> 8
+        else:
+            # Q16 >> 4 -> Q12 int32; E_BASE=-16 -> y in Q28 -> >> 12 => Q16!
+            x_i32 = (x2 >> 4).to(torch.int32).contiguous()
+            y_q28 = tpi.triton_q32_int4_linear(x_i32, w_planes, e_w, e_base=-16)
+            y_q = y_q28 >> 12
+        y_q = y_q.reshape(*orig[:-1], w_planes.shape[1])
+        if bias_q is not None:
+            y_q = y_q + bias_q
+        return y_q
+
+    @torch.no_grad()
+    def _rmsnorm(self, x_q: torch.Tensor, w_q: torch.Tensor) -> torch.Tensor:
+        if self.precision == "q26":
+            return tpi.triton_int_rmsnorm_q26(x_q, w_q, eps_q26_sq=self.eps_q26_sq)
+        return tpi.triton_int_rmsnorm(x_q, w_q, eps_q24=self.eps_q24)
+
+    @torch.no_grad()
+    def _rope(self, x_q: torch.Tensor, cos_q: torch.Tensor, sin_q: torch.Tensor) -> torch.Tensor:
+        if self.precision == "q26":
+            return tpi.triton_int_rope_q26(x_q, cos_q, sin_q)
+        return tpi.triton_int_rope(x_q, cos_q, sin_q)
+
+    @torch.no_grad()
+    def _gqa_attention(self, q_q: torch.Tensor, k_q: torch.Tensor, v_q: torch.Tensor) -> torch.Tensor:
+        """100% pure-int64 Causal GQA Attention via Triton pure-int64 BMM + Triton pure-int64 Softmax."""
+        assert q_q.dtype == torch.int64 and k_q.dtype == torch.int64 and v_q.dtype == torch.int64
+        B, T, Hq, D = q_q.shape
+        rep = Hq // self.n_kv_heads
+        k_exp = k_q.repeat_interleave(rep, dim=2)
+        v_exp = v_q.repeat_interleave(rep, dim=2)
+
+        # Merge (B, Hq) into batch dim BH for Triton pure-int64 BMM: [BH, T, D]
+        BH = B * Hq
+        qt = q_q.permute(0, 2, 1, 3).contiguous().view(BH, T, D)
+        kt = k_exp.permute(0, 2, 1, 3).contiguous().view(BH, T, D)
+        vt = v_exp.permute(0, 2, 1, 3).contiguous().view(BH, T, D)
+
+        causal_mask = torch.triu(torch.ones((T, T), dtype=torch.bool, device=q_q.device), diagonal=1)
+
+        if self.precision == "q26":
+            # Q26 >> 10 -> Q16; Q16 @ K16^T -> Q32 (triton_int64_bmm with shift=6 -> Q26)
+            q16 = qt >> 10
+            k16_t = (kt >> 10).transpose(1, 2).contiguous()
+            raw_q26 = tpi.triton_int64_bmm(q16, k16_t, shift=6)  # [BH, T, T] in Q26
+            # Multiply by 1/sqrt(D) in Q20 -> >> 20 gives Q26!
+            # Split raw_q26 so raw_q26 * inv_sqrt_d_q20 never overflows int64:
+            scores_q26 = ((raw_q26 >> 8) * self.inv_sqrt_d_q20) >> 12
+            causal_neg = -(1 << 36)
+            scores_q26 = torch.where(causal_mask[None, :, :], causal_neg, scores_q26)
+            probs_q30 = tpi.triton_int_softmax_q30(scores_q26)  # [BH, T, T] in Q30
+            # P (Q30 >> 10 -> Q20) @ V (Q26 >> 10 -> Q16) -> Q36; shift=10 -> Q26!
+            p20 = probs_q30 >> 10
+            v16 = vt >> 10
+            out_q26 = tpi.triton_int64_bmm(p20, v16, shift=10)  # [BH, T, D] in Q26
+            return out_q26.view(B, Hq, T, D).permute(0, 2, 1, 3).reshape(B, T, Hq * D)
+        else:
+            # Q16 >> 6 -> Q10; Q10 @ K10^T -> Q20 (shift=0)
+            q10 = qt >> 6
+            k10_t = (kt >> 6).transpose(1, 2).contiguous()
+            s_q20 = tpi.triton_int64_bmm(q10, k10_t, shift=0)
+            scores_q16 = (s_q20 * self.inv_sqrt_d_q16) >> 20
+            causal_neg = -1000000000000
+            scores_q16 = torch.where(causal_mask[None, :, :], causal_neg, scores_q16)
+            probs_q24 = tpi.triton_int_softmax(scores_q16)  # Q24
+            p16 = probs_q24 >> 8
+            out_q16 = tpi.triton_int64_bmm(p16, vt, shift=16)  # [BH, T, D] in Q16
+            return out_q16.view(B, Hq, T, D).permute(0, 2, 1, 3).reshape(B, T, Hq * D)
+
+    @torch.no_grad()
+    def _swiglu(self, gate_q: torch.Tensor, up_q: torch.Tensor) -> torch.Tensor:
+        if self.precision == "q26":
+            s_q26 = tpi.triton_int_silu_q26(gate_q)
+            # Overflow-safe Q26 * Q26 -> Q26 via >> 6 pre-shift (Q20 * Q20 = Q40 >> 14 -> Q26!)
+            return (((s_q26 + 32) >> 6) * ((up_q + 32) >> 6) + (1 << 13)) >> 14
+        return (tpi.triton_int_silu(gate_q) * up_q) >> 16
+
+    @torch.no_grad()
+    def forward_last_logits_q(self, input_ids: torch.Tensor) -> torch.Tensor:
+        """
+        100% ZERO-FLOAT PURE-INTEGER FORWARD PASS THROUGH ALL LAYERS.
+        Returns last-token logits in int64 Q{self.frac_bits} (ZERO float ops anywhere!).
+        """
+        B, T = input_ids.shape
+        h = self.emb_q[input_ids]
+        assert h.dtype == torch.int64
+        cos = self.cos_q[:T]
+        sin = self.sin_q[:T]
+        Hq, Hkv, D = self.n_q_heads, self.n_kv_heads, self.head_dim
+
+        for lyr in self.layers:
+            xn = self._rmsnorm(h, lyr.in_norm)
+            q = self._linear(xn, lyr.q, lyr.q_bias).view(B, T, Hq, D)
+            k = self._linear(xn, lyr.k, lyr.k_bias).view(B, T, Hkv, D)
+            v = self._linear(xn, lyr.v, lyr.v_bias).view(B, T, Hkv, D)
+            if lyr.q_norm is not None:
+                q = self._rmsnorm(q, lyr.q_norm)
+            if lyr.k_norm is not None:
+                k = self._rmsnorm(k, lyr.k_norm)
+            q = self._rope(q, cos, sin)
+            k = self._rope(k, cos, sin)
+            attn_out = self._gqa_attention(q, k, v)
+            h = h + self._linear(attn_out, lyr.o)
+
+            mn = self._rmsnorm(h, lyr.post_norm)
+            gate = self._linear(mn, lyr.gate)
+            up = self._linear(mn, lyr.up)
+            act = self._swiglu(gate, up)
+            h = h + self._linear(act, lyr.down)
+
+        h_last = self._rmsnorm(h[:, -1:, :], self.final_norm_q)[:, 0, :]
+        logits_q = self._linear(h_last, self.lm_head)
+        assert logits_q.dtype == torch.int64
+        return logits_q

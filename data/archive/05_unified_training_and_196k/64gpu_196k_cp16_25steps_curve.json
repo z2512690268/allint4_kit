@@ -1,0 +1,245 @@
+{
+  "experiment": "64x DomAccel 125B MoE Full 196K Context SFT (CP=16, DP=4, EP=16, GBS=128, lr=1e-5)",
+  "date": "2026-12-22",
+  "official_bf16_baseline": {
+    "status": "OOM_CRASH_AT_STEP_3",
+    "allocated_gb_per_card": 32.47,
+    "reserved_gb_per_card": 87.44,
+    "crash_peak_hbm_gib": 93.5,
+    "steps": [
+      {
+        "step": 0,
+        "lm_loss": 0.5635,
+        "num_micro_batches": 18
+      },
+      {
+        "step": 1,
+        "lm_loss": 0.5114,
+        "num_micro_batches": 18,
+        "grad_norm": 4.9
+      },
+      {
+        "step": 2,
+        "lm_loss": 0.4716,
+        "num_micro_batches": 18
+      },
+      {
+        "step": 3,
+        "status": "OOM_CRASH",
+        "num_micro_batches": 21
+      }
+    ]
+  },
+  "allint4_orthfisher_e8m0_arm_d": {
+    "status": "25_OF_25_STEPS_COMPLETE_331GB_HF_CHECKPOINT_SAVED",
+    "allocated_gb_per_card": 21.55,
+    "cluster_hbm_saved_gb": 698.9,
+    "reserved_gb_per_card": 80.74,
+    "hardware_integer_tc_flops_pct": 88.4,
+    "hf_checkpoint_size_gb": 331,
+    "hf_safetensors_shards": 177,
+    "n_steps": 25,
+    "steps": [
+      {
+        "step": 0,
+        "lm_loss": 0.5649,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 193600,
+        "grad_norm": 6.078,
+        "train_step_s": 644.8
+      },
+      {
+        "step": 1,
+        "lm_loss": 0.4923,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 195100,
+        "grad_norm": 4.358,
+        "train_step_s": 606.7
+      },
+      {
+        "step": 2,
+        "lm_loss": 0.4548,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 195600,
+        "grad_norm": 1.777,
+        "train_step_s": 611.9
+      },
+      {
+        "step": 3,
+        "lm_loss": 0.4547,
+        "num_micro_batches": 21,
+        "pack_total_seqlen": 191700,
+        "grad_norm": 0.7622,
+        "train_step_s": 657.7
+      },
+      {
+        "step": 4,
+        "lm_loss": 0.4368,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 192100,
+        "grad_norm": 0.8385,
+        "train_step_s": 604.5
+      },
+      {
+        "step": 5,
+        "lm_loss": 0.4357,
+        "num_micro_batches": 19,
+        "pack_total_seqlen": 192600,
+        "grad_norm": 0.4829,
+        "train_step_s": 639.8
+      },
+      {
+        "step": 6,
+        "lm_loss": 0.4324,
+        "num_micro_batches": 20,
+        "pack_total_seqlen": 190600,
+        "grad_norm": 0.5634,
+        "train_step_s": 656.7
+      },
+      {
+        "step": 7,
+        "lm_loss": 0.44,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 194000,
+        "grad_norm": 0.4624,
+        "train_step_s": 642.5
+      },
+      {
+        "step": 8,
+        "lm_loss": 0.4391,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 192800,
+        "grad_norm": 0.3756,
+        "train_step_s": 605.2
+      },
+      {
+        "step": 9,
+        "lm_loss": 0.4326,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 194900,
+        "grad_norm": 0.4197,
+        "train_step_s": 626.6
+      },
+      {
+        "step": 10,
+        "lm_loss": 0.4237,
+        "num_micro_batches": 19,
+        "pack_total_seqlen": 195700,
+        "grad_norm": 0.3584,
+        "train_step_s": 641.3
+      },
+      {
+        "step": 11,
+        "lm_loss": 0.4193,
+        "num_micro_batches": 19,
+        "pack_total_seqlen": 194500,
+        "grad_norm": 0.3084,
+        "train_step_s": 652.1
+      },
+      {
+        "step": 12,
+        "lm_loss": 0.4193,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 193500,
+        "grad_norm": 0.3329,
+        "train_step_s": 617.6
+      },
+      {
+        "step": 13,
+        "lm_loss": 0.417,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 193600,
+        "grad_norm": 0.2541,
+        "train_step_s": 630.4
+      },
+      {
+        "step": 14,
+        "lm_loss": 0.4315,
+        "num_micro_batches": 17,
+        "pack_total_seqlen": 194100,
+        "grad_norm": 0.2818,
+        "train_step_s": 587.5
+      },
+      {
+        "step": 15,
+        "lm_loss": 0.4209,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 191500,
+        "grad_norm": 0.2371,
+        "train_step_s": 616.3
+      },
+      {
+        "step": 16,
+        "lm_loss": 0.4165,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 189200,
+        "grad_norm": 0.2264,
+        "train_step_s": 617.6
+      },
+      {
+        "step": 17,
+        "lm_loss": 0.4191,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 193900,
+        "grad_norm": 0.216,
+        "train_step_s": 620.7
+      },
+      {
+        "step": 18,
+        "lm_loss": 0.4258,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 196200,
+        "grad_norm": 0.2143,
+        "train_step_s": 620.6
+      },
+      {
+        "step": 19,
+        "lm_loss": 0.4104,
+        "num_micro_batches": 17,
+        "pack_total_seqlen": 194800,
+        "grad_norm": 0.2168,
+        "train_step_s": 587.6
+      },
+      {
+        "step": 20,
+        "lm_loss": 0.4172,
+        "num_micro_batches": 20,
+        "pack_total_seqlen": 194100,
+        "grad_norm": 0.196,
+        "train_step_s": 676.1
+      },
+      {
+        "step": 21,
+        "lm_loss": 0.4092,
+        "num_micro_batches": 17,
+        "pack_total_seqlen": 196200,
+        "grad_norm": 0.1937,
+        "train_step_s": 591.9
+      },
+      {
+        "step": 22,
+        "lm_loss": 0.4086,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 195100,
+        "grad_norm": 0.1901,
+        "train_step_s": 627.1
+      },
+      {
+        "step": 23,
+        "lm_loss": 0.4108,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 195500,
+        "grad_norm": 0.2083,
+        "train_step_s": 592.2
+      },
+      {
+        "step": 24,
+        "lm_loss": 0.4155,
+        "num_micro_batches": 18,
+        "pack_total_seqlen": 195600,
+        "grad_norm": 0.1976,
+        "train_step_s": 631.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# Core lightweight dependencies for CPU HPC + PyTorch verification (./reproduce.sh all-cpu-tests & v22-tests)
+numpy>=1.24
+torch>=2.5

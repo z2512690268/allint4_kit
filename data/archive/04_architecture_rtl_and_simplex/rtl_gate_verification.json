@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "elapsed_s": 83.02,
+  "total_mismatches": 0,
+  "total_cycles_verified": 226896,
+  "tests": [
+    {
+      "module": "ucmc_h128_butterfly",
+      "comb_gates": 1496,
+      "dffs": 2159,
+      "cycles": 652,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_tau_slice_ctrl",
+      "comb_gates": 185,
+      "dffs": 7,
+      "cycles": 2000,
+      "formal_equiv": true,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_int4_systolic_pe",
+      "comb_gates": 1489,
+      "dffs": 72,
+      "cycles": 150456,
+      "exhaustive_int8_pairs": 65536,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_e8m0_block_accum",
+      "comb_gates": 1141,
+      "dffs": 50,
+      "cycles": 1000,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_int4_systolic_tile4x4",
+      "comb_gates": 23563,
+      "dffs": 1097,
+      "cycles": 160,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_conformal_mixer",
+      "comb_gates": 9828,
+      "dffs": 405,
+      "cycles": 4500,
+      "accepted_tokens": 4200,
+      "retired_tokens": 4200,
+      "max_denom_t4200": 64588242,
+      "overflow_free_4096": true,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_e8m0_opt_unit",
+      "comb_gates": 3611,
+      "dffs": 155,
+      "cycles": 65536,
+      "full_65536_debruijn_verified": true,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "ucmc_core_top",
+      "comb_gates": 39664,
+      "dffs": 3805,
+      "cycles": 2560,
+      "full_h128_frame_bit_exact": true,
+      "integrated_training_step_verified": true,
+      "final_w_out": -21773,
+      "fpu_units": 0,
+      "sfu_units": 0,
+      "mismatches": 0,
+      "pass": true
+    },
+    {
+      "module": "bf16_mac_pe_ieee_corners",
+      "comb_gates": 1983,
+      "dffs": 64,
+      "cycles": 32,
+      "corner_sequences": 6,
+      "mismatches": 0,
+      "pass": true
+    }
+  ]
+}

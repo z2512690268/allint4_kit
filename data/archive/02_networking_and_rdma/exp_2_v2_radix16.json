@@ -1,0 +1,828 @@
+{
+  "experiment": "SIGCOMM-Exp2 v2: Signed Balanced Radix-16 Disaggregated KV Migration + Mid-Riser Ablation",
+  "model": "Qwen3-4B",
+  "gpu": "NVIDIA H20",
+  "prefix_len": 512,
+  "suffix_len": 128,
+  "n_eval_seqs": 12,
+  "kv_elems_per_seq": 37748736,
+  "kv_bf16_mb_per_seq": 75.5,
+  "bf16_oracle_decode_ppl": 3.6874,
+  "triton_kv_codec_ms": {
+    "bf16_roce_pfc": 0.0,
+    "bf16_arq_retx": 0.0,
+    "bf16_unprotected_drop": 0.0,
+    "bpnet_dualqueue_radix16": 0.517,
+    "ablation_naive_offset_binary_dq": 0.517,
+    "ablation_radix16_uniform_drop": 0.517,
+    "pet_bpnet_cauchy_mds": 0.897,
+    "fp8_uniform_rs_eqwire": 0.708
+  },
+  "ge_burst_sweep": [
+    {
+      "ge_p_avg": 0.0,
+      "ge_burst_len": 1.0,
+      "schemes": {
+        "bf16_roce_pfc": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.432,
+            "p99_ms": 6.643,
+            "p999_ms": 6.646
+          }
+        },
+        "bf16_arq_retx": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.333,
+            "p99_ms": 6.333,
+            "p999_ms": 6.333
+          }
+        },
+        "bf16_unprotected_drop": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.367,
+            "p99_ms": 6.518,
+            "p999_ms": 6.521
+          }
+        },
+        "fp8_uniform_rs_eqwire": {
+          "decode_ppl": 3.732,
+          "kl_vs_bf16": 0.010705,
+          "top1_match_pct": 98.49,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6953,
+            "wire_mb_per_seq": 62.313,
+            "gpu_codec_ms": 0.708,
+            "p50_ms": 5.771,
+            "p99_ms": 5.89,
+            "p999_ms": 5.892
+          }
+        },
+        "bpnet_dualqueue_radix16": {
+          "decode_ppl": 3.6908,
+          "kl_vs_bf16": 0.001056,
+          "top1_match_pct": 99.02,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.775,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "pet_bpnet_cauchy_mds": {
+          "decode_ppl": 3.6908,
+          "kl_vs_bf16": 0.001056,
+          "top1_match_pct": 99.02,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6944,
+            "wire_mb_per_seq": 62.309,
+            "gpu_codec_ms": 0.897,
+            "p50_ms": 5.959,
+            "p99_ms": 6.079,
+            "p999_ms": 6.081
+          }
+        },
+        "ablation_naive_offset_binary_dq": {
+          "decode_ppl": 3.7186,
+          "kl_vs_bf16": 0.004739,
+          "top1_match_pct": 99.15,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.775,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "ablation_radix16_uniform_drop": {
+          "decode_ppl": 3.6908,
+          "kl_vs_bf16": 0.001056,
+          "top1_match_pct": 99.02,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.775,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        }
+      }
+    },
+    {
+      "ge_p_avg": 0.05,
+      "ge_burst_len": 8.0,
+      "schemes": {
+        "bf16_roce_pfc": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.81,
+            "p99_ms": 7.315,
+            "p999_ms": 7.505
+          }
+        },
+        "bf16_arq_retx": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 8.984,
+            "p99_ms": 12.277,
+            "p999_ms": 14.966
+          }
+        },
+        "bf16_unprotected_drop": {
+          "decode_ppl": 3.9394,
+          "kl_vs_bf16": 0.074561,
+          "top1_match_pct": 91.93,
+          "plane0_survival_pct": 94.87,
+          "plane1_survival_pct": 94.87,
+          "stripe_cliff_failure_pct": 5.13,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.367,
+            "p99_ms": 6.518,
+            "p999_ms": 6.521
+          }
+        },
+        "fp8_uniform_rs_eqwire": {
+          "decode_ppl": 3.732,
+          "kl_vs_bf16": 0.010705,
+          "top1_match_pct": 98.49,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6953,
+            "wire_mb_per_seq": 62.313,
+            "gpu_codec_ms": 0.708,
+            "p50_ms": 5.776,
+            "p99_ms": 5.89,
+            "p999_ms": 5.892
+          }
+        },
+        "bpnet_dualqueue_radix16": {
+          "decode_ppl": 3.6771,
+          "kl_vs_bf16": 0.008802,
+          "top1_match_pct": 97.97,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 90.01,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.775,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "pet_bpnet_cauchy_mds": {
+          "decode_ppl": 3.6883,
+          "kl_vs_bf16": 0.00319,
+          "top1_match_pct": 98.16,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 94.31,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6944,
+            "wire_mb_per_seq": 62.309,
+            "gpu_codec_ms": 0.897,
+            "p50_ms": 5.964,
+            "p99_ms": 6.079,
+            "p999_ms": 6.081
+          }
+        },
+        "ablation_naive_offset_binary_dq": {
+          "decode_ppl": 5.4491,
+          "kl_vs_bf16": 0.408643,
+          "top1_match_pct": 85.96,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 90.01,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.775,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "ablation_radix16_uniform_drop": {
+          "decode_ppl": 3.9298,
+          "kl_vs_bf16": 0.07418,
+          "top1_match_pct": 91.86,
+          "plane0_survival_pct": 94.87,
+          "plane1_survival_pct": 94.87,
+          "stripe_cliff_failure_pct": 5.13,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.775,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        }
+      }
+    },
+    {
+      "ge_p_avg": 0.1,
+      "ge_burst_len": 8.0,
+      "schemes": {
+        "bf16_roce_pfc": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 7.203,
+            "p99_ms": 7.885,
+            "p999_ms": 8.164
+          }
+        },
+        "bf16_arq_retx": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 10.827,
+            "p99_ms": 15.437,
+            "p999_ms": 24.473
+          }
+        },
+        "bf16_unprotected_drop": {
+          "decode_ppl": 4.2872,
+          "kl_vs_bf16": 0.196398,
+          "top1_match_pct": 89.7,
+          "plane0_survival_pct": 89.99,
+          "plane1_survival_pct": 89.99,
+          "stripe_cliff_failure_pct": 10.01,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.362,
+            "p99_ms": 6.519,
+            "p999_ms": 6.521
+          }
+        },
+        "fp8_uniform_rs_eqwire": {
+          "decode_ppl": 3.732,
+          "kl_vs_bf16": 0.010705,
+          "top1_match_pct": 98.49,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6953,
+            "wire_mb_per_seq": 62.313,
+            "gpu_codec_ms": 0.708,
+            "p50_ms": 5.767,
+            "p99_ms": 5.89,
+            "p999_ms": 5.892
+          }
+        },
+        "bpnet_dualqueue_radix16": {
+          "decode_ppl": 3.6991,
+          "kl_vs_bf16": 0.013826,
+          "top1_match_pct": 96.72,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 79.61,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.772,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "pet_bpnet_cauchy_mds": {
+          "decode_ppl": 3.7894,
+          "kl_vs_bf16": 0.020733,
+          "top1_match_pct": 96.72,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 57.42,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6944,
+            "wire_mb_per_seq": 62.309,
+            "gpu_codec_ms": 0.897,
+            "p50_ms": 5.956,
+            "p99_ms": 6.079,
+            "p999_ms": 6.08
+          }
+        },
+        "ablation_naive_offset_binary_dq": {
+          "decode_ppl": 7.3428,
+          "kl_vs_bf16": 0.802262,
+          "top1_match_pct": 77.56,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 79.61,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.772,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "ablation_radix16_uniform_drop": {
+          "decode_ppl": 4.2678,
+          "kl_vs_bf16": 0.197872,
+          "top1_match_pct": 89.11,
+          "plane0_survival_pct": 89.99,
+          "plane1_survival_pct": 89.99,
+          "stripe_cliff_failure_pct": 10.01,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.772,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        }
+      }
+    },
+    {
+      "ge_p_avg": 0.2,
+      "ge_burst_len": 8.0,
+      "schemes": {
+        "bf16_roce_pfc": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 7.991,
+            "p99_ms": 8.81,
+            "p999_ms": 9.014
+          }
+        },
+        "bf16_arq_retx": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 20.144,
+            "p99_ms": 25.415,
+            "p999_ms": 25.415
+          }
+        },
+        "bf16_unprotected_drop": {
+          "decode_ppl": 4.566,
+          "kl_vs_bf16": 0.397355,
+          "top1_match_pct": 82.94,
+          "plane0_survival_pct": 80.32,
+          "plane1_survival_pct": 80.32,
+          "stripe_cliff_failure_pct": 19.68,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.365,
+            "p99_ms": 6.518,
+            "p999_ms": 6.521
+          }
+        },
+        "fp8_uniform_rs_eqwire": {
+          "decode_ppl": 3.7405,
+          "kl_vs_bf16": 0.010821,
+          "top1_match_pct": 98.43,
+          "plane0_survival_pct": 99.96,
+          "plane1_survival_pct": 99.96,
+          "stripe_cliff_failure_pct": 0.04,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6953,
+            "wire_mb_per_seq": 62.313,
+            "gpu_codec_ms": 0.708,
+            "p50_ms": 5.77,
+            "p99_ms": 5.891,
+            "p999_ms": 5.892
+          }
+        },
+        "bpnet_dualqueue_radix16": {
+          "decode_ppl": 3.795,
+          "kl_vs_bf16": 0.02166,
+          "top1_match_pct": 96.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 60.46,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.774,
+            "p99_ms": 3.851,
+            "p999_ms": 3.853
+          }
+        },
+        "pet_bpnet_cauchy_mds": {
+          "decode_ppl": 3.8869,
+          "kl_vs_bf16": 0.050846,
+          "top1_match_pct": 94.36,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 2.47,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6944,
+            "wire_mb_per_seq": 62.309,
+            "gpu_codec_ms": 0.897,
+            "p50_ms": 5.959,
+            "p99_ms": 6.08,
+            "p999_ms": 6.08
+          }
+        },
+        "ablation_naive_offset_binary_dq": {
+          "decode_ppl": 10.6413,
+          "kl_vs_bf16": 1.234071,
+          "top1_match_pct": 72.18,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 60.46,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.774,
+            "p99_ms": 3.851,
+            "p999_ms": 3.853
+          }
+        },
+        "ablation_radix16_uniform_drop": {
+          "decode_ppl": 4.5364,
+          "kl_vs_bf16": 0.400318,
+          "top1_match_pct": 82.68,
+          "plane0_survival_pct": 80.32,
+          "plane1_survival_pct": 80.32,
+          "stripe_cliff_failure_pct": 19.68,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.774,
+            "p99_ms": 3.851,
+            "p999_ms": 3.853
+          }
+        }
+      }
+    },
+    {
+      "ge_p_avg": 0.35,
+      "ge_burst_len": 8.0,
+      "schemes": {
+        "bf16_roce_pfc": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 9.142,
+            "p99_ms": 10.34,
+            "p999_ms": 10.608
+          }
+        },
+        "bf16_arq_retx": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 26.829,
+            "p99_ms": 26.829,
+            "p999_ms": 26.829
+          }
+        },
+        "bf16_unprotected_drop": {
+          "decode_ppl": 7.0044,
+          "kl_vs_bf16": 0.973037,
+          "top1_match_pct": 68.64,
+          "plane0_survival_pct": 65.05,
+          "plane1_survival_pct": 65.05,
+          "stripe_cliff_failure_pct": 34.95,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.358,
+            "p99_ms": 6.516,
+            "p999_ms": 6.52
+          }
+        },
+        "fp8_uniform_rs_eqwire": {
+          "decode_ppl": 16.1764,
+          "kl_vs_bf16": 1.814748,
+          "top1_match_pct": 58.07,
+          "plane0_survival_pct": 60.73,
+          "plane1_survival_pct": 60.73,
+          "stripe_cliff_failure_pct": 39.27,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6953,
+            "wire_mb_per_seq": 62.313,
+            "gpu_codec_ms": 0.708,
+            "p50_ms": 5.769,
+            "p99_ms": 5.89,
+            "p999_ms": 5.892
+          }
+        },
+        "bpnet_dualqueue_radix16": {
+          "decode_ppl": 3.801,
+          "kl_vs_bf16": 0.036779,
+          "top1_match_pct": 94.88,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 30.19,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.77,
+            "p99_ms": 3.851,
+            "p999_ms": 3.853
+          }
+        },
+        "pet_bpnet_cauchy_mds": {
+          "decode_ppl": 3.8621,
+          "kl_vs_bf16": 0.055344,
+          "top1_match_pct": 94.42,
+          "plane0_survival_pct": 99.75,
+          "plane1_survival_pct": 0.0,
+          "stripe_cliff_failure_pct": 0.25,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6944,
+            "wire_mb_per_seq": 62.309,
+            "gpu_codec_ms": 0.897,
+            "p50_ms": 5.957,
+            "p99_ms": 6.079,
+            "p999_ms": 6.081
+          }
+        },
+        "ablation_naive_offset_binary_dq": {
+          "decode_ppl": 533.0773,
+          "kl_vs_bf16": 5.538937,
+          "top1_match_pct": 13.65,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 30.19,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.77,
+            "p99_ms": 3.851,
+            "p999_ms": 3.853
+          }
+        },
+        "ablation_radix16_uniform_drop": {
+          "decode_ppl": 7.1827,
+          "kl_vs_bf16": 0.995357,
+          "top1_match_pct": 68.18,
+          "plane0_survival_pct": 65.05,
+          "plane1_survival_pct": 65.05,
+          "stripe_cliff_failure_pct": 34.95,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.77,
+            "p99_ms": 3.851,
+            "p999_ms": 3.853
+          }
+        }
+      }
+    },
+    {
+      "ge_p_avg": 0.45,
+      "ge_burst_len": 8.0,
+      "schemes": {
+        "bf16_roce_pfc": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 9.942,
+            "p99_ms": 11.228,
+            "p999_ms": 11.697
+          }
+        },
+        "bf16_arq_retx": {
+          "decode_ppl": 3.6874,
+          "kl_vs_bf16": 0.0,
+          "top1_match_pct": 100.0,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 100.0,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 27.771,
+            "p99_ms": 27.771,
+            "p999_ms": 27.771
+          }
+        },
+        "bf16_unprotected_drop": {
+          "decode_ppl": 12.2782,
+          "kl_vs_bf16": 1.58274,
+          "top1_match_pct": 58.73,
+          "plane0_survival_pct": 56.32,
+          "plane1_survival_pct": 56.32,
+          "stripe_cliff_failure_pct": 43.68,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 16.0,
+            "wire_mb_per_seq": 78.534,
+            "gpu_codec_ms": 0.0,
+            "p50_ms": 6.358,
+            "p99_ms": 6.518,
+            "p999_ms": 6.521
+          }
+        },
+        "fp8_uniform_rs_eqwire": {
+          "decode_ppl": 16.3821,
+          "kl_vs_bf16": 1.729809,
+          "top1_match_pct": 65.09,
+          "plane0_survival_pct": 6.35,
+          "plane1_survival_pct": 6.35,
+          "stripe_cliff_failure_pct": 93.65,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6953,
+            "wire_mb_per_seq": 62.313,
+            "gpu_codec_ms": 0.708,
+            "p50_ms": 5.768,
+            "p99_ms": 5.89,
+            "p999_ms": 5.892
+          }
+        },
+        "bpnet_dualqueue_radix16": {
+          "decode_ppl": 3.8637,
+          "kl_vs_bf16": 0.050146,
+          "top1_match_pct": 95.08,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 10.98,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.77,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "pet_bpnet_cauchy_mds": {
+          "decode_ppl": 5.8792,
+          "kl_vs_bf16": 0.562155,
+          "top1_match_pct": 81.5,
+          "plane0_survival_pct": 83.91,
+          "plane1_survival_pct": 0.0,
+          "stripe_cliff_failure_pct": 16.09,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 12.6944,
+            "wire_mb_per_seq": 62.309,
+            "gpu_codec_ms": 0.897,
+            "p50_ms": 5.956,
+            "p99_ms": 6.078,
+            "p999_ms": 6.081
+          }
+        },
+        "ablation_naive_offset_binary_dq": {
+          "decode_ppl": 661.9419,
+          "kl_vs_bf16": 5.715878,
+          "top1_match_pct": 12.27,
+          "plane0_survival_pct": 100.0,
+          "plane1_survival_pct": 10.98,
+          "stripe_cliff_failure_pct": 0.0,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.77,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        },
+        "ablation_radix16_uniform_drop": {
+          "decode_ppl": 12.3315,
+          "kl_vs_bf16": 1.59199,
+          "top1_match_pct": 58.46,
+          "plane0_survival_pct": 56.32,
+          "plane1_survival_pct": 56.32,
+          "stripe_cliff_failure_pct": 43.68,
+          "latency_100gbps_ms": {
+            "wire_bits_per_elem": 8.125,
+            "wire_mb_per_seq": 39.881,
+            "gpu_codec_ms": 0.517,
+            "p50_ms": 3.77,
+            "p99_ms": 3.852,
+            "p999_ms": 3.853
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_s": 68.6
+}

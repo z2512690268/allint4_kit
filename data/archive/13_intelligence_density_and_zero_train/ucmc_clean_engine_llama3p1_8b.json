@@ -1,0 +1,73 @@
+{
+  "schema": "ucmc_clean_engine_o1_kv_live_llm_verification",
+  "model_id": "Llama-3.1-8B-Instruct",
+  "device": "NVIDIA H20",
+  "elapsed_s": 119.01,
+  "weight_compression": {
+    "orig_gb": 14.958,
+    "packed_gb": 4.497,
+    "disk_gb": null,
+    "compress_x": 3.33,
+    "counts": {
+      "int4_fused": 196,
+      "int8_s2": 29,
+      "embed_int4": 1
+    },
+    "auto_mckp_s2_layers": [
+      0,
+      1,
+      30,
+      31
+    ]
+  },
+  "bf16_full_kv": {
+    "ctx_4096": {
+      "tokens": 3637,
+      "pass": true,
+      "output": "749281. Remember this exact code. \nNote: The code is mention",
+      "time_s": 2.06,
+      "kv_mb": 454.6,
+      "peak_vram_gb": 15.84
+    },
+    "ctx_16384": {
+      "tokens": 14636,
+      "pass": true,
+      "output": "385194. Remember this code. \nNote: The above text is a gener",
+      "time_s": 2.91,
+      "kv_mb": 1829.5,
+      "peak_vram_gb": 18.4
+    }
+  },
+  "ucmc_clean_engine_o1": {
+    "ctx_4096": {
+      "tokens": 3637,
+      "pass": true,
+      "output": "749281. Remember this exact code. \nNote: The code is mention",
+      "time_s": 3.69,
+      "ucmc_o1_cache_mb": 40.75,
+      "vs_bf16_full_kv_mb": 454.6,
+      "kv_reduction_x": 11.2,
+      "peak_vram_gb": 6.66
+    },
+    "ctx_16384": {
+      "tokens": 14636,
+      "pass": true,
+      "output": "385194. Remember this code. \n\nNote: The code is hidden in th",
+      "time_s": 9.76,
+      "ucmc_o1_cache_mb": 40.75,
+      "vs_bf16_full_kv_mb": 1829.5,
+      "kv_reduction_x": 44.9,
+      "peak_vram_gb": 6.66
+    },
+    "ctx_32768": {
+      "tokens": 29290,
+      "pass": true,
+      "output": "916402. Remember this code. \n\nNote: The code is hidden in th",
+      "time_s": 18.32,
+      "ucmc_o1_cache_mb": 40.75,
+      "vs_bf16_full_kv_mb": 3661.2,
+      "kv_reduction_x": 89.8,
+      "peak_vram_gb": 6.66
+    }
+  }
+}

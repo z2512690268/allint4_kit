@@ -1,0 +1,522 @@
+{
+  "experiment": "P0-U9-CausalOnline Strictly Causal Online Monotone KV Renormalization + Dual-Suffix 0.000000 Audit + N=64 NIAH",
+  "model": "Qwen3-4B",
+  "ppl_corpus_honest_label": "GSM8K-Eval continuous token stream (L=2048, 4 seqs = 8,188 tokens; WikiText-2 not present locally)",
+  "dual_suffix_causal_invariance_audit": {
+    "prefix_len": 512,
+    "total_len": 1024,
+    "num_layers_checked": 36,
+    "max_prefix_S_allocation_diff": 0,
+    "max_prefix_kv_scale_diff": 0.0,
+    "max_prefix_logits_abs_diff": 0.0,
+    "strictly_zero_future_leakage": true
+  },
+  "bf16_oracle": {
+    "mode": "bf16",
+    "target_payload_bits": 16.0,
+    "actual_payload_bits": 16.0,
+    "scale_overhead_g32_bits": 0.0,
+    "total_physical_kv_bits": 16.0,
+    "ppl_L2048_gsm8k_stream": 3.05,
+    "niah_N64_correct": 63,
+    "niah_N64_total": 64,
+    "niah_N64_acc_pct": 98.44,
+    "niah_N64_ci95_clopper_pearson": [
+      91.6,
+      99.96
+    ],
+    "niah_N64_by_depth_pct": {
+      "10pct": 93.8,
+      "25pct": 100.0,
+      "50pct": 100.0,
+      "75pct": 100.0
+    },
+    "niah_N64_passkey_nll": 0.0119,
+    "emergent_tiers": {
+      "f0_pct": 0.0,
+      "f1_pct": 0.0,
+      "f2_pct": 0.0,
+      "f3_pct": 0.0,
+      "f4_pct": 0.0
+    }
+  },
+  "budget_sweep": [
+    {
+      "target_budget_bits": 1.0,
+      "streaming_llm": {
+        "mode": "streaming_llm",
+        "target_payload_bits": 1.0,
+        "actual_payload_bits": 1.0,
+        "scale_overhead_g32_bits": 0.0,
+        "total_physical_kv_bits": 1.0,
+        "ppl_L2048_gsm8k_stream": 4.1408,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 2.8614,
+        "emergent_tiers": {
+          "f0_pct": 93.75,
+          "f1_pct": 0.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 6.25
+        }
+      },
+      "uniform_causal_g32": {
+        "mode": "uniform_causal_g32",
+        "target_payload_bits": 1.0,
+        "actual_payload_bits": 1.0,
+        "scale_overhead_g32_bits": 0.5,
+        "total_physical_kv_bits": 1.5,
+        "ppl_L2048_gsm8k_stream": 1509.2664,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 3.9581,
+        "emergent_tiers": {
+          "f0_pct": 0.0,
+          "f1_pct": 100.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      },
+      "thm_u9_causal_online": {
+        "mode": "thm_u9_causal_online",
+        "target_payload_bits": 1.0,
+        "actual_payload_bits": 1.0,
+        "scale_overhead_g32_bits": 0.059,
+        "total_physical_kv_bits": 1.059,
+        "ppl_L2048_gsm8k_stream": 3.5658,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 3.0496,
+        "emergent_tiers": {
+          "f0_pct": 84.96,
+          "f1_pct": 11.72,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 3.32
+        }
+      },
+      "thm_u9_offline_oracle": {
+        "mode": "thm_u9_offline_oracle",
+        "target_payload_bits": 1.0,
+        "actual_payload_bits": 1.0,
+        "scale_overhead_g32_bits": 0.125,
+        "total_physical_kv_bits": 1.125,
+        "ppl_L2048_gsm8k_stream": 3.9545,
+        "niah_N64_correct": 45,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 70.31,
+        "niah_N64_ci95_clopper_pearson": [
+          57.58,
+          81.09
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 68.8,
+          "25pct": 75.0,
+          "50pct": 75.0,
+          "75pct": 62.5
+        },
+        "niah_N64_passkey_nll": 0.2139,
+        "emergent_tiers": {
+          "f0_pct": 75.02,
+          "f1_pct": 24.97,
+          "f2_pct": 0.02,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      }
+    },
+    {
+      "target_budget_bits": 2.0,
+      "streaming_llm": {
+        "mode": "streaming_llm",
+        "target_payload_bits": 2.0,
+        "actual_payload_bits": 2.0,
+        "scale_overhead_g32_bits": 0.0,
+        "total_physical_kv_bits": 2.0,
+        "ppl_L2048_gsm8k_stream": 3.4117,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 2.7876,
+        "emergent_tiers": {
+          "f0_pct": 87.5,
+          "f1_pct": 0.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 12.5
+        }
+      },
+      "uniform_causal_g32": {
+        "mode": "uniform_causal_g32",
+        "target_payload_bits": 2.0,
+        "actual_payload_bits": 2.0,
+        "scale_overhead_g32_bits": 0.5,
+        "total_physical_kv_bits": 2.5,
+        "ppl_L2048_gsm8k_stream": 92.119,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 4.1494,
+        "emergent_tiers": {
+          "f0_pct": 0.0,
+          "f1_pct": 100.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      },
+      "thm_u9_causal_online": {
+        "mode": "thm_u9_causal_online",
+        "target_payload_bits": 2.0,
+        "actual_payload_bits": 2.0,
+        "scale_overhead_g32_bits": 0.182,
+        "total_physical_kv_bits": 2.182,
+        "ppl_L2048_gsm8k_stream": 3.2686,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 2.1553,
+        "emergent_tiers": {
+          "f0_pct": 60.21,
+          "f1_pct": 36.22,
+          "f2_pct": 0.25,
+          "f3_pct": 0.0,
+          "f4_pct": 3.32
+        }
+      },
+      "thm_u9_offline_oracle": {
+        "mode": "thm_u9_offline_oracle",
+        "target_payload_bits": 2.0,
+        "actual_payload_bits": 2.0,
+        "scale_overhead_g32_bits": 0.243,
+        "total_physical_kv_bits": 2.243,
+        "ppl_L2048_gsm8k_stream": 3.1912,
+        "niah_N64_correct": 63,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 98.44,
+        "niah_N64_ci95_clopper_pearson": [
+          91.6,
+          99.96
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 100.0,
+          "25pct": 93.8,
+          "50pct": 100.0,
+          "75pct": 100.0
+        },
+        "niah_N64_passkey_nll": 0.0188,
+        "emergent_tiers": {
+          "f0_pct": 51.39,
+          "f1_pct": 47.22,
+          "f2_pct": 1.39,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      }
+    },
+    {
+      "target_budget_bits": 3.0,
+      "streaming_llm": {
+        "mode": "streaming_llm",
+        "target_payload_bits": 3.0,
+        "actual_payload_bits": 3.0,
+        "scale_overhead_g32_bits": 0.0,
+        "total_physical_kv_bits": 3.0,
+        "ppl_L2048_gsm8k_stream": 3.2373,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 2.7472,
+        "emergent_tiers": {
+          "f0_pct": 81.25,
+          "f1_pct": 0.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 18.75
+        }
+      },
+      "uniform_causal_g32": {
+        "mode": "uniform_causal_g32",
+        "target_payload_bits": 3.0,
+        "actual_payload_bits": 3.0,
+        "scale_overhead_g32_bits": 0.5,
+        "total_physical_kv_bits": 3.5,
+        "ppl_L2048_gsm8k_stream": 3.6637,
+        "niah_N64_correct": 49,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 76.56,
+        "niah_N64_ci95_clopper_pearson": [
+          64.31,
+          86.25
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 81.2,
+          "25pct": 56.2,
+          "50pct": 81.2,
+          "75pct": 87.5
+        },
+        "niah_N64_passkey_nll": 0.2515,
+        "emergent_tiers": {
+          "f0_pct": 0.0,
+          "f1_pct": 100.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      },
+      "thm_u9_causal_online": {
+        "mode": "thm_u9_causal_online",
+        "target_payload_bits": 3.0,
+        "actual_payload_bits": 3.0,
+        "scale_overhead_g32_bits": 0.286,
+        "total_physical_kv_bits": 3.286,
+        "ppl_L2048_gsm8k_stream": 3.0435,
+        "niah_N64_correct": 14,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 21.88,
+        "niah_N64_ci95_clopper_pearson": [
+          12.51,
+          33.97
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 18.8,
+          "25pct": 25.0,
+          "50pct": 25.0,
+          "75pct": 18.8
+        },
+        "niah_N64_passkey_nll": 1.1541,
+        "emergent_tiers": {
+          "f0_pct": 39.55,
+          "f1_pct": 52.54,
+          "f2_pct": 4.59,
+          "f3_pct": 0.0,
+          "f4_pct": 3.32
+        }
+      },
+      "thm_u9_offline_oracle": {
+        "mode": "thm_u9_offline_oracle",
+        "target_payload_bits": 3.0,
+        "actual_payload_bits": 3.0,
+        "scale_overhead_g32_bits": 0.334,
+        "total_physical_kv_bits": 3.334,
+        "ppl_L2048_gsm8k_stream": 2.9696,
+        "niah_N64_correct": 64,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 100.0,
+        "niah_N64_ci95_clopper_pearson": [
+          94.4,
+          100.0
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 100.0,
+          "25pct": 100.0,
+          "50pct": 100.0,
+          "75pct": 100.0
+        },
+        "niah_N64_passkey_nll": 0.0095,
+        "emergent_tiers": {
+          "f0_pct": 33.24,
+          "f1_pct": 58.51,
+          "f2_pct": 8.24,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      }
+    },
+    {
+      "target_budget_bits": 4.0,
+      "streaming_llm": {
+        "mode": "streaming_llm",
+        "target_payload_bits": 4.0,
+        "actual_payload_bits": 4.0,
+        "scale_overhead_g32_bits": 0.0,
+        "total_physical_kv_bits": 4.0,
+        "ppl_L2048_gsm8k_stream": 3.1565,
+        "niah_N64_correct": 0,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 0.0,
+        "niah_N64_ci95_clopper_pearson": [
+          0.0,
+          5.6
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 0.0,
+          "25pct": 0.0,
+          "50pct": 0.0,
+          "75pct": 0.0
+        },
+        "niah_N64_passkey_nll": 2.7454,
+        "emergent_tiers": {
+          "f0_pct": 75.0,
+          "f1_pct": 0.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 25.0
+        }
+      },
+      "uniform_causal_g32": {
+        "mode": "uniform_causal_g32",
+        "target_payload_bits": 4.0,
+        "actual_payload_bits": 4.0,
+        "scale_overhead_g32_bits": 0.5,
+        "total_physical_kv_bits": 4.5,
+        "ppl_L2048_gsm8k_stream": 3.0446,
+        "niah_N64_correct": 64,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 100.0,
+        "niah_N64_ci95_clopper_pearson": [
+          94.4,
+          100.0
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 100.0,
+          "25pct": 100.0,
+          "50pct": 100.0,
+          "75pct": 100.0
+        },
+        "niah_N64_passkey_nll": 0.0079,
+        "emergent_tiers": {
+          "f0_pct": 0.0,
+          "f1_pct": 100.0,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      },
+      "thm_u9_causal_online": {
+        "mode": "thm_u9_causal_online",
+        "target_payload_bits": 4.0,
+        "actual_payload_bits": 4.398,
+        "scale_overhead_g32_bits": 0.483,
+        "total_physical_kv_bits": 4.882,
+        "ppl_L2048_gsm8k_stream": 3.0312,
+        "niah_N64_correct": 64,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 100.0,
+        "niah_N64_ci95_clopper_pearson": [
+          94.4,
+          100.0
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 100.0,
+          "25pct": 100.0,
+          "50pct": 100.0,
+          "75pct": 100.0
+        },
+        "niah_N64_passkey_nll": 0.0089,
+        "emergent_tiers": {
+          "f0_pct": 0.0,
+          "f1_pct": 96.68,
+          "f2_pct": 0.0,
+          "f3_pct": 0.0,
+          "f4_pct": 3.32
+        }
+      },
+      "thm_u9_offline_oracle": {
+        "mode": "thm_u9_offline_oracle",
+        "target_payload_bits": 4.0,
+        "actual_payload_bits": 4.0,
+        "scale_overhead_g32_bits": 0.403,
+        "total_physical_kv_bits": 4.403,
+        "ppl_L2048_gsm8k_stream": 2.9623,
+        "niah_N64_correct": 64,
+        "niah_N64_total": 64,
+        "niah_N64_acc_pct": 100.0,
+        "niah_N64_ci95_clopper_pearson": [
+          94.4,
+          100.0
+        ],
+        "niah_N64_by_depth_pct": {
+          "10pct": 100.0,
+          "25pct": 100.0,
+          "50pct": 100.0,
+          "75pct": 100.0
+        },
+        "niah_N64_passkey_nll": 0.0071,
+        "emergent_tiers": {
+          "f0_pct": 19.5,
+          "f1_pct": 61.0,
+          "f2_pct": 19.49,
+          "f3_pct": 0.0,
+          "f4_pct": 0.0
+        }
+      }
+    }
+  ],
+  "elapsed_s": 1187.83
+}

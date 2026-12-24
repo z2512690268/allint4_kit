@@ -1,0 +1,59 @@
+{
+  "theorem1_crest_contraction": {
+    "k=1": {
+      "trials": 2500,
+      "mean_crest_in": 11.313708498899736,
+      "mean_crest_rht": 1.0,
+      "max_crest_rht": 1.0000000000000004,
+      "upper_sqrt_k": 1.0,
+      "violations": 0
+    },
+    "k=2": {
+      "trials": 2500,
+      "mean_crest_in": 10.19221011424329,
+      "mean_crest_rht": 1.2724893089891227,
+      "max_crest_rht": 1.4142134364097076,
+      "upper_sqrt_k": 1.4142135623730951,
+      "violations": 0
+    },
+    "k=4": {
+      "trials": 2500,
+      "mean_crest_in": 8.798957709629347,
+      "mean_crest_rht": 1.6972138439499596,
+      "max_crest_rht": 1.9992161877943018,
+      "upper_sqrt_k": 2.0,
+      "violations": 0
+    },
+    "k=8": {
+      "trials": 2500,
+      "mean_crest_in": 7.377419482093713,
+      "mean_crest_rht": 2.2572144784979042,
+      "max_crest_rht": 2.7722396814394434,
+      "upper_sqrt_k": 2.8284271247461903,
+      "violations": 0
+    }
+  },
+  "theorem1_walsh_adversary": {
+    "deterministic_H128_crest": 11.31370849898476,
+    "rht128_mean_crest": 2.831821237295885,
+    "rht128_p99_crest": 3.889087296526011,
+    "rht128_max_crest": 5.126524163602468,
+    "hoeffding_delta_1e-3": 4.990577666655775
+  },
+  "theorem1_radix16_zero_slack": {
+    "kappa_fp16_exact": 1.0677083333333333,
+    "kappa_e8m0_exact": 2.1333333333333333,
+    "blocks_tested_per_mode": 10002,
+    "total_checks": 60012,
+    "max_err_over_bound_fp16": 0.999915574175247,
+    "max_err_over_bound_e8m0": 0.9999108522043222,
+    "violations_fp16": 0,
+    "violations_e8m0": 0
+  },
+  "theorem2_alpha_compositing": {
+    "trials": 20000,
+    "violations": 0,
+    "mean_tightness": 0.2874681465771308,
+    "max_tightness": 0.9845209217406345
+  }
+}

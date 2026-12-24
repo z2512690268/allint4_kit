@@ -1,0 +1,550 @@
+{
+  "experiment": "EXP-OSDI-1_coldstart_and_progressive_upgrade_v2",
+  "device": "NVIDIA H20",
+  "io_threads": 8,
+  "models": [
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "bf16_cold_start": {
+        "trials": [
+          {
+            "io_mode": "O_DIRECT",
+            "io_threads": 8,
+            "bf16_bytes": 8044982000,
+            "odirect_parallel_read_s": 3.1333,
+            "odirect_h2d_dma_s": 0.1479,
+            "odirect_total_plus_tok1_s": 4.1883,
+            "hf_cold_load_s": 4.9318,
+            "first_token_compute_s": 0.9071,
+            "cold_ttft_hf_s": 5.8389
+          },
+          {
+            "io_mode": "O_DIRECT",
+            "io_threads": 8,
+            "bf16_bytes": 8044982000,
+            "odirect_parallel_read_s": 1.1625,
+            "odirect_h2d_dma_s": 0.1495,
+            "odirect_total_plus_tok1_s": 1.3447,
+            "hf_cold_load_s": 4.9652,
+            "first_token_compute_s": 0.0326,
+            "cold_ttft_hf_s": 4.9978
+          }
+        ],
+        "cold_ttft_hf_mean_s": 5.4184,
+        "cold_ttft_odirect_mean_s": 2.7665,
+        "odirect_read_mean_s": 2.1479,
+        "bf16_bytes": 8044982000
+      },
+      "bitplane_cold_start": {
+        "tier1_load_timing": {
+          "io_mode": "O_DIRECT",
+          "io_threads": 8,
+          "plane0_bytes": 2624069632,
+          "storage_read_s": 0.3917,
+          "h2d_dma_s": 0.0504,
+          "zero_copy_mount_s": 0.149,
+          "total_load_s": 0.5912
+        },
+        "first_token_compute_s": 0.2944,
+        "cold_ttft_s": 0.8879,
+        "cold_ttft_speedup_vs_hf_bf16": 6.103,
+        "cold_ttft_speedup_vs_odirect_bf16": 3.116,
+        "storage_io_speedup_odirect_vs_bf16": 5.484,
+        "io_bytes_reduction_x": 3.066
+      },
+      "background_upgrade": {
+        "plane1_upgrade": {
+          "plane": 1,
+          "io_mode": "O_DIRECT",
+          "bytes": 1816657920,
+          "storage_read_s": 1.0061,
+          "dma_upgrade_s": 0.1096,
+          "total_upgrade_s": 1.1157,
+          "upgraded_layers": 252
+        },
+        "plane2_upgrade": {
+          "plane": 2,
+          "io_mode": "O_DIRECT",
+          "bytes": 1816657920,
+          "storage_read_s": 1.0256,
+          "dma_upgrade_s": 0.0963,
+          "total_upgrade_s": 1.1219,
+          "upgraded_layers": 252
+        },
+        "steps_served_live_during_upgrade": 2,
+        "downtime_ms": 0.0,
+        "itl_clean_t1": {
+          "n": 15,
+          "mean_ms": 314.461,
+          "p50_ms": 299.086,
+          "p99_ms": 516.547
+        },
+        "itl_during_p1_stream": {
+          "n": 1,
+          "mean_ms": 1254.226,
+          "p50_ms": 1254.226,
+          "p99_ms": 1254.226
+        },
+        "itl_during_p2_stream": {
+          "n": 1,
+          "mean_ms": 1230.457,
+          "p50_ms": 1230.457,
+          "p99_ms": 1230.457
+        },
+        "itl_post_t3": {
+          "n": 15,
+          "mean_ms": 265.045,
+          "p50_ms": 254.476,
+          "p99_ms": 309.737
+        },
+        "p1_stream_interference_pct": 319.35,
+        "p2_stream_interference_pct": 311.41,
+        "progress_timeline": [
+          {
+            "t_rel_s": 7.6611,
+            "plane": 1,
+            "upgraded_layers": 60,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.6626,
+            "plane": 1,
+            "upgraded_layers": 120,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.664,
+            "plane": 1,
+            "upgraded_layers": 180,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.6651,
+            "plane": 1,
+            "upgraded_layers": 240,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.6655,
+            "plane": 1,
+            "upgraded_layers": 252,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 8.905,
+            "plane": 2,
+            "upgraded_layers": 60,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 8.9066,
+            "plane": 2,
+            "upgraded_layers": 120,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 8.9078,
+            "plane": 2,
+            "upgraded_layers": 180,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 8.9089,
+            "plane": 2,
+            "upgraded_layers": 240,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 8.9091,
+            "plane": 2,
+            "upgraded_layers": 252,
+            "total_layers": 252
+          }
+        ]
+      },
+      "quality_trajectory_vs_bf16": {
+        "eval_tokens": 256,
+        "bf16_ppl": 38.0288,
+        "tier1_p0": {
+          "ppl": 41.155,
+          "ppl_delta_vs_bf16": 3.1262,
+          "logit_cosine": 0.99142,
+          "kl_divergence": 0.160704,
+          "top1_token_match_pct": 82.42
+        },
+        "tier2_p0p1": {
+          "ppl": 37.7166,
+          "ppl_delta_vs_bf16": -0.3121,
+          "logit_cosine": 1.003388,
+          "kl_divergence": 0.002223,
+          "top1_token_match_pct": 98.05
+        },
+        "tier3_p0p1p2": {
+          "ppl": 38.0148,
+          "ppl_delta_vs_bf16": -0.014,
+          "logit_cosine": 1.003484,
+          "kl_divergence": 0.001088,
+          "top1_token_match_pct": 98.05
+        }
+      }
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "bf16_cold_start": {
+        "trials": [
+          {
+            "io_mode": "O_DIRECT",
+            "io_threads": 8,
+            "bf16_bytes": 16060556376,
+            "odirect_parallel_read_s": 6.3886,
+            "odirect_h2d_dma_s": 0.2933,
+            "odirect_total_plus_tok1_s": 6.7287,
+            "hf_cold_load_s": 7.5665,
+            "first_token_compute_s": 0.0467,
+            "cold_ttft_hf_s": 7.6133
+          },
+          {
+            "io_mode": "O_DIRECT",
+            "io_threads": 8,
+            "bf16_bytes": 16060556376,
+            "odirect_parallel_read_s": 2.1982,
+            "odirect_h2d_dma_s": 0.2968,
+            "odirect_total_plus_tok1_s": 2.5206,
+            "hf_cold_load_s": 10.7365,
+            "first_token_compute_s": 0.0256,
+            "cold_ttft_hf_s": 10.762
+          }
+        ],
+        "cold_ttft_hf_mean_s": 9.1876,
+        "cold_ttft_odirect_mean_s": 4.6246,
+        "odirect_read_mean_s": 4.2934,
+        "bf16_bytes": 16060556376
+      },
+      "bitplane_cold_start": {
+        "tier1_load_timing": {
+          "io_mode": "O_DIRECT",
+          "io_threads": 8,
+          "plane0_bytes": 5646065664,
+          "storage_read_s": 0.8011,
+          "h2d_dma_s": 0.1076,
+          "zero_copy_mount_s": 0.0691,
+          "total_load_s": 0.9778
+        },
+        "first_token_compute_s": 0.2697,
+        "cold_ttft_s": 1.2487,
+        "cold_ttft_speedup_vs_hf_bf16": 7.358,
+        "cold_ttft_speedup_vs_odirect_bf16": 3.704,
+        "storage_io_speedup_odirect_vs_bf16": 5.359,
+        "io_bytes_reduction_x": 2.845
+      },
+      "background_upgrade": {
+        "plane1_upgrade": {
+          "plane": 1,
+          "io_mode": "O_DIRECT",
+          "bytes": 3489660928,
+          "storage_read_s": 1.8663,
+          "dma_upgrade_s": 0.1907,
+          "total_upgrade_s": 2.057,
+          "upgraded_layers": 224
+        },
+        "plane2_upgrade": {
+          "plane": 2,
+          "io_mode": "O_DIRECT",
+          "bytes": 3489660928,
+          "storage_read_s": 1.9266,
+          "dma_upgrade_s": 0.1893,
+          "total_upgrade_s": 2.1159,
+          "upgraded_layers": 224
+        },
+        "steps_served_live_during_upgrade": 4,
+        "downtime_ms": 0.0,
+        "itl_clean_t1": {
+          "n": 15,
+          "mean_ms": 210.365,
+          "p50_ms": 201.7,
+          "p99_ms": 258.692
+        },
+        "itl_during_p1_stream": {
+          "n": 2,
+          "mean_ms": 1131.122,
+          "p50_ms": 2092.429,
+          "p99_ms": 2092.429
+        },
+        "itl_during_p2_stream": {
+          "n": 2,
+          "mean_ms": 1167.217,
+          "p50_ms": 2150.726,
+          "p99_ms": 2150.726
+        },
+        "itl_post_t3": {
+          "n": 15,
+          "mean_ms": 212.142,
+          "p50_ms": 201.681,
+          "p99_ms": 277.946
+        },
+        "p1_stream_interference_pct": 937.4,
+        "p2_stream_interference_pct": 966.3,
+        "progress_timeline": [
+          {
+            "t_rel_s": 7.0356,
+            "plane": 1,
+            "upgraded_layers": 60,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 7.0371,
+            "plane": 1,
+            "upgraded_layers": 120,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 7.0381,
+            "plane": 1,
+            "upgraded_layers": 180,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 7.0388,
+            "plane": 1,
+            "upgraded_layers": 224,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 9.3403,
+            "plane": 2,
+            "upgraded_layers": 60,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 9.3414,
+            "plane": 2,
+            "upgraded_layers": 120,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 9.3425,
+            "plane": 2,
+            "upgraded_layers": 180,
+            "total_layers": 224
+          },
+          {
+            "t_rel_s": 9.3433,
+            "plane": 2,
+            "upgraded_layers": 224,
+            "total_layers": 224
+          }
+        ]
+      },
+      "quality_trajectory_vs_bf16": {
+        "eval_tokens": 256,
+        "bf16_ppl": 26.3481,
+        "tier1_p0": {
+          "ppl": 29.1198,
+          "ppl_delta_vs_bf16": 2.7717,
+          "logit_cosine": 0.972666,
+          "kl_divergence": 0.115841,
+          "top1_token_match_pct": 81.64
+        },
+        "tier2_p0p1": {
+          "ppl": 26.4416,
+          "ppl_delta_vs_bf16": 0.0935,
+          "logit_cosine": 1.003345,
+          "kl_divergence": 0.001736,
+          "top1_token_match_pct": 97.66
+        },
+        "tier3_p0p1p2": {
+          "ppl": 26.4592,
+          "ppl_delta_vs_bf16": 0.1112,
+          "logit_cosine": 1.003506,
+          "kl_divergence": 0.000909,
+          "top1_token_match_pct": 97.27
+        }
+      }
+    },
+    {
+      "model": "Qwen3-8B",
+      "bf16_cold_start": {
+        "trials": [
+          {
+            "io_mode": "O_DIRECT",
+            "io_threads": 8,
+            "bf16_bytes": 16381516776,
+            "odirect_parallel_read_s": 2.4529,
+            "odirect_h2d_dma_s": 0.2976,
+            "odirect_total_plus_tok1_s": 2.7878,
+            "hf_cold_load_s": 7.8992,
+            "first_token_compute_s": 0.0373,
+            "cold_ttft_hf_s": 7.9365
+          },
+          {
+            "io_mode": "O_DIRECT",
+            "io_threads": 8,
+            "bf16_bytes": 16381516776,
+            "odirect_parallel_read_s": 2.3938,
+            "odirect_h2d_dma_s": 0.3033,
+            "odirect_total_plus_tok1_s": 2.7297,
+            "hf_cold_load_s": 8.2626,
+            "first_token_compute_s": 0.0326,
+            "cold_ttft_hf_s": 8.2953
+          }
+        ],
+        "cold_ttft_hf_mean_s": 8.1159,
+        "cold_ttft_odirect_mean_s": 2.7588,
+        "odirect_read_mean_s": 2.4234,
+        "bf16_bytes": 16381516776
+      },
+      "bitplane_cold_start": {
+        "tier1_load_timing": {
+          "io_mode": "O_DIRECT",
+          "io_threads": 8,
+          "plane0_bytes": 6017359872,
+          "storage_read_s": 0.907,
+          "h2d_dma_s": 0.1137,
+          "zero_copy_mount_s": 0.0747,
+          "total_load_s": 1.0955
+        },
+        "first_token_compute_s": 0.2768,
+        "cold_ttft_s": 1.3738,
+        "cold_ttft_speedup_vs_hf_bf16": 5.908,
+        "cold_ttft_speedup_vs_odirect_bf16": 2.008,
+        "storage_io_speedup_odirect_vs_bf16": 2.672,
+        "io_bytes_reduction_x": 2.722
+      },
+      "background_upgrade": {
+        "plane1_upgrade": {
+          "plane": 1,
+          "io_mode": "O_DIRECT",
+          "bytes": 3472883712,
+          "storage_read_s": 1.9272,
+          "dma_upgrade_s": 0.1866,
+          "total_upgrade_s": 2.1138,
+          "upgraded_layers": 252
+        },
+        "plane2_upgrade": {
+          "plane": 2,
+          "io_mode": "O_DIRECT",
+          "bytes": 3472883712,
+          "storage_read_s": 1.9966,
+          "dma_upgrade_s": 0.1831,
+          "total_upgrade_s": 2.1797,
+          "upgraded_layers": 252
+        },
+        "steps_served_live_during_upgrade": 4,
+        "downtime_ms": 0.0,
+        "itl_clean_t1": {
+          "n": 15,
+          "mean_ms": 209.538,
+          "p50_ms": 194.383,
+          "p99_ms": 302.918
+        },
+        "itl_during_p1_stream": {
+          "n": 2,
+          "mean_ms": 2201.209,
+          "p50_ms": 2238.785,
+          "p99_ms": 2238.785
+        },
+        "itl_during_p2_stream": {
+          "n": 2,
+          "mean_ms": 224.449,
+          "p50_ms": 240.838,
+          "p99_ms": 240.838
+        },
+        "itl_post_t3": {
+          "n": 15,
+          "mean_ms": 236.288,
+          "p50_ms": 237.292,
+          "p99_ms": 307.856
+        },
+        "p1_stream_interference_pct": 1051.74,
+        "p2_stream_interference_pct": 23.9,
+        "progress_timeline": [
+          {
+            "t_rel_s": 7.4591,
+            "plane": 1,
+            "upgraded_layers": 60,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.4604,
+            "plane": 1,
+            "upgraded_layers": 120,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.4618,
+            "plane": 1,
+            "upgraded_layers": 180,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.4632,
+            "plane": 1,
+            "upgraded_layers": 240,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 7.4634,
+            "plane": 1,
+            "upgraded_layers": 252,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 9.806,
+            "plane": 2,
+            "upgraded_layers": 60,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 9.8076,
+            "plane": 2,
+            "upgraded_layers": 120,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 9.8088,
+            "plane": 2,
+            "upgraded_layers": 180,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 9.8096,
+            "plane": 2,
+            "upgraded_layers": 240,
+            "total_layers": 252
+          },
+          {
+            "t_rel_s": 9.8098,
+            "plane": 2,
+            "upgraded_layers": 252,
+            "total_layers": 252
+          }
+        ]
+      },
+      "quality_trajectory_vs_bf16": {
+        "eval_tokens": 256,
+        "bf16_ppl": 34.098,
+        "tier1_p0": {
+          "ppl": 35.8748,
+          "ppl_delta_vs_bf16": 1.7768,
+          "logit_cosine": 0.971206,
+          "kl_divergence": 0.12145,
+          "top1_token_match_pct": 85.94
+        },
+        "tier2_p0p1": {
+          "ppl": 34.0903,
+          "ppl_delta_vs_bf16": -0.0078,
+          "logit_cosine": 1.004605,
+          "kl_divergence": 0.001625,
+          "top1_token_match_pct": 98.05
+        },
+        "tier3_p0p1p2": {
+          "ppl": 34.0988,
+          "ppl_delta_vs_bf16": 0.0008,
+          "logit_cosine": 1.004901,
+          "kl_divergence": 0.001181,
+          "top1_token_match_pct": 98.05
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "hardware": {
+    "platform": "Linux-5.4.241-1-tlinux4-0017.7-x86_64-with-glibc2.38",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9K84 96-Core Processor",
+    "simd_backend": "X86_64_AVX2"
+  },
+  "benchmarks": {
+    "LLM_Anisotropic_500Kx1536": {
+      "name": "LLM_Anisotropic_500Kx1536",
+      "N": 499900,
+      "D": 1536,
+      "metric": "cosine",
+      "n_queries": 100,
+      "rho_raw": 8.8065,
+      "rho_rot": 2.2779,
+      "crest_contraction_x": 3.866,
+      "FP32_Flat_AVX2": {
+        "qps_1t": 8.61,
+        "qps_16t": 96.07,
+        "p50_ms_1t": 114.544,
+        "p99_ms_1t": 136.17,
+        "bytes_scanned": 3071385600,
+        "ram_mb": 2929.1
+      },
+      "BitPlane_H128_Exact": {
+        "recall_at_10": 1.0,
+        "false_drops": 0,
+        "build_sec": 18.54,
+        "qps_1t": 30.28,
+        "qps_16t": 400.07,
+        "speedup_1t_vs_fp32": 3.52,
+        "speedup_16t_vs_fp32": 4.16,
+        "p50_ms_1t": 32.161,
+        "p99_ms_1t": 40.899,
+        "stage1_prune_pct": 99.827,
+        "stage2_surv_pct": 0.173,
+        "stage3_surv_pct": 0.0264,
+        "mean_fp32_fallbacks": 10.61,
+        "bytes_scanned": 417430688.8,
+        "io_reduction_vs_fp32": 7.358,
+        "ram_plane0_mb": 398.56,
+        "ram_full_3plane_mb": 1142.27
+      },
+      "BitPlane_Plane0_Approx": {
+        "recall_at_10": 0.906,
+        "qps_1t": 37.66
+      },
+      "BitPlane_Unrotated_Exact": {
+        "recall_at_10": 1.0,
+        "qps_1t": 27.0,
+        "stage1_prune_pct": 99.472,
+        "stage2_surv_pct": 0.5282,
+        "bytes_scanned": 420245721.9,
+        "survivor_reduction_from_H128_x": 3.05
+      },
+      "tiering": {
+        "zero_copy_us": 6.059,
+        "direct_nibble_extract_us": 186401.74,
+        "monolithic_reencode_us": 1384380.47,
+        "speedup_vs_nibble_x": 30764.4,
+        "speedup_x": 228483.3
+      }
+    }
+  },
+  "total_elapsed_sec": 110.72
+}

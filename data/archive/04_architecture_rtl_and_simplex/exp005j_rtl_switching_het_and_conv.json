@@ -1,0 +1,259 @@
+{
+  "ticket": "EXP-005J-SWITCHING-HET-CONV-LEAKAGE",
+  "elapsed_s": 780.75,
+  "new_syntheses": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "HET_INT4_INT8": {
+        "module": "pe_tile_het_i4_i8",
+        "elapsed_s": 4.58,
+        "num_cells": 12202,
+        "chip_area_um2": 1280.9988,
+        "critical_path_delay_ps": 2152.28,
+        "fmax_GHz": 0.4646,
+        "vdd_V": 0.7,
+        "dff_count": 435,
+        "comb_cell_count": 11767,
+        "area_per_mac_um2": 80.0624,
+        "comb_area_um2": 1051.714,
+        "seq_area_um2": 164.9,
+        "static_leakage_uW": 0.712,
+        "raw_CV2_per_mac_fJ": 520.2422,
+        "active_energy_per_mac_fJ": 103.0337,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 44.1625,
+          "alpha0.20_wire1.3": 103.0337,
+          "alpha0.35_wire1.8": 237.4394
+        },
+        "throughput_density_GMAC_s_mm2": 5803.0
+      },
+      "BF16_TO_INT16_CONV": {
+        "module": "bf16_to_int16_g128_conv",
+        "elapsed_s": 2.23,
+        "num_cells": 5031,
+        "chip_area_um2": 500.2398,
+        "critical_path_delay_ps": 904.63,
+        "fmax_GHz": 1.1054,
+        "vdd_V": 0.7,
+        "dff_count": 521,
+        "comb_cell_count": 4510,
+        "area_per_mac_um2": 31.265,
+        "comb_area_um2": 276.014,
+        "seq_area_um2": 197.501,
+        "static_leakage_uW": 0.1873,
+        "raw_CV2_per_mac_fJ": 183.3779,
+        "active_energy_per_mac_fJ": 46.1292,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 23.1084,
+          "alpha0.20_wire1.3": 46.1292,
+          "alpha0.35_wire1.8": 97.2877
+        },
+        "throughput_density_GMAC_s_mm2": 35355.8
+      }
+    },
+    "Nangate_45nm_Typical": {
+      "HET_INT4_INT8": {
+        "module": "pe_tile_het_i4_i8",
+        "elapsed_s": 5.02,
+        "num_cells": 18701,
+        "chip_area_um2": 19609.254,
+        "critical_path_delay_ps": 2165.27,
+        "fmax_GHz": 0.4618,
+        "vdd_V": 1.1,
+        "dff_count": 435,
+        "comb_cell_count": 18266,
+        "area_per_mac_um2": 1225.5784,
+        "comb_area_um2": 17295.054,
+        "seq_area_um2": 2314.2,
+        "static_leakage_uW": 423.3412,
+        "raw_CV2_per_mac_fJ": 5307.9455,
+        "active_energy_per_mac_fJ": 1028.0708,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 445.7582,
+          "alpha0.20_wire1.3": 1028.0708,
+          "alpha0.35_wire1.8": 2368.8209
+        },
+        "throughput_density_GMAC_s_mm2": 376.8
+      },
+      "BF16_TO_INT16_CONV": {
+        "module": "bf16_to_int16_g128_conv",
+        "elapsed_s": 2.33,
+        "num_cells": 4329,
+        "chip_area_um2": 6570.2,
+        "critical_path_delay_ps": 936.34,
+        "fmax_GHz": 1.068,
+        "vdd_V": 1.1,
+        "dff_count": 521,
+        "comb_cell_count": 3808,
+        "area_per_mac_um2": 410.6375,
+        "comb_area_um2": 3798.48,
+        "seq_area_um2": 2771.72,
+        "static_leakage_uW": 128.3096,
+        "raw_CV2_per_mac_fJ": 1320.2973,
+        "active_energy_per_mac_fJ": 286.2138,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 132.7772,
+          "alpha0.20_wire1.3": 286.2138,
+          "alpha0.35_wire1.8": 634.0322
+        },
+        "throughput_density_GMAC_s_mm2": 2600.8
+      }
+    }
+  },
+  "leakage_audit_44_tiles": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "min_pct": 0.051,
+      "min_tile": "INT2_static",
+      "max_pct": 0.115,
+      "max_tile": "FP8_E4M3",
+      "all_tiles_pct": {
+        "INT2_static": 0.051,
+        "INT2_dyn": 0.054,
+        "INT3_static": 0.059,
+        "INT3_dyn": 0.061,
+        "INT4_static": 0.066,
+        "INT4_dyn": 0.071,
+        "INT6_static": 0.069,
+        "INT6_dyn": 0.072,
+        "INT8_static": 0.076,
+        "INT8_dyn": 0.093,
+        "FP4_E2M1": 0.051,
+        "FP8_E4M3": 0.115,
+        "INT2_comp_i8": 0.059,
+        "INT3_comp_i8": 0.072,
+        "INT4_comp_i8": 0.07,
+        "INT6_comp_i8": 0.076,
+        "INT2x16_comp": 0.08,
+        "INT3x16_comp": 0.086,
+        "INT4x16_comp": 0.087,
+        "INT4x16_static": 0.08,
+        "INT6x16_static": 0.081,
+        "INT8x16_static": 0.09
+      }
+    },
+    "Nangate_45nm_Typical": {
+      "min_pct": 4.634,
+      "min_tile": "INT2_static",
+      "max_pct": 9.721,
+      "max_tile": "FP8_E4M3",
+      "all_tiles_pct": {
+        "INT2_static": 4.634,
+        "INT2_dyn": 5.132,
+        "INT3_static": 4.836,
+        "INT3_dyn": 5.865,
+        "INT4_static": 5.684,
+        "INT4_dyn": 6.294,
+        "INT6_static": 4.94,
+        "INT6_dyn": 6.952,
+        "INT8_static": 5.654,
+        "INT8_dyn": 8.075,
+        "FP4_E2M1": 5.418,
+        "FP8_E4M3": 9.721,
+        "INT2_comp_i8": 4.708,
+        "INT3_comp_i8": 5.293,
+        "INT4_comp_i8": 5.006,
+        "INT6_comp_i8": 5.512,
+        "INT2x16_comp": 5.864,
+        "INT3x16_comp": 5.763,
+        "INT4x16_comp": 5.863,
+        "INT4x16_static": 6.127,
+        "INT6x16_static": 5.943,
+        "INT8x16_static": 6.137
+      }
+    }
+  },
+  "gate_level_switching_sim": {
+    "INT4_static_4b": {
+      "n_comb_gates": 2832,
+      "n_dffs": 178,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3383,
+      "alpha_seq": 0.4014,
+      "E_measured_alpha_ASAP7_fJ": 43.4,
+      "E_nominal_020_ASAP7_fJ": 27.1,
+      "E_measured_alpha_Nanga_fJ": 412.54,
+      "E_nominal_020_Nanga_fJ": 254.66
+    },
+    "INT4_comp_4b_ord": {
+      "n_comb_gates": 4238,
+      "n_dffs": 182,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3241,
+      "alpha_seq": 0.3926,
+      "E_measured_alpha_ASAP7_fJ": 54.03,
+      "E_nominal_020_ASAP7_fJ": 34.63,
+      "E_measured_alpha_Nanga_fJ": 520.6,
+      "E_nominal_020_Nanga_fJ": 331.92
+    },
+    "INT4_comp_8b_esc": {
+      "n_comb_gates": 4238,
+      "n_dffs": 182,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3066,
+      "alpha_seq": 0.3302,
+      "E_measured_alpha_ASAP7_fJ": 50.8,
+      "E_nominal_020_ASAP7_fJ": 34.63,
+      "E_measured_alpha_Nanga_fJ": 492.34,
+      "E_nominal_020_Nanga_fJ": 331.92
+    },
+    "INT6_static_6b": {
+      "n_comb_gates": 5352,
+      "n_dffs": 242,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3477,
+      "alpha_seq": 0.4413,
+      "E_measured_alpha_ASAP7_fJ": 77.91,
+      "E_nominal_020_ASAP7_fJ": 46.58,
+      "E_measured_alpha_Nanga_fJ": 815.17,
+      "E_nominal_020_Nanga_fJ": 484.99
+    },
+    "INT8_static_8b": {
+      "n_comb_gates": 9211,
+      "n_dffs": 306,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3486,
+      "alpha_seq": 0.4596,
+      "E_measured_alpha_ASAP7_fJ": 128.64,
+      "E_nominal_020_ASAP7_fJ": 75.83,
+      "E_measured_alpha_Nanga_fJ": 1218.8,
+      "E_nominal_020_Nanga_fJ": 723.43
+    },
+    "FP4_E2M1_4b": {
+      "n_comb_gates": 2164,
+      "n_dffs": 178,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3696,
+      "alpha_seq": 0.4085,
+      "E_measured_alpha_ASAP7_fJ": 39.46,
+      "E_nominal_020_ASAP7_fJ": 23.26,
+      "E_measured_alpha_Nanga_fJ": 389.18,
+      "E_nominal_020_Nanga_fJ": 222.53
+    },
+    "INT4x16_comp_4b": {
+      "n_comb_gates": 9780,
+      "n_dffs": 376,
+      "measured_cycles": 127,
+      "alpha_comb": 0.3456,
+      "alpha_seq": 0.4653,
+      "E_measured_alpha_ASAP7_fJ": 136.26,
+      "E_nominal_020_ASAP7_fJ": 81.13,
+      "E_measured_alpha_Nanga_fJ": 1208.67,
+      "E_nominal_020_Nanga_fJ": 724.94
+    }
+  },
+  "switching_adjusted_7nm_crossovers": {
+    "e4_ord_fJ": 54.03,
+    "e4_esc_per_slice_fJ": 50.8,
+    "e4_esc_4slice_fJ": 203.2,
+    "e6_st_fJ": 77.91,
+    "e8_st_fJ": 128.64,
+    "e_fp4_fJ": 39.46,
+    "p8_max_vs_INT8_pct": 50.02,
+    "qMAC_max_vs_INT6_pct": 16.01,
+    "h_min_awe_7nm_fJ": -19.0,
+    "nominal_sensitivity_h_min_7nm_fJ": {
+      "low": 3.47,
+      "nominal": 16.27,
+      "high": 46.8
+    }
+  }
+}

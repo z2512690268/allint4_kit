@@ -1,0 +1,255 @@
+{
+  "schema_version": "allint4_gsm8k_paired_v1",
+  "config": {
+    "model": "Qwen2.5-7B-Instruct",
+    "dataset_jsonl": "gsm8k_test_1319.jsonl",
+    "out": "qwen25_7b_gsm8k.json",
+    "rhos": "0.0,0.35,1.0",
+    "batch_size": 32,
+    "max_new_tokens": 512,
+    "group_size": 128,
+    "bootstrap_iters": 2000,
+    "seed": 42,
+    "max_samples": 0,
+    "no_chat_template": false,
+    "model_path": "Qwen2.5-7B-Instruct",
+    "rhos_parsed": [
+      0.0,
+      0.35,
+      1.0
+    ],
+    "use_chat_template": true
+  },
+  "bf16_baseline": {
+    "n_samples": 1319,
+    "acc": 0.9097801364670205,
+    "n_correct": 1200,
+    "mean_gen_tokens": 309.1607278241092,
+    "unparsed_rate": 0.0
+  },
+  "arms": [
+    {
+      "rho": 0.0,
+      "n_t2_layers": 0,
+      "n_linear_layers": 196,
+      "b_eff": 4.7159155778667445,
+      "compression_ratio_vs_bf16": 3.392766417425487,
+      "metrics": {
+        "n_samples": 1319,
+        "acc_bf16": 0.9097801364670205,
+        "acc": 0.8908263836239575,
+        "delta_acc": -0.018953752843063,
+        "delta_acc_pp": -1.8953752843062999,
+        "delta_acc_ci95_pp": [
+          -3.4893858984078845,
+          -0.37907505686125853
+        ],
+        "mcnemar_p": 0.02108640571313675,
+        "retention": 0.9441666666666667,
+        "retention_ci95": [
+          0.930802963499062,
+          0.9568535284659613
+        ],
+        "flips": 0.08263836239575435,
+        "flips_ci95": [
+          0.06747536012130402,
+          0.09704321455648218
+        ],
+        "counts": {
+          "n11": 1133,
+          "n10": 67,
+          "n01": 42,
+          "n00": 77
+        },
+        "gen_length": {
+          "mean_bf16": 309.1607278241092,
+          "mean_arm": 321.89006823351025,
+          "delta_mean": 12.729340409401061,
+          "truncation_rate": 0.03639120545868082
+        },
+        "first_divergence_token": {
+          "n_diverged": 1319,
+          "diverged_rate": 1.0,
+          "exact_token_match_rate": 0.0,
+          "mean": 14.69598180439727,
+          "median": 8.0,
+          "p10": 0.0,
+          "p25": 1.0,
+          "p75": 18.0,
+          "p90": 35.0
+        },
+        "flip_rate_by_divergence_stratum": {
+          "exact_match": {
+            "count": 0,
+            "flips": 0,
+            "flip_rate": 0.0
+          },
+          "early_0_31": {
+            "count": 1171,
+            "flips": 103,
+            "flip_rate": 0.08795900939368062
+          },
+          "mid_32_127": {
+            "count": 134,
+            "flips": 6,
+            "flip_rate": 0.04477611940298507
+          },
+          "late_128p": {
+            "count": 14,
+            "flips": 0,
+            "flip_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "rho": 0.35,
+      "n_t2_layers": 69,
+      "n_linear_layers": 196,
+      "b_eff": 7.253424995988033,
+      "compression_ratio_vs_bf16": 2.2058544768643524,
+      "metrics": {
+        "n_samples": 1319,
+        "acc_bf16": 0.9097801364670205,
+        "acc": 0.9021986353297953,
+        "delta_acc": -0.007581501137225222,
+        "delta_acc_pp": -0.7581501137225222,
+        "delta_acc_ci95_pp": [
+          -2.1986353297952994,
+          0.6065200909780136
+        ],
+        "mcnemar_p": 0.35839763219163456,
+        "retention": 0.9558333333333333,
+        "retention_ci95": [
+          0.9435036426619261,
+          0.9667518599851945
+        ],
+        "flips": 0.07278241091736164,
+        "flips_ci95": [
+          0.058377558756633814,
+          0.08642911296436695
+        ],
+        "counts": {
+          "n11": 1147,
+          "n10": 53,
+          "n01": 43,
+          "n00": 76
+        },
+        "gen_length": {
+          "mean_bf16": 309.1607278241092,
+          "mean_arm": 314.63153904473086,
+          "delta_mean": 5.470811220621683,
+          "truncation_rate": 0.029567854435178165
+        },
+        "first_divergence_token": {
+          "n_diverged": 1309,
+          "diverged_rate": 0.9924184988627748,
+          "exact_token_match_rate": 0.0075815011372251705,
+          "mean": 23.660045836516424,
+          "median": 10.0,
+          "p10": 1.0,
+          "p25": 2.0,
+          "p75": 29.0,
+          "p90": 58.200000000000045
+        },
+        "flip_rate_by_divergence_stratum": {
+          "exact_match": {
+            "count": 10,
+            "flips": 0,
+            "flip_rate": 0.0
+          },
+          "early_0_31": {
+            "count": 1014,
+            "flips": 78,
+            "flip_rate": 0.07692307692307693
+          },
+          "mid_32_127": {
+            "count": 253,
+            "flips": 17,
+            "flip_rate": 0.06719367588932806
+          },
+          "late_128p": {
+            "count": 42,
+            "flips": 1,
+            "flip_rate": 0.023809523809523808
+          }
+        }
+      }
+    },
+    {
+      "rho": 1.0,
+      "n_t2_layers": 196,
+      "n_linear_layers": 196,
+      "b_eff": 8.250339193549982,
+      "compression_ratio_vs_bf16": 1.9393142057127315,
+      "metrics": {
+        "n_samples": 1319,
+        "acc_bf16": 0.9097801364670205,
+        "acc": 0.9037149355572404,
+        "delta_acc": -0.006065200909780133,
+        "delta_acc_pp": -0.6065200909780133,
+        "delta_acc_ci95_pp": [
+          -1.592115238817286,
+          0.3032600454890068
+        ],
+        "mcnemar_p": 0.24298495403490947,
+        "retention": 0.9816666666666667,
+        "retention_ci95": [
+          0.9735968146773389,
+          0.9892388552898035
+        ],
+        "flips": 0.027293404094010616,
+        "flips_ci95": [
+          0.018953752843062926,
+          0.03639120545868082
+        ],
+        "counts": {
+          "n11": 1178,
+          "n10": 22,
+          "n01": 14,
+          "n00": 105
+        },
+        "gen_length": {
+          "mean_bf16": 309.1607278241092,
+          "mean_arm": 309.8180439727066,
+          "delta_mean": 0.6573161485974223,
+          "truncation_rate": 0.026535253980288095
+        },
+        "first_divergence_token": {
+          "n_diverged": 869,
+          "diverged_rate": 0.6588324488248674,
+          "exact_token_match_rate": 0.3411675511751327,
+          "mean": 85.72957422324511,
+          "median": 51.0,
+          "p10": 5.0,
+          "p25": 18.0,
+          "p75": 127.0,
+          "p90": 223.20000000000005
+        },
+        "flip_rate_by_divergence_stratum": {
+          "exact_match": {
+            "count": 450,
+            "flips": 0,
+            "flip_rate": 0.0
+          },
+          "early_0_31": {
+            "count": 328,
+            "flips": 20,
+            "flip_rate": 0.06097560975609756
+          },
+          "mid_32_127": {
+            "count": 326,
+            "flips": 13,
+            "flip_rate": 0.03987730061349693
+          },
+          "late_128p": {
+            "count": 215,
+            "flips": 3,
+            "flip_rate": 0.013953488372093023
+          }
+        }
+      }
+    }
+  ],
+  "total_wall_seconds": 2231.7497594356537
+}

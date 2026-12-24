@@ -1,0 +1,66 @@
+{
+  "seed": 20270515,
+  "elapsed_sec": 78.741,
+  "exhaustive_codepoints_s1_to_3": {
+    "TC": 4368,
+    "SM": 4365,
+    "SM_CLIP": 3825,
+    "total": 12558
+  },
+  "exhaustive_codepoints_s4": {
+    "TC": 65536,
+    "SM": 65535,
+    "SM_CLIP": 57345,
+    "total": 188416
+  },
+  "exhaustive_codepoints_total": 200974,
+  "total_adversarial_trials": 105000,
+  "total_soundness_violations": 0,
+  "pillar_a_bilinear": {
+    "trials": 25000,
+    "outward_violations": 0,
+    "concrete_exec_violations": 0,
+    "lemma_58_49_violations": 0,
+    "concrete_err_over_bound_median": 0.06188,
+    "concrete_err_over_bound_p95": 0.314549,
+    "concrete_err_over_bound_max": 0.839898
+  },
+  "pillar_b_accumulator_q32": {
+    "trials": 25000,
+    "overflow_violations": 0,
+    "tightness_violations": 0,
+    "q32_violations": 0,
+    "naive_ceil_log2_overflows_caught": 5788
+  },
+  "pillar_c_zero_log2_outward_pruning": {
+    "trials": 25000,
+    "soundness_violations": 0,
+    "max_exact_err_over_budget": 0.991692,
+    "targeted_ulp_cases_tested": 918,
+    "targeted_ulp_naive_log2_surrogate_inversions": 524,
+    "targeted_ulp_outward_safe": 524
+  },
+  "pillar_d_tau_star_rational_interval": {
+    "trials": 15000,
+    "interval_violations": 0,
+    "width_over_1e21_violations": 0,
+    "max_interval_width": 1.739805193629401e-26
+  },
+  "pillar_e_dag_synthesis_and_exec": {
+    "trials": 15000,
+    "certified_count": 7473,
+    "unsat_abstract_count": 7527,
+    "heuristic_unknown_count": 0,
+    "outward_violations": 0,
+    "concrete_exec_violations": 0,
+    "false_safety_proofs": 0,
+    "bnb_opt_checked": 200,
+    "bnb_exact_matches": 200,
+    "bnb_exact_match_pct": 100.0,
+    "bnb_vs_bruteforce_mismatches": 0,
+    "unsat_vs_bruteforce_checked": 200,
+    "unsat_vs_bruteforce_false_rejections": 0,
+    "bnb_nonzero_gaps_pct": []
+  },
+  "report_sha256": "3bea040db3306b432c0613643aca4871a2685858b60fd7668a953ba12b93919e"
+}

@@ -1,0 +1,123 @@
+{
+  "benchmark": "349-Task Long-Horizon Agent Benchmark (125B MoE, 8x 96GB Accelerator)",
+  "date": "2026-12-22",
+  "baselines_and_v3": [
+    {
+      "version": "ref_gpu_orig",
+      "platform": "Ref-GPU",
+      "concurrency": 16,
+      "scored": 317,
+      "total": 349,
+      "score_rate_pct": 90.83,
+      "mean_score": 4.9748,
+      "pass_ge5_scored_pct": 56.47,
+      "pass_ge6_scored_pct": 32.49,
+      "pass_ge5_all349_pct": 51.29,
+      "wall_clock_s": 10536,
+      "median_task_s": 439
+    },
+    {
+      "version": "dom_accel_early_baseline",
+      "platform": "DomAccel",
+      "concurrency": 16,
+      "scored": 306,
+      "total": 349,
+      "score_rate_pct": 87.68,
+      "mean_score": 4.8366,
+      "pass_ge5_scored_pct": 46.41,
+      "pass_ge6_scored_pct": 28.1,
+      "pass_ge5_all349_pct": 40.69,
+      "wall_clock_s": 14814,
+      "median_task_s": 563
+    },
+    {
+      "version": "dom_accel_legacy_w4a8",
+      "platform": "DomAccel",
+      "concurrency": 16,
+      "scored": 334,
+      "total": 349,
+      "score_rate_pct": 95.7,
+      "mean_score": 4.9192,
+      "pass_ge5_scored_pct": 53.29,
+      "pass_ge6_scored_pct": 30.24,
+      "pass_ge5_all349_pct": 51.0,
+      "wall_clock_s": 18294,
+      "median_task_s": 756,
+      "paired_vs_ref": {
+        "N": 303,
+        "MAE": 0.6304,
+        "within_1_pct": 86.47,
+        "pearson_r": 0.7674
+      }
+    },
+    {
+      "version": "dom_accel_opt_baseline",
+      "platform": "DomAccel",
+      "concurrency": 16,
+      "scored": 321,
+      "total": 349,
+      "score_rate_pct": 91.98,
+      "mean_score": 4.9003,
+      "pass_ge5_scored_pct": 51.4,
+      "pass_ge6_scored_pct": 30.53,
+      "pass_ge5_all349_pct": 47.28,
+      "wall_clock_s": 20481,
+      "median_task_s": 768
+    },
+    {
+      "version": "dom_accel_allint4_fullblood_v2",
+      "platform": "DomAccel",
+      "concurrency": 20,
+      "scored": 321,
+      "total": 349,
+      "score_rate_pct": 91.98,
+      "mean_score": 5.0312,
+      "pass_ge5_scored_pct": 57.94,
+      "pass_ge6_scored_pct": 34.89,
+      "pass_ge5_all349_pct": 53.3,
+      "wall_clock_s": 16243,
+      "median_task_s": 871,
+      "paired_vs_ref": {
+        "N": 294,
+        "MAE": 0.602,
+        "within_1_pct": 89.46,
+        "pearson_r": 0.7816
+      }
+    },
+    {
+      "version": "dom_accel_allint4_fullblood_v3",
+      "platform": "DomAccel",
+      "concurrency": 32,
+      "dp_ranks": 2,
+      "tp_size": 4,
+      "mem_fraction_static": 0.82,
+      "max_total_tokens": 2000000,
+      "scored": 309,
+      "total": 349,
+      "failed": 40,
+      "score_rate_pct": 88.54,
+      "mean_score": 5.1036,
+      "pass_ge5_scored_pct": 60.52,
+      "pass_ge6_scored_pct": 38.51,
+      "pass_ge5_all349_pct": 53.58,
+      "equiv_clean_wall_s": 13199.4,
+      "window_adjusted_wall_s": 15235.3,
+      "median_task_s_scored": 1193,
+      "median_task_s_all": 1110,
+      "clean_replay_oom_count": 0,
+      "clean_replay_conn_err_count": 0,
+      "paired_vs_ref": {
+        "N": 287,
+        "v3_mean": 5.1603,
+        "ref_mean": 4.9826,
+        "MAE": 0.6446,
+        "within_1_pct": 88.85,
+        "pearson_r": 0.7595
+      }
+    }
+  ],
+  "honest_notes": [
+    "c=32 increased median per-task latency to 1,193s (vs 871s at c=20), slightly lowering scored rate (88.54%) via environment timeouts while still achieving #1 full-349 pass rate (53.58%) and #1 mean score (5.1036).",
+    "Production sweet spot is c=20..24 with --mem-fraction-static 0.82 (0 OOM on 287-task replay)."
+  ]
+}

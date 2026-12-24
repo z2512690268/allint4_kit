@@ -1,0 +1,139 @@
+{
+  "experiment": "SC27_P1_2B_S16_DD_PreCast_and_Fused_CUDA_U8Row_Speedup",
+  "device": "NVIDIA H20",
+  "backend": "pure_int_tc_cuda_int_mm",
+  "part_a_s16_dd_precast_vs_postcast": {
+    "S14_lt_tight": {
+      "S": 14,
+      "thm_u1_bound": 2.83e-16,
+      "pre_cast_dd_max_d_norm_worst": 6.311610819348258e-18,
+      "pre_cast_dd_violations": 0,
+      "post_cast_binary64_max_d_norm_worst": 6.356448123178959e-18,
+      "post_cast_binary64_violations": 0,
+      "ratio_pre_cast_to_bound": 0.0223
+    },
+    "S15_lt_tight": {
+      "S": 15,
+      "thm_u1_bound": 1.89e-17,
+      "pre_cast_dd_max_d_norm_worst": 1.0617656979750258e-18,
+      "pre_cast_dd_violations": 0,
+      "post_cast_binary64_max_d_norm_worst": 1.9900645379694904e-18,
+      "post_cast_binary64_violations": 0,
+      "ratio_pre_cast_to_bound": 0.0562
+    },
+    "S16_lt_tight": {
+      "S": 16,
+      "thm_u1_bound": 1.26e-18,
+      "pre_cast_dd_max_d_norm_worst": 9.394126530634763e-19,
+      "pre_cast_dd_violations": 0,
+      "post_cast_binary64_max_d_norm_worst": 1.9213574633378512e-18,
+      "post_cast_binary64_violations": 30,
+      "ratio_pre_cast_to_bound": 0.7456
+    }
+  },
+  "part_b_fused_cuda_u8row_n4096": {
+    "arch": "sm_90",
+    "N": 4096,
+    "D": 1024,
+    "baselines": {
+      "native_fp64": {
+        "ms": 59.454,
+        "tflops": 0.578,
+        "watts": 366.6,
+        "joules": 21.7942
+      },
+      "static_ozaki_int8_S8_tc": {
+        "ms": 23.906,
+        "tflops": 1.437,
+        "watts": 365.5,
+        "joules": 8.7383
+      },
+      "uniform_S15_fused_cuda_wmma": {
+        "ms": 171.119,
+        "tflops": 0.201,
+        "watts": 366.2,
+        "joules": 62.6598,
+        "verified": true
+      }
+    },
+    "systems": {
+      "yukawa_2d_xi2_0": {
+        "N": 4096,
+        "D": 1024,
+        "tile_size": 32,
+        "B_target": 56,
+        "pruned_S0_tile_frac": 0.0,
+        "mean_tile_S": 11.676,
+        "theoretical_slice_mac_reduction_vs_S15_x": 1.54,
+        "fused_cuda_u8row_ms": 112.336,
+        "fused_cuda_u8row_effective_tflops": 0.306,
+        "fused_cuda_u8row_watts": 366.8,
+        "fused_cuda_u8row_joules": 41.2067,
+        "exact_self_verified": true,
+        "speedup_vs_uniform_cuda_S15_x": 1.52,
+        "speedup_vs_native_fp64_x": 0.53,
+        "speedup_vs_static_ozaki_int8_x": 0.21,
+        "energy_savings_vs_fp64_x": 0.53,
+        "energy_savings_vs_ozaki_int8_x": 0.21
+      },
+      "yukawa_2d_xi1_0": {
+        "N": 4096,
+        "D": 1024,
+        "tile_size": 32,
+        "B_target": 56,
+        "pruned_S0_tile_frac": 0.2048,
+        "mean_tile_S": 7.094,
+        "theoretical_slice_mac_reduction_vs_S15_x": 2.87,
+        "fused_cuda_u8row_ms": 60.8,
+        "fused_cuda_u8row_effective_tflops": 0.565,
+        "fused_cuda_u8row_watts": 366.2,
+        "fused_cuda_u8row_joules": 22.2673,
+        "exact_self_verified": true,
+        "speedup_vs_uniform_cuda_S15_x": 2.81,
+        "speedup_vs_native_fp64_x": 0.98,
+        "speedup_vs_static_ozaki_int8_x": 0.39,
+        "energy_savings_vs_fp64_x": 0.98,
+        "energy_savings_vs_ozaki_int8_x": 0.39
+      },
+      "yukawa_2d_xi0_5_debye": {
+        "N": 4096,
+        "D": 1024,
+        "tile_size": 32,
+        "B_target": 56,
+        "pruned_S0_tile_frac": 0.6301,
+        "mean_tile_S": 3.137,
+        "theoretical_slice_mac_reduction_vs_S15_x": 6.58,
+        "fused_cuda_u8row_ms": 26.395,
+        "fused_cuda_u8row_effective_tflops": 1.302,
+        "fused_cuda_u8row_watts": 368.2,
+        "fused_cuda_u8row_joules": 9.7191,
+        "exact_self_verified": true,
+        "speedup_vs_uniform_cuda_S15_x": 6.48,
+        "speedup_vs_native_fp64_x": 2.25,
+        "speedup_vs_static_ozaki_int8_x": 0.91,
+        "energy_savings_vs_fp64_x": 2.24,
+        "energy_savings_vs_ozaki_int8_x": 0.9
+      },
+      "yukawa_2d_xi0_25_shortrange_md": {
+        "N": 4096,
+        "D": 1024,
+        "tile_size": 32,
+        "B_target": 56,
+        "pruned_S0_tile_frac": 0.8115,
+        "mean_tile_S": 1.547,
+        "theoretical_slice_mac_reduction_vs_S15_x": 12.29,
+        "fused_cuda_u8row_ms": 14.084,
+        "fused_cuda_u8row_effective_tflops": 2.44,
+        "fused_cuda_u8row_watts": 370.9,
+        "fused_cuda_u8row_joules": 5.2235,
+        "exact_self_verified": true,
+        "speedup_vs_uniform_cuda_S15_x": 12.15,
+        "speedup_vs_native_fp64_x": 4.22,
+        "speedup_vs_static_ozaki_int8_x": 1.7,
+        "energy_savings_vs_fp64_x": 4.17,
+        "energy_savings_vs_ozaki_int8_x": 1.67
+      }
+    }
+  },
+  "total_elapsed_s": 13.47
+}

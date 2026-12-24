@@ -1,0 +1,587 @@
+{
+  "hardware": {
+    "gpu_name": "NVIDIA H20",
+    "cuda_version": "12.9",
+    "torch_version": "2.13.0+cu129"
+  },
+  "directory_schema_bytes_per_block": {
+    "wire_base_dir": 81,
+    "wire_sh_dir": 186,
+    "wire_full_dir": 267,
+    "resident_full_dir": 280
+  },
+  "scaling_gpu_v2": [
+    {
+      "num_gaussians": 65536,
+      "num_blocks": 512,
+      "fp32_mb": 15.466496,
+      "fp16_mb": 7.733248,
+      "wire_stage0_mb": 0.598528,
+      "wire_plane0_geo8_mb": 2.16832,
+      "wire_plane01_mb": 4.003328,
+      "wire_plane012_mb": 5.93664,
+      "resident_plane0_geo8_mb": 2.174976,
+      "resident_plane012_mb": 5.943296,
+      "encode_ms": 1.6519467035929363,
+      "encode_mgauss_s": 39.67198206664966,
+      "decode_ms": {
+        "stage0": 0.3799999952316284,
+        "plane0_geo8": 0.34227200349171955,
+        "plane01": 0.37781333923339844,
+        "plane012": 0.45162665843963623
+      },
+      "decode_p0g8_mgauss_s": 191.47344606461652,
+      "h2d_ms": {
+        "stage0": 0.03612799942493439,
+        "plane0_geo8": 0.05560533205668131
+      },
+      "logical_lod_switch_us": 238.09919357299805,
+      "monolithic_requant_us": 81.72799944877625,
+      "lod_speedup_vs_mono": 0.34325189523886196,
+      "evicted_p1_blocks": 0,
+      "evicted_p2_blocks": 0,
+      "cuda_alloc_before_evict_mb": 40.016896,
+      "cuda_alloc_after_phys_mb": 40.034816,
+      "cuda_resv_before_evict_mb": 50.331648,
+      "cuda_resv_after_phys_mb": 50.331648,
+      "phys_release_ms": 1.6305516473948956,
+      "promote_25pct_p1_ms": 0.02887466549873352
+    },
+    {
+      "num_gaussians": 262144,
+      "num_blocks": 2048,
+      "fp32_mb": 61.865984,
+      "fp16_mb": 30.932992,
+      "wire_stage0_mb": 2.394112,
+      "wire_plane0_geo8_mb": 8.67328,
+      "wire_plane01_mb": 16.013312,
+      "wire_plane012_mb": 23.74656,
+      "resident_plane0_geo8_mb": 8.699904,
+      "resident_plane012_mb": 23.773184,
+      "encode_ms": 2.8623787562052407,
+      "encode_mgauss_s": 91.58256901945911,
+      "decode_ms": {
+        "stage0": 0.40248533089955646,
+        "plane0_geo8": 1.0155946413675945,
+        "plane01": 1.3249493439992268,
+        "plane012": 1.6240426699320476
+      },
+      "decode_p0g8_mgauss_s": 258.1187309604137,
+      "h2d_ms": {
+        "stage0": 0.06366933385531108,
+        "plane0_geo8": 0.17824000120162964
+      },
+      "logical_lod_switch_us": 220.5738703409831,
+      "monolithic_requant_us": 302.0864009857178,
+      "lod_speedup_vs_mono": 1.3695475376059967,
+      "evicted_p1_blocks": 24,
+      "evicted_p2_blocks": 24,
+      "cuda_alloc_before_evict_mb": 58.832384,
+      "cuda_alloc_after_phys_mb": 59.184128,
+      "cuda_resv_before_evict_mb": 111.149056,
+      "cuda_resv_after_phys_mb": 111.149056,
+      "phys_release_ms": 4.220450296998024,
+      "promote_25pct_p1_ms": 0.0524479995171229
+    },
+    {
+      "num_gaussians": 1048576,
+      "num_blocks": 8192,
+      "fp32_mb": 247.463936,
+      "fp16_mb": 123.731968,
+      "wire_stage0_mb": 9.576448,
+      "wire_plane0_geo8_mb": 34.69312,
+      "wire_plane01_mb": 64.053248,
+      "wire_plane012_mb": 94.98624,
+      "resident_plane0_geo8_mb": 34.799616,
+      "resident_plane012_mb": 95.092736,
+      "encode_ms": 9.583754857381185,
+      "encode_mgauss_s": 109.41181359542091,
+      "decode_ms": {
+        "stage0": 1.3234986464182537,
+        "plane0_geo8": 3.8925654093424478,
+        "plane01": 5.177514712015788,
+        "plane012": 6.418453216552734
+      },
+      "decode_p0g8_mgauss_s": 269.3791599450941,
+      "h2d_ms": {
+        "stage0": 0.19374932845433554,
+        "plane0_geo8": 0.6435413360595703
+      },
+      "logical_lod_switch_us": 218.395725886027,
+      "monolithic_requant_us": 1095.564842224121,
+      "lod_speedup_vs_mono": 5.016420709606091,
+      "evicted_p1_blocks": 169,
+      "evicted_p2_blocks": 169,
+      "cuda_alloc_before_evict_mb": 134.53056,
+      "cuda_alloc_after_phys_mb": 134.119424,
+      "cuda_resv_before_evict_mb": 266.338304,
+      "cuda_resv_after_phys_mb": 266.338304,
+      "phys_release_ms": 16.179402358829975,
+      "promote_25pct_p1_ms": 0.15312000115712485
+    },
+    {
+      "num_gaussians": 2097152,
+      "num_blocks": 16384,
+      "fp32_mb": 494.927872,
+      "fp16_mb": 247.463936,
+      "wire_stage0_mb": 19.152896,
+      "wire_plane0_geo8_mb": 69.38624,
+      "wire_plane01_mb": 128.106496,
+      "wire_plane012_mb": 189.97248,
+      "resident_plane0_geo8_mb": 69.599232,
+      "resident_plane012_mb": 190.185472,
+      "encode_ms": 18.675018310546875,
+      "encode_mgauss_s": 112.29718574442391,
+      "decode_ms": {
+        "stage0": 2.5894187291463218,
+        "plane0_geo8": 7.694186528523763,
+        "plane01": 10.290549596150717,
+        "plane012": 12.773503621419271
+      },
+      "decode_p0g8_mgauss_s": 272.56318679375295,
+      "h2d_ms": {
+        "stage0": 0.3766080141067505,
+        "plane0_geo8": 1.284010648727417
+      },
+      "logical_lod_switch_us": 331.23200734456384,
+      "monolithic_requant_us": 2162.361526489258,
+      "lod_speedup_vs_mono": 6.528238450820554,
+      "evicted_p1_blocks": 351,
+      "evicted_p2_blocks": 351,
+      "cuda_alloc_before_evict_mb": 235.863552,
+      "cuda_alloc_after_phys_mb": 233.539584,
+      "cuda_resv_before_evict_mb": 471.8592,
+      "cuda_resv_after_phys_mb": 471.8592,
+      "phys_release_ms": 0.14460599049925804,
+      "promote_25pct_p1_ms": 0.7096959749857584
+    }
+  ],
+  "trained_3dgs_suite": [
+    {
+      "scene": "Trained-SpecularOrb",
+      "num_gaussians": 16384,
+      "train_steps": 280,
+      "train_time_s": 70.91456633014604,
+      "resolution": "224x224",
+      "rht_activation_rates": {
+        "pos": 0.265625,
+        "scale": 0.5442708730697632,
+        "rot": 0.0,
+        "opacity": 0.484375,
+        "sh_dc": 0.2916666865348816,
+        "sh_ac": 0.7447916865348816
+      },
+      "excess_kurtosis": {
+        "sh_ac": 0.8655097484588623,
+        "rot": -0.7656941413879395
+      },
+      "methods": [
+        {
+          "method": "FP32_Trained",
+          "wire_bpg": 236.0,
+          "cr_vs_fp32": 1.0,
+          "psnr_fp32": 100.0,
+          "psnr_fp32_std": 0.0,
+          "ssim_fp32": 1.0,
+          "ms_ssim_fp32": 1.0,
+          "psnr_gt": 34.331772849899224,
+          "ssim_gt": 0.9680396318435669
+        },
+        {
+          "method": "FP16_Trained",
+          "wire_bpg": 118.0,
+          "cr_vs_fp32": 2.0,
+          "psnr_fp32": 60.87112774822605,
+          "psnr_fp32_std": 7.153504012311395,
+          "ssim_fp32": 0.9997818917036057,
+          "ms_ssim_fp32": 0.9997290631653515,
+          "psnr_gt": 34.34623986492622,
+          "ssim_gt": 0.9681728929281235
+        },
+        {
+          "method": "SPZ_Style_FixedPt",
+          "wire_bpg": 43.0,
+          "cr_vs_fp32": 5.488372093023256,
+          "psnr_fp32": 37.30779958791866,
+          "psnr_fp32_std": 0.36730477757152474,
+          "ssim_fp32": 0.9904878437519073,
+          "ms_ssim_fp32": 0.9910203466270219,
+          "psnr_gt": 32.5515629384091,
+          "ssim_gt": 0.9597291201353073
+        },
+        {
+          "method": "Scalar_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 39.1538672445423,
+          "psnr_fp32_std": 0.0990501279526962,
+          "ssim_fp32": 0.9923359751701355,
+          "ms_ssim_fp32": 0.9949974088624928,
+          "psnr_gt": 33.14238161599432,
+          "ssim_gt": 0.9620268195867538
+        },
+        {
+          "method": "MortonOnly_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 39.73954853026258,
+          "psnr_fp32_std": 0.21643045922610413,
+          "ssim_fp32": 0.9935673028230667,
+          "ms_ssim_fp32": 0.9957193922614552,
+          "psnr_gt": 33.32598592092796,
+          "ssim_gt": 0.9629484266042709
+        },
+        {
+          "method": "BP_Stage0_BaseGeo8",
+          "wire_bpg": 9.1328125,
+          "cr_vs_fp32": 25.84088964927288,
+          "psnr_fp32": 26.667224138227677,
+          "psnr_fp32_std": 0.2562403934262543,
+          "ssim_fp32": 0.9238333404064178,
+          "ms_ssim_fp32": 0.9385609891288055,
+          "psnr_gt": 26.1497374403875,
+          "ssim_gt": 0.9087245017290115
+        },
+        {
+          "method": "BP_Plane0_INT4",
+          "wire_bpg": 31.5859375,
+          "cr_vs_fp32": 7.471679445955973,
+          "psnr_fp32": 30.12184587873453,
+          "psnr_fp32_std": 0.46086451825619995,
+          "ssim_fp32": 0.9464452266693115,
+          "ms_ssim_fp32": 0.970043909493207,
+          "psnr_gt": 28.671777846044673,
+          "ssim_gt": 0.92430479824543
+        },
+        {
+          "method": "BP_Plane0_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 40.573700696289265,
+          "psnr_fp32_std": 0.3289416278840886,
+          "ssim_fp32": 0.9945542216300964,
+          "ms_ssim_fp32": 0.9966996432173807,
+          "psnr_gt": 33.439923151085964,
+          "ssim_gt": 0.9639680832624435
+        },
+        {
+          "method": "BP_Plane01_INT8",
+          "wire_bpg": 61.0859375,
+          "cr_vs_fp32": 3.863409643176877,
+          "psnr_fp32": 49.670545451350705,
+          "psnr_fp32_std": 1.103729702970994,
+          "ssim_fp32": 0.9992578029632568,
+          "ms_ssim_fp32": 0.9996168389691722,
+          "psnr_gt": 34.289353151336904,
+          "ssim_gt": 0.9678529053926468
+        },
+        {
+          "method": "BP_Plane012_INT12",
+          "wire_bpg": 90.5859375,
+          "cr_vs_fp32": 2.6052608883139285,
+          "psnr_fp32": 68.36181600182643,
+          "psnr_fp32_std": 7.598508463606301,
+          "ssim_fp32": 0.9999555051326752,
+          "ms_ssim_fp32": 0.9999798189022967,
+          "psnr_gt": 34.337841969351885,
+          "ssim_gt": 0.9680237472057343
+        },
+        {
+          "method": "BP_LoD_Geo8Anchored",
+          "wire_bpg": 45.875,
+          "cr_vs_fp32": 5.144414168937329,
+          "psnr_fp32": 44.42339477710503,
+          "psnr_fp32_std": 0.841015766561852,
+          "ssim_fp32": 0.9974295198917389,
+          "ms_ssim_fp32": 0.9982245522155588,
+          "psnr_gt": 33.91822381189783,
+          "ssim_gt": 0.9662822037935257
+        }
+      ]
+    },
+    {
+      "scene": "Trained-OutdoorFoliage",
+      "num_gaussians": 16384,
+      "train_steps": 280,
+      "train_time_s": 35.73590852180496,
+      "resolution": "224x224",
+      "rht_activation_rates": {
+        "pos": 0.2838541865348816,
+        "scale": 0.5703125,
+        "rot": 0.00390625,
+        "opacity": 0.5,
+        "sh_dc": 0.5651041865348816,
+        "sh_ac": 0.8704861402511597
+      },
+      "excess_kurtosis": {
+        "sh_ac": 3.955678939819336,
+        "rot": -0.9006638526916504
+      },
+      "methods": [
+        {
+          "method": "FP32_Trained",
+          "wire_bpg": 236.0,
+          "cr_vs_fp32": 1.0,
+          "psnr_fp32": 100.0,
+          "psnr_fp32_std": 0.0,
+          "ssim_fp32": 0.9999387264251709,
+          "ms_ssim_fp32": 0.9999830221721017,
+          "psnr_gt": 22.472110396682897,
+          "ssim_gt": 0.9809493571519852
+        },
+        {
+          "method": "FP16_Trained",
+          "wire_bpg": 118.0,
+          "cr_vs_fp32": 2.0,
+          "psnr_fp32": 51.198090263020475,
+          "psnr_fp32_std": 8.820741699879799,
+          "ssim_fp32": 0.9998624324798584,
+          "ms_ssim_fp32": 0.9998957848556286,
+          "psnr_gt": 22.95456346278281,
+          "ssim_gt": 0.9820512980222702
+        },
+        {
+          "method": "SPZ_Style_FixedPt",
+          "wire_bpg": 43.0,
+          "cr_vs_fp32": 5.488372093023256,
+          "psnr_fp32": 38.7549613134586,
+          "psnr_fp32_std": 9.532802706550974,
+          "ssim_fp32": 0.9989136457443237,
+          "ms_ssim_fp32": 0.9992627908012145,
+          "psnr_gt": 22.048235178897063,
+          "ssim_gt": 0.9767448604106903
+        },
+        {
+          "method": "Scalar_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 16.711993837600335,
+          "psnr_fp32_std": 0.5705268305787076,
+          "ssim_fp32": 0.9581703990697861,
+          "ms_ssim_fp32": 0.9726801726694527,
+          "psnr_gt": 18.43983470210005,
+          "ssim_gt": 0.959923654794693
+        },
+        {
+          "method": "MortonOnly_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 23.2690898055359,
+          "psnr_fp32_std": 2.5003766016636275,
+          "ssim_fp32": 0.9884146153926849,
+          "ms_ssim_fp32": 0.9916774451259931,
+          "psnr_gt": 23.289837210039956,
+          "ssim_gt": 0.9709029495716095
+        },
+        {
+          "method": "BP_Stage0_BaseGeo8",
+          "wire_bpg": 9.1328125,
+          "cr_vs_fp32": 25.84088964927288,
+          "psnr_fp32": 19.90167800188221,
+          "psnr_fp32_std": 3.1704348297045146,
+          "ssim_fp32": 0.9701779782772064,
+          "ms_ssim_fp32": 0.9800992829276818,
+          "psnr_gt": 24.628276641915832,
+          "ssim_gt": 0.9876835197210312
+        },
+        {
+          "method": "BP_Plane0_INT4",
+          "wire_bpg": 31.5859375,
+          "cr_vs_fp32": 7.471679445955973,
+          "psnr_fp32": 17.57901362554736,
+          "psnr_fp32_std": 4.026066850322096,
+          "ssim_fp32": 0.9614657461643219,
+          "ms_ssim_fp32": 0.9741162850750852,
+          "psnr_gt": 18.04386833683107,
+          "ssim_gt": 0.9606141746044159
+        },
+        {
+          "method": "BP_Plane0_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 26.818136176951967,
+          "psnr_fp32_std": 8.580677803599224,
+          "ssim_fp32": 0.9897825121879578,
+          "ms_ssim_fp32": 0.9927315556337288,
+          "psnr_gt": 23.07006740302109,
+          "ssim_gt": 0.979168027639389
+        },
+        {
+          "method": "BP_Plane01_INT8",
+          "wire_bpg": 61.0859375,
+          "cr_vs_fp32": 3.863409643176877,
+          "psnr_fp32": 26.977184234051286,
+          "psnr_fp32_std": 7.127188033906933,
+          "ssim_fp32": 0.9911996126174927,
+          "ms_ssim_fp32": 0.9937897876005495,
+          "psnr_gt": 22.593738262703702,
+          "ssim_gt": 0.9779161959886551
+        },
+        {
+          "method": "BP_Plane012_INT12",
+          "wire_bpg": 90.5859375,
+          "cr_vs_fp32": 2.6052608883139285,
+          "psnr_fp32": 50.70453949956018,
+          "psnr_fp32_std": 18.62703293100286,
+          "ssim_fp32": 0.9993705302476883,
+          "ms_ssim_fp32": 0.9995541746907495,
+          "psnr_gt": 21.724790743511626,
+          "ssim_gt": 0.980331227183342
+        },
+        {
+          "method": "BP_LoD_Geo8Anchored",
+          "wire_bpg": 45.875,
+          "cr_vs_fp32": 5.144414168937329,
+          "psnr_fp32": 27.263410137438125,
+          "psnr_fp32_std": 7.587990833121246,
+          "ssim_fp32": 0.9915958046913147,
+          "ms_ssim_fp32": 0.9939666554735718,
+          "psnr_gt": 22.7169938583956,
+          "ssim_gt": 0.9803623408079147
+        }
+      ]
+    },
+    {
+      "scene": "Trained-IndoorHall",
+      "num_gaussians": 16384,
+      "train_steps": 280,
+      "train_time_s": 71.00579044083133,
+      "resolution": "224x224",
+      "rht_activation_rates": {
+        "pos": 0.2630208432674408,
+        "scale": 0.5364583730697632,
+        "rot": 0.00390625,
+        "opacity": 0.40625,
+        "sh_dc": 0.5651041865348816,
+        "sh_ac": 0.7741319537162781
+      },
+      "excess_kurtosis": {
+        "sh_ac": 1.7700257301330566,
+        "rot": -0.8597280979156494
+      },
+      "methods": [
+        {
+          "method": "FP32_Trained",
+          "wire_bpg": 236.0,
+          "cr_vs_fp32": 1.0,
+          "psnr_fp32": 100.0,
+          "psnr_fp32_std": 0.0,
+          "ssim_fp32": 0.9999796152114868,
+          "ms_ssim_fp32": 0.9999974517156653,
+          "psnr_gt": 34.883282822250436,
+          "ssim_gt": 0.9896396398544312
+        },
+        {
+          "method": "FP16_Trained",
+          "wire_bpg": 118.0,
+          "cr_vs_fp32": 2.0,
+          "psnr_fp32": 76.66192720230293,
+          "psnr_fp32_std": 2.2480973825678956,
+          "ssim_fp32": 0.9999766796827316,
+          "ms_ssim_fp32": 0.9999955841505782,
+          "psnr_gt": 34.887253718868415,
+          "ssim_gt": 0.9896405339241028
+        },
+        {
+          "method": "SPZ_Style_FixedPt",
+          "wire_bpg": 43.0,
+          "cr_vs_fp32": 5.488372093023256,
+          "psnr_fp32": 36.57916534232672,
+          "psnr_fp32_std": 0.9074858012289159,
+          "ssim_fp32": 0.9967242628335953,
+          "ms_ssim_fp32": 0.9939042730101693,
+          "psnr_gt": 33.08647583941193,
+          "ssim_gt": 0.9866093248128891
+        },
+        {
+          "method": "Scalar_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 42.87360809248877,
+          "psnr_fp32_std": 1.600561893477349,
+          "ssim_fp32": 0.9988947063684464,
+          "ms_ssim_fp32": 0.9982072798651858,
+          "psnr_gt": 33.66954532660337,
+          "ssim_gt": 0.9886051714420319
+        },
+        {
+          "method": "MortonOnly_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 43.29668016735377,
+          "psnr_fp32_std": 1.276692388520474,
+          "ssim_fp32": 0.9990040808916092,
+          "ms_ssim_fp32": 0.9982808641007084,
+          "psnr_gt": 34.619429394149094,
+          "ssim_gt": 0.9889159351587296
+        },
+        {
+          "method": "BP_Stage0_BaseGeo8",
+          "wire_bpg": 9.1328125,
+          "cr_vs_fp32": 25.84088964927288,
+          "psnr_fp32": 33.27169977920865,
+          "psnr_fp32_std": 3.5824285299691043,
+          "ssim_fp32": 0.9837157428264618,
+          "ms_ssim_fp32": 0.9652656836336874,
+          "psnr_gt": 31.110229997380547,
+          "ssim_gt": 0.9734861999750137
+        },
+        {
+          "method": "BP_Plane0_INT4",
+          "wire_bpg": 31.5859375,
+          "cr_vs_fp32": 7.471679445955973,
+          "psnr_fp32": 34.54632260239607,
+          "psnr_fp32_std": 2.7378859255424395,
+          "ssim_fp32": 0.9877138286828995,
+          "ms_ssim_fp32": 0.9834700922499753,
+          "psnr_gt": 31.388803652675165,
+          "ssim_gt": 0.9773439466953278
+        },
+        {
+          "method": "BP_Plane0_Geo8",
+          "wire_bpg": 33.0859375,
+          "cr_vs_fp32": 7.132939787485242,
+          "psnr_fp32": 43.72611129099809,
+          "psnr_fp32_std": 1.3477304414708517,
+          "ssim_fp32": 0.9992561340332031,
+          "ms_ssim_fp32": 0.9987293149305806,
+          "psnr_gt": 34.70948352604195,
+          "ssim_gt": 0.9892586916685104
+        },
+        {
+          "method": "BP_Plane01_INT8",
+          "wire_bpg": 61.0859375,
+          "cr_vs_fp32": 3.863409643176877,
+          "psnr_fp32": 52.74408957860687,
+          "psnr_fp32_std": 5.196741571951327,
+          "ssim_fp32": 0.9998258501291275,
+          "ms_ssim_fp32": 0.999747016637668,
+          "psnr_gt": 34.66349360707686,
+          "ssim_gt": 0.9895510971546173
+        },
+        {
+          "method": "BP_Plane012_INT12",
+          "wire_bpg": 90.5859375,
+          "cr_vs_fp32": 2.6052608883139285,
+          "psnr_fp32": 81.27996149674019,
+          "psnr_fp32_std": 4.323355705656733,
+          "ssim_fp32": 0.9999772012233734,
+          "ms_ssim_fp32": 0.9999961945135473,
+          "psnr_gt": 34.875675615430104,
+          "ssim_gt": 0.9896385073661804
+        },
+        {
+          "method": "BP_LoD_Geo8Anchored",
+          "wire_bpg": 45.875,
+          "cr_vs_fp32": 5.144414168937329,
+          "psnr_fp32": 51.44216223385529,
+          "psnr_fp32_std": 4.42574650185127,
+          "ssim_fp32": 0.9997608214616776,
+          "ms_ssim_fp32": 0.9996471874851559,
+          "psnr_gt": 34.56852084248772,
+          "ssim_gt": 0.9894770681858063
+        }
+      ]
+    }
+  ]
+}

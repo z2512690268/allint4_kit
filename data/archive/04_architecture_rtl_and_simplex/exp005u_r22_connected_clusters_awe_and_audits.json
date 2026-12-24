@@ -1,0 +1,311 @@
+{
+  "experiment": "EXP-005U",
+  "elapsed_s": 95.69,
+  "new_syntheses": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "cluster4_split_3i4_1i8_pipe4_sh7": {
+        "module": "cluster4_split_3i4_1i8_pipe4_sh7",
+        "elapsed_s": 10.7,
+        "chip_area_um2": 2335.67226,
+        "seq_area_um2": 502.66,
+        "num_cells": 22844,
+        "critical_path_delay_ps": 1765.39,
+        "fmax_GHz": 0.5664,
+        "vdd_V": 0.7,
+        "dff_count": 1326,
+        "comb_cell_count": 21514,
+        "area_per_mac_um2": 145.9795,
+        "comb_area_um2": 1718.413,
+        "static_leakage_uW": 1.1623,
+        "raw_CV2_per_mac_fJ": 910.0547,
+        "active_energy_per_mac_fJ": 195.3108,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 88.84,
+          "alpha0.20_wire1.3": 195.3108,
+          "alpha0.35_wire1.8": 436.2385
+        },
+        "throughput_density_GMAC_s_mm2": 3880.0,
+        "lanes": 64,
+        "true_area_per_mac_um2": 36.495,
+        "true_energy_per_mac_fJ": 48.828,
+        "true_leak_uW_per_tile": 0.291,
+        "true_density_TM_s_mm2": 15.521
+      },
+      "cluster4_fp4_pipe4_arb4": {
+        "module": "cluster4_fp4_pipe4_arb4",
+        "elapsed_s": 8.03,
+        "chip_area_um2": 1543.64292,
+        "seq_area_um2": 431.393,
+        "num_cells": 16275,
+        "critical_path_delay_ps": 1802.71,
+        "fmax_GHz": 0.5547,
+        "vdd_V": 0.7,
+        "dff_count": 1138,
+        "comb_cell_count": 15133,
+        "area_per_mac_um2": 96.4777,
+        "comb_area_um2": 1014.972,
+        "static_leakage_uW": 0.6719,
+        "raw_CV2_per_mac_fJ": 571.1212,
+        "active_energy_per_mac_fJ": 130.7468,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 62.0413,
+          "alpha0.20_wire1.3": 130.7468,
+          "alpha0.35_wire1.8": 285.0918
+        },
+        "throughput_density_GMAC_s_mm2": 5749.5,
+        "lanes": 64,
+        "true_area_per_mac_um2": 24.119,
+        "true_energy_per_mac_fJ": 32.687,
+        "true_leak_uW_per_tile": 0.168,
+        "true_density_TM_s_mm2": 22.999
+      },
+      "awe_6prod_recoder_16lane": {
+        "module": "awe_6prod_recoder_16lane",
+        "elapsed_s": 14.73,
+        "chip_area_um2": 3342.465,
+        "seq_area_um2": 451.105,
+        "num_cells": 45037,
+        "critical_path_delay_ps": 3160.26,
+        "fmax_GHz": 0.3164,
+        "vdd_V": 0.7,
+        "dff_count": 1190,
+        "comb_cell_count": 43815,
+        "area_per_mac_um2": 208.9041,
+        "comb_area_um2": 2647.728,
+        "static_leakage_uW": 1.1718,
+        "raw_CV2_per_mac_fJ": 1473.4099,
+        "active_energy_per_mac_fJ": 290.6451,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 124.1714,
+          "alpha0.20_wire1.3": 290.6451,
+          "alpha0.35_wire1.8": 670.8717
+        },
+        "throughput_density_GMAC_s_mm2": 1514.6,
+        "lanes": 16,
+        "true_area_per_mac_um2": 208.904,
+        "true_energy_per_mac_fJ": 290.645,
+        "true_leak_uW_per_tile": 1.172,
+        "true_density_TM_s_mm2": 1.515
+      }
+    },
+    "Nangate_45nm_Typical": {
+      "cluster4_split_3i4_1i8_pipe4_sh7": {
+        "module": "cluster4_split_3i4_1i8_pipe4_sh7",
+        "elapsed_s": 9.85,
+        "chip_area_um2": 29356.026,
+        "seq_area_um2": 7054.32,
+        "num_cells": 23339,
+        "critical_path_delay_ps": 3149.12,
+        "fmax_GHz": 0.3175,
+        "vdd_V": 1.1,
+        "dff_count": 1326,
+        "comb_cell_count": 22009,
+        "area_per_mac_um2": 1834.7516,
+        "comb_area_um2": 22301.706,
+        "static_leakage_uW": 622.7906,
+        "raw_CV2_per_mac_fJ": 6674.7074,
+        "active_energy_per_mac_fJ": 1413.5905,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 665.1217,
+          "alpha0.20_wire1.3": 1413.5905,
+          "alpha0.35_wire1.8": 3126.5993
+        },
+        "throughput_density_GMAC_s_mm2": 173.0,
+        "lanes": 64,
+        "true_area_per_mac_um2": 458.688,
+        "true_energy_per_mac_fJ": 353.398,
+        "true_leak_uW_per_tile": 155.698,
+        "true_density_TM_s_mm2": 0.692
+      },
+      "cluster4_fp4_pipe4_arb4": {
+        "module": "cluster4_fp4_pipe4_arb4",
+        "elapsed_s": 8.54,
+        "chip_area_um2": 18777.472,
+        "seq_area_um2": 6054.16,
+        "num_cells": 13817,
+        "critical_path_delay_ps": 3094.78,
+        "fmax_GHz": 0.3231,
+        "vdd_V": 1.1,
+        "dff_count": 1138,
+        "comb_cell_count": 12675,
+        "area_per_mac_um2": 1173.592,
+        "comb_area_um2": 12723.312,
+        "static_leakage_uW": 387.941,
+        "raw_CV2_per_mac_fJ": 3989.1189,
+        "active_energy_per_mac_fJ": 877.772,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 423.2599,
+          "alpha0.20_wire1.3": 877.772,
+          "alpha0.35_wire1.8": 1913.5331
+        },
+        "throughput_density_GMAC_s_mm2": 275.3,
+        "lanes": 64,
+        "true_area_per_mac_um2": 293.398,
+        "true_energy_per_mac_fJ": 219.443,
+        "true_leak_uW_per_tile": 96.985,
+        "true_density_TM_s_mm2": 1.101
+      },
+      "awe_6prod_recoder_16lane": {
+        "module": "awe_6prod_recoder_16lane",
+        "elapsed_s": 19.09,
+        "chip_area_um2": 43926.176,
+        "seq_area_um2": 6330.8,
+        "num_cells": 40426,
+        "critical_path_delay_ps": 3105.16,
+        "fmax_GHz": 0.322,
+        "vdd_V": 1.1,
+        "dff_count": 1190,
+        "comb_cell_count": 39204,
+        "area_per_mac_um2": 2745.386,
+        "comb_area_um2": 37595.376,
+        "static_leakage_uW": 956.9186,
+        "raw_CV2_per_mac_fJ": 12509.2878,
+        "active_energy_per_mac_fJ": 2488.4264,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 1112.6538,
+          "alpha0.20_wire1.3": 2488.4264,
+          "alpha0.35_wire1.8": 5653.9037
+        },
+        "throughput_density_GMAC_s_mm2": 117.3,
+        "lanes": 16,
+        "true_area_per_mac_um2": 2745.386,
+        "true_energy_per_mac_fJ": 2488.426,
+        "true_leak_uW_per_tile": 956.919,
+        "true_density_TM_s_mm2": 0.117
+      }
+    }
+  },
+  "critical_paths_asap7": {
+    "cluster4_i4c_pipe4_arb4_sh7": "ABC: Path 47 --    5547 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1268.1  -10.6 ps  S =  27.8 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 48 --    5561 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1286.5   -9.3 ps  S =  26.9 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 49 --    5572 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1305.2   -9.8 ps  S =  26.5 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 50 --    5585 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1323.3   -9.4 ps  S =  26.8 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 51 --    5596 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1342.0   -9.9 ps  S =  26.5 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 52 --    5611 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1360.1   -9.6 ps  S =  26.8 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 53 --    5622 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1378.7  -10.1 ps  S =  27.8 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 54 --    5636 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1397.2   -8.8 ps  S =  26.9 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 55 --    5647 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1415.8   -9.3 ps  S =  26.5 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 56 --    5662 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1433.9   -8.9 ps  S =  27.0 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 57 --    5672 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1452.7   -9.5 ps  S =  27.9 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 58 --    5687 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1471.2   -8.3 ps  S =  26.8 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 59 --    5698 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1489.8   -8.7 ps  S =  28.0 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 60 --    5704 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1508.4   -7.6 ps  S =  27.0 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  179  \nABC: Path 61 --    5769 : 2    2 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1533.8   -1.5 ps  S =  52.8 ps  Cin =  0.3 ff  Cout =   1.6 ff  Cmax =  23.0 ff  G =  460  \nABC: Path 62 --    5772 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1562.9   -0.7 ps  S =  40.7 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 63 --    5773 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1592.2   -2.6 ps  S =  43.5 ps  Cin =  0.9 ff  Cout =   1.6 ff  Cmax =  23.0 ff  G =  175  \nABC: Path 64 --    5776 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1620.3   -1.6 ps  S =  40.8 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 65 --    5777 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1647.8   -1.6 ps  S =  39.7 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 66 --    5778 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1675.2   -1.7 ps  S =  39.6 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 67 --    5779 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1700.5   -0.6 ps  S =  36.2 ps  Cin =  0.9 ff  Cout =   1.3 ff  Cmax =  23.0 ff  G =  147  \nABC: Path 68 --    5780 : 2    4 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1737.6   -6.5 ps  S =  55.7 ps  Cin =  0.3 ff  Cout =   1.9 ff  Cmax =  23.0 ff  G =  546  \nABC: Path 69 --    5821 : 3    1 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1755.8   -5.9 ps  S =  21.2 ps  Cin =  0.5 ff  Cout =   0.3 ff  Cmax =  23.0 ff  G =   71  \nABC: Path 70 --    5822 : 2    1 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1771.6   -9.9 ps  S =  73.7 ps  Cin =  0.3 ff  Cout =   0.3 ff  Cmax =  23.0 ff  G =  102  \nABC: Path 71 --    5823 : 2    1 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1783.5   -2.3 ps  S =  23.1 ps  Cin =  0.3 ff  Cout =   0.0 ff  Cmax =  23.0 ff  G =    0  ",
+    "cluster4_i6st_pipe4_arb4_sh7": "ABC: Path 47 --    5586 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1388.0  -45.2 ps  S =  28.7 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 48 --    5601 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1406.7  -44.1 ps  S =  26.8 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 49 --    5612 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1425.3  -44.6 ps  S =  28.3 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 50 --    5628 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1443.9  -43.4 ps  S =  26.9 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 51 --    5639 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1462.6  -43.9 ps  S =  28.3 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  177  \nABC: Path 52 --    5643 : 3    2 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1481.3  -42.7 ps  S =  27.1 ps  Cin =  0.5 ff  Cout =   0.9 ff  Cmax =  23.0 ff  G =  179  \nABC: Path 53 --    5644 : 2    2 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1505.2  -33.6 ps  S =  49.3 ps  Cin =  0.3 ff  Cout =   1.6 ff  Cmax =  23.0 ff  G =  460  \nABC: Path 54 --    5654 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1535.3  -36.1 ps  S =  40.4 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 55 --    5664 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1561.1  -32.3 ps  S =  43.5 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 56 --    5675 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1591.5  -36.3 ps  S =  40.6 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 57 --    5685 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1617.4  -33.0 ps  S =  43.5 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 58 --    5697 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1647.8  -37.0 ps  S =  40.6 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 59 --    5707 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1673.7  -33.7 ps  S =  43.5 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 60 --    5719 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1704.1  -37.7 ps  S =  40.6 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 61 --    5729 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1730.8  -35.0 ps  S =  44.0 ps  Cin =  0.9 ff  Cout =   1.6 ff  Cmax =  23.0 ff  G =  175  \nABC: Path 62 --    5739 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1761.7  -39.3 ps  S =  40.9 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 63 --    5749 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1788.4  -36.7 ps  S =  43.9 ps  Cin =  0.9 ff  Cout =   1.6 ff  Cmax =  23.0 ff  G =  175  \nABC: Path 64 --    5761 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1819.4  -41.1 ps  S =  41.0 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 65 --    5771 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1845.3  -37.9 ps  S =  40.2 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 66 --    5783 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1874.6  -41.5 ps  S =  39.9 ps  Cin =  0.9 ff  Cout =   1.5 ff  Cmax =  23.0 ff  G =  166  \nABC: Path 67 --    5793 : 3    2 MAJIxp5_ASAP7_75t_R   A =   0.10  Df =1899.4  -39.2 ps  S =  37.1 ps  Cin =  0.9 ff  Cout =   1.3 ff  Cmax =  23.0 ff  G =  147  \nABC: Path 68 --    5869 : 2    4 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1937.8  -46.3 ps  S =  57.1 ps  Cin =  0.3 ff  Cout =   1.9 ff  Cmax =  23.0 ff  G =  562  \nABC: Path 69 --    5923 : 3    1 NAND3xp33_ASAP7_75t_R A =   0.07  Df =1954.9  -42.8 ps  S =  21.0 ps  Cin =  0.5 ff  Cout =   0.3 ff  Cmax =  23.0 ff  G =   71  \nABC: Path 70 --    5924 : 2    1 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1970.6  -46.4 ps  S =  74.9 ps  Cin =  0.3 ff  Cout =   0.3 ff  Cmax =  23.0 ff  G =  102  \nABC: Path 71 --    5925 : 2    1 NAND2xp33_ASAP7_75t_R A =   0.06  Df =1982.7  -38.8 ps  S =  23.1 ps  Cin =  0.3 ff  Cout =   0.0 ff  Cmax =  23.0 ff  G =    0  "
+  },
+  "connected_cluster_sweeps": {
+    "450_519": {
+      "interval": [
+        450,
+        519
+      ],
+      "count": 70,
+      "nat_wins": 69,
+      "nat_win_pct": 98.57,
+      "com_wins": 69,
+      "com_win_pct": 98.57,
+      "nat_min_pct": -13.68,
+      "nat_max_pct": 29.48,
+      "com_min_pct": -22.39,
+      "com_max_pct": 16.42
+    },
+    "519_588": {
+      "interval": [
+        519,
+        588
+      ],
+      "count": 70,
+      "nat_wins": 26,
+      "nat_win_pct": 37.14,
+      "com_wins": 26,
+      "com_win_pct": 37.14,
+      "nat_min_pct": -13.68,
+      "nat_max_pct": 15.09,
+      "com_min_pct": -22.39,
+      "com_max_pct": 3.48
+    },
+    "450_749": {
+      "interval": [
+        450,
+        749
+      ],
+      "count": 300,
+      "nat_wins": 244,
+      "nat_win_pct": 81.33,
+      "com_wins": 198,
+      "com_win_pct": 66.0,
+      "nat_min_pct": -13.68,
+      "nat_max_pct": 29.48,
+      "com_min_pct": -22.39,
+      "com_max_pct": 16.42
+    },
+    "450_999": {
+      "interval": [
+        450,
+        999
+      ],
+      "count": 550,
+      "nat_wins": 494,
+      "nat_win_pct": 89.82,
+      "com_wins": 232,
+      "com_win_pct": 42.18,
+      "nat_min_pct": -13.68,
+      "nat_max_pct": 29.48,
+      "com_min_pct": -22.39,
+      "com_max_pct": 16.42
+    },
+    "450_1999": {
+      "interval": [
+        450,
+        1999
+      ],
+      "count": 1550,
+      "nat_wins": 1414,
+      "nat_win_pct": 91.23,
+      "com_wins": 475,
+      "com_win_pct": 30.65,
+      "nat_min_pct": -13.68,
+      "nat_max_pct": 29.48,
+      "com_min_pct": -22.39,
+      "com_max_pct": 16.42
+    }
+  },
+  "connected_cluster_energy_upper_bound_llama": {
+    "q": 0.09615384615384616,
+    "i4c_fJ": 60.4933,
+    "i6st_fJ": 57.95,
+    "delta_pct": 4.3887
+  },
+  "table7_reconciliation": {
+    "llama_7p5_i6_vs_i4x16_tput_ratio": 1.3085,
+    "qwen_7p5_pareto": {
+      "hom_area": 497.64,
+      "hom_energy_fJ": 36.89,
+      "hom_tput_tiles": 15.0204,
+      "split_13_0_2_area": 497.52,
+      "split_13_0_2_energy_steered_fJ": 31.78,
+      "split_13_0_2_tput_s1": 13.1428,
+      "split_13_0_2_tput_s0": 11.6116
+    }
+  },
+  "awe_factored_breakdown": {
+    "awe_6prod_combiner_g128": {
+      "7nm": {
+        "A_tot_um2": 452.43,
+        "delay_ps": 1388.6,
+        "E_mod_fJ": 583.81,
+        "E_per_16_fJ": 36.488,
+        "E_per_128_fJ": 4.561
+      },
+      "45nm": {
+        "A_tot_um2": 6128.11,
+        "delay_ps": 1523.6,
+        "E_mod_fJ": 4656.21,
+        "E_per_16_fJ": 291.013,
+        "E_per_128_fJ": 36.377
+      }
+    },
+    "awe_1op_enc_16lane": {
+      "7nm": {
+        "A_tot_um2": 1434.34,
+        "delay_ps": 1515.6,
+        "E_mod_fJ": 2027.56,
+        "E_per_16_fJ": 126.722,
+        "E_per_128_fJ": 15.84
+      },
+      "45nm": {
+        "A_tot_um2": 19261.06,
+        "delay_ps": 1880.4,
+        "E_mod_fJ": 17379.21,
+        "E_per_16_fJ": 1086.2,
+        "E_per_128_fJ": 135.775
+      }
+    }
+  }
+}

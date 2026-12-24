@@ -1,0 +1,194 @@
+{
+  "experiment": "Exp-Net1 BP-Net Lossy Congestion Link & Out-of-Order LLM Inference + 100-Step Training",
+  "model": "Qwen3-4B",
+  "bf16_oracle_ppl": 5.0689,
+  "inference_congestion_sweep": [
+    {
+      "byte_drop_rate_p": 0.0,
+      "bf16_retransmit_latency": {
+        "mean_lat_x": 1.0,
+        "p99_lat_x": 1.0
+      },
+      "bf16_drop_zero": {
+        "ppl": 5.0689,
+        "kl_vs_bf16": 0.0
+      },
+      "fp8_drop_zero": {
+        "ppl": 10.3654,
+        "kl_vs_bf16": 0.712342
+      },
+      "bpnet_int4_uep": {
+        "ppl": 5.048,
+        "kl_vs_bf16": 0.005852
+      },
+      "bpnet_int4_uniform_drop": {
+        "ppl": 5.048,
+        "kl_vs_bf16": 0.005852
+      }
+    },
+    {
+      "byte_drop_rate_p": 0.01,
+      "bf16_retransmit_latency": {
+        "mean_lat_x": 2.92,
+        "p99_lat_x": 5.0,
+        "step_stall_prob_pct": 47.4
+      },
+      "bf16_drop_zero": {
+        "ppl": 5.3073,
+        "kl_vs_bf16": 0.096936
+      },
+      "fp8_drop_zero": {
+        "ppl": 11.3744,
+        "kl_vs_bf16": 0.835524
+      },
+      "bpnet_int4_uep": {
+        "ppl": 5.0301,
+        "kl_vs_bf16": 0.009886
+      },
+      "bpnet_int4_uniform_drop": {
+        "ppl": 5.242,
+        "kl_vs_bf16": 0.098983
+      }
+    },
+    {
+      "byte_drop_rate_p": 0.05,
+      "bf16_retransmit_latency": {
+        "mean_lat_x": 5.48,
+        "p99_lat_x": 9.0,
+        "step_stall_prob_pct": 96.2
+      },
+      "bf16_drop_zero": {
+        "ppl": 6.2233,
+        "kl_vs_bf16": 0.403307
+      },
+      "fp8_drop_zero": {
+        "ppl": 14.3593,
+        "kl_vs_bf16": 1.180832
+      },
+      "bpnet_int4_uep": {
+        "ppl": 4.9908,
+        "kl_vs_bf16": 0.025148
+      },
+      "bpnet_int4_uniform_drop": {
+        "ppl": 6.518,
+        "kl_vs_bf16": 0.446632
+      }
+    },
+    {
+      "byte_drop_rate_p": 0.1,
+      "bf16_retransmit_latency": {
+        "mean_lat_x": 7.17,
+        "p99_lat_x": 13.0,
+        "step_stall_prob_pct": 99.9
+      },
+      "bf16_drop_zero": {
+        "ppl": 9.9633,
+        "kl_vs_bf16": 0.989878
+      },
+      "fp8_drop_zero": {
+        "ppl": 25.0688,
+        "kl_vs_bf16": 1.886186
+      },
+      "bpnet_int4_uep": {
+        "ppl": 4.9843,
+        "kl_vs_bf16": 0.04516
+      },
+      "bpnet_int4_uniform_drop": {
+        "ppl": 10.7184,
+        "kl_vs_bf16": 1.077186
+      }
+    },
+    {
+      "byte_drop_rate_p": 0.25,
+      "bf16_retransmit_latency": {
+        "mean_lat_x": 12.69,
+        "p99_lat_x": 25.0,
+        "step_stall_prob_pct": 100.0
+      },
+      "bf16_drop_zero": {
+        "ppl": 129.0085,
+        "kl_vs_bf16": 3.754076
+      },
+      "fp8_drop_zero": {
+        "ppl": 269.428,
+        "kl_vs_bf16": 4.489717
+      },
+      "bpnet_int4_uep": {
+        "ppl": 4.9773,
+        "kl_vs_bf16": 0.105672
+      },
+      "bpnet_int4_uniform_drop": {
+        "ppl": 188.8472,
+        "kl_vs_bf16": 4.15007
+      }
+    },
+    {
+      "byte_drop_rate_p": 0.5,
+      "bf16_retransmit_latency": {
+        "mean_lat_x": 26.38,
+        "p99_lat_x": 49.0,
+        "step_stall_prob_pct": 100.0
+      },
+      "bf16_drop_zero": {
+        "ppl": 22260.8261,
+        "kl_vs_bf16": 9.121816
+      },
+      "fp8_drop_zero": {
+        "ppl": 25820.6779,
+        "kl_vs_bf16": 9.226118
+      },
+      "bpnet_int4_uep": {
+        "ppl": 5.1226,
+        "kl_vs_bf16": 0.196251
+      },
+      "bpnet_int4_uniform_drop": {
+        "ppl": 29460.706,
+        "kl_vs_bf16": 9.389063
+      }
+    }
+  ],
+  "training_100step_lossy_link": {
+    "clean_p0": 1.07366,
+    "p_10pct": {
+      "bf16_drop_zero": 1.07515,
+      "fp8_drop_zero": 1.1164,
+      "bpnet_int4_uniform_drop": 1.07498,
+      "bpnet_int4_uep": 1.07447
+    },
+    "p_25pct": {
+      "bf16_drop_zero": 1.07596,
+      "fp8_drop_zero": 1.12189,
+      "bpnet_int4_uniform_drop": 1.07738,
+      "bpnet_int4_uep": 1.07378
+    }
+  },
+  "out_of_order_10_permutations": {
+    "bf16_drifts": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.625,
+      0.375,
+      0.375
+    ],
+    "bf16_max_drift": 0.625,
+    "bpnet_int64_drifts": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "bpnet_int64_max_drift": 0.0
+  },
+  "elapsed_s": 499.0
+}

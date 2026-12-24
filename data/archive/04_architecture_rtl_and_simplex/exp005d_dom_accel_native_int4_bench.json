@@ -1,0 +1,116 @@
+{
+  "benchmark": "dom_accel_native_int4_tc_fusion",
+  "hardware": "Domestic AI Accelerator OAM 96GB (<cluster_node> GPU 0)",
+  "source_cpp": "<work_dir>",
+  "shape": {
+    "K": 4096,
+    "N": 12288
+  },
+  "probe_M512_ms": {
+    "BF16_tfloat32": 0.4334,
+    "BF16_xbfloat16": 0.3668,
+    "FP16": 0.1664,
+    "FP8_bf16_out_status": -7.0,
+    "FP8_no_scale_status": -1.0
+  },
+  "sweep_ms": [
+    {
+      "M": 1,
+      "BF16": 0.2187,
+      "FP16": 0.0647,
+      "INT8": 0.053,
+      "W4A8_gK": 0.019,
+      "INT4xINT4_gK": 0.0237,
+      "SVK116_I4": 0.0254,
+      "SVK138_I4": 0.028,
+      "Parity3T_I4": 0.0712,
+      "INT4xINT4_g128": 0.3419,
+      "SVK116_vs_BF16": 8.62,
+      "SVK116_vs_INT8": 2.09
+    },
+    {
+      "M": 8,
+      "BF16": 0.2191,
+      "FP16": 0.0662,
+      "INT8": 0.0534,
+      "W4A8_gK": 0.0199,
+      "INT4xINT4_gK": 0.0249,
+      "SVK116_I4": 0.0258,
+      "SVK138_I4": 0.0294,
+      "Parity3T_I4": 0.0748,
+      "INT4xINT4_g128": 0.0882,
+      "SVK116_vs_BF16": 8.49,
+      "SVK116_vs_INT8": 2.07
+    },
+    {
+      "M": 16,
+      "BF16": 0.2201,
+      "FP16": 0.0671,
+      "INT8": 0.0542,
+      "W4A8_gK": 0.0219,
+      "INT4xINT4_gK": 0.0263,
+      "SVK116_I4": 0.0276,
+      "SVK138_I4": 0.0313,
+      "Parity3T_I4": 0.079,
+      "INT4xINT4_g128": 0.0882,
+      "SVK116_vs_BF16": 7.98,
+      "SVK116_vs_INT8": 1.97
+    },
+    {
+      "M": 32,
+      "BF16": 0.2223,
+      "FP16": 0.0688,
+      "INT8": 0.0556,
+      "W4A8_gK": 0.0251,
+      "INT4xINT4_gK": 0.0277,
+      "SVK116_I4": 0.03,
+      "SVK138_I4": 0.0347,
+      "Parity3T_I4": 0.083,
+      "INT4xINT4_g128": 0.0895,
+      "SVK116_vs_BF16": 7.42,
+      "SVK116_vs_INT8": 1.86
+    },
+    {
+      "M": 128,
+      "BF16": 0.2288,
+      "FP16": 0.0788,
+      "INT8": 0.0602,
+      "W4A8_gK": 0.0304,
+      "INT4xINT4_gK": 0.034,
+      "SVK116_I4": 0.0376,
+      "SVK138_I4": 0.0396,
+      "Parity3T_I4": 0.1019,
+      "INT4xINT4_g128": 0.1942,
+      "SVK116_vs_BF16": 6.08,
+      "SVK116_vs_INT8": 1.6
+    },
+    {
+      "M": 512,
+      "BF16": 0.3665,
+      "FP16": 0.1666,
+      "INT8": 0.164,
+      "W4A8_gK": 0.088,
+      "INT4xINT4_gK": 0.1024,
+      "SVK116_I4": 0.1149,
+      "SVK138_I4": 0.1142,
+      "Parity3T_I4": 0.3071,
+      "INT4xINT4_g128": 0.4967,
+      "SVK116_vs_BF16": 3.19,
+      "SVK116_vs_INT8": 1.43
+    },
+    {
+      "M": 2048,
+      "BF16": 0.96,
+      "FP16": 0.7773,
+      "INT8": 0.6267,
+      "W4A8_gK": 0.3195,
+      "INT4xINT4_gK": 0.3205,
+      "SVK116_I4": 0.3665,
+      "SVK138_I4": 0.4331,
+      "Parity3T_I4": 0.9615,
+      "INT4xINT4_g128": 1.876,
+      "SVK116_vs_BF16": 2.62,
+      "SVK116_vs_INT8": 1.71
+    }
+  ]
+}

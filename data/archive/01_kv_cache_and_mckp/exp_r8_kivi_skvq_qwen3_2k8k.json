@@ -1,0 +1,173 @@
+{
+  "experiment": "ICML-R8 Competitive Asymmetric 2-bit KV Baselines (KIVI-Asym-2b & Full SKVQ-Reord-2b) under Exact Matched Physical Accounting",
+  "model": "Qwen3-4B",
+  "eval_jsonl": "eval_heldout_long.jsonl",
+  "raw_corpus_tokens": 52307,
+  "elapsed_s": 669.74,
+  "context_results": [
+    {
+      "ctx_len": 2048,
+      "n_niah": 48,
+      "arms": {
+        "kivi_asym2b": {
+          "2.5": {
+            "target_b": 2.5,
+            "achieved_terminal_b": 2.4922,
+            "ppl": 3.2064,
+            "niah_ok": 31,
+            "niah_n": 48,
+            "niah_pct": 64.58,
+            "niah_ci95": [
+              49.46,
+              77.84
+            ],
+            "by_quartile": {
+              "q1": 0.0,
+              "q2": 58.3,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "3.5": {
+            "target_b": 3.5,
+            "achieved_terminal_b": 3.2876,
+            "ppl": 3.1025,
+            "niah_ok": 42,
+            "niah_n": 48,
+            "niah_pct": 87.5,
+            "niah_ci95": [
+              74.75,
+              95.27
+            ],
+            "by_quartile": {
+              "q1": 50.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          }
+        },
+        "skvq_reord2b": {
+          "2.5": {
+            "target_b": 2.5,
+            "achieved_terminal_b": 2.4922,
+            "ppl": 6.692,
+            "niah_ok": 0,
+            "niah_n": 48,
+            "niah_pct": 0.0,
+            "niah_ci95": [
+              0.0,
+              7.4
+            ],
+            "by_quartile": {
+              "q1": 0.0,
+              "q2": 0.0,
+              "q3": 0.0,
+              "q4": 0.0
+            }
+          },
+          "3.5": {
+            "target_b": 3.5,
+            "achieved_terminal_b": 3.2876,
+            "ppl": 6.6326,
+            "niah_ok": 2,
+            "niah_n": 48,
+            "niah_pct": 4.17,
+            "niah_ci95": [
+              0.51,
+              14.25
+            ],
+            "by_quartile": {
+              "q1": 8.3,
+              "q2": 8.3,
+              "q3": 0.0,
+              "q4": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "ctx_len": 8192,
+      "n_niah": 24,
+      "arms": {
+        "kivi_asym2b": {
+          "2.5": {
+            "target_b": 2.5,
+            "achieved_terminal_b": 2.498,
+            "ppl": 2.8203,
+            "niah_ok": 19,
+            "niah_n": 24,
+            "niah_pct": 79.17,
+            "niah_ci95": [
+              57.85,
+              92.87
+            ],
+            "by_quartile": {
+              "q1": 16.7,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "3.5": {
+            "target_b": 3.5,
+            "achieved_terminal_b": 3.0986,
+            "ppl": 2.7648,
+            "niah_ok": 24,
+            "niah_n": 24,
+            "niah_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "by_quartile": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          }
+        },
+        "skvq_reord2b": {
+          "2.5": {
+            "target_b": 2.5,
+            "achieved_terminal_b": 2.498,
+            "ppl": 16.5126,
+            "niah_ok": 0,
+            "niah_n": 24,
+            "niah_pct": 0.0,
+            "niah_ci95": [
+              0.0,
+              14.25
+            ],
+            "by_quartile": {
+              "q1": 0.0,
+              "q2": 0.0,
+              "q3": 0.0,
+              "q4": 0.0
+            }
+          },
+          "3.5": {
+            "target_b": 3.5,
+            "achieved_terminal_b": 3.0986,
+            "ppl": 16.5117,
+            "niah_ok": 0,
+            "niah_n": 24,
+            "niah_pct": 0.0,
+            "niah_ci95": [
+              0.0,
+              14.25
+            ],
+            "by_quartile": {
+              "q1": 0.0,
+              "q2": 0.0,
+              "q3": 0.0,
+              "q4": 0.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

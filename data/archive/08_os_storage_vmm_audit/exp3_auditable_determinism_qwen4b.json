@@ -1,0 +1,459 @@
+{
+  "experiment": "EXP-OSDI-3_auditable_bitwise_determinism",
+  "device": "NVIDIA H20",
+  "axis_a_batch_invariance": {
+    "n_layers": 8,
+    "batch_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "modes": {
+      "bf16_default": {
+        "ref_b1_sha256": "70799bddcd1a8aee",
+        "strict_zero_bit_drift": false,
+        "max_abs_diff_across_B": 0.0078125,
+        "per_batch": [
+          {
+            "B": 1,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 2,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 4,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 8,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 16,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 32,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 64,
+            "max_abs_diff": 0.0078125,
+            "byte_mismatches": 527,
+            "sha256_identical": false
+          }
+        ]
+      },
+      "bf16_det_flags": {
+        "ref_b1_sha256": "70799bddcd1a8aee",
+        "strict_zero_bit_drift": false,
+        "max_abs_diff_across_B": 0.0078125,
+        "per_batch": [
+          {
+            "B": 1,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 2,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 4,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 8,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 16,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 32,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 64,
+            "max_abs_diff": 0.0078125,
+            "byte_mismatches": 527,
+            "sha256_identical": false
+          }
+        ]
+      },
+      "bf16_batch_invariant": {
+        "ref_b1_sha256": "bcd41bbb223d9833",
+        "strict_zero_bit_drift": true,
+        "max_abs_diff_across_B": 0.0,
+        "per_batch": [
+          {
+            "B": 1,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 2,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 4,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 8,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 16,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 32,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 64,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          }
+        ]
+      },
+      "bitplane_q32_t2": {
+        "ref_b1_sha256": "527585b210a6ce9b",
+        "strict_zero_bit_drift": true,
+        "max_abs_diff_across_B": 0.0,
+        "per_batch": [
+          {
+            "B": 1,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 2,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 4,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 8,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 16,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 32,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 64,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          }
+        ]
+      },
+      "bitplane_q32_t3": {
+        "ref_b1_sha256": "9e55df95421b6f10",
+        "strict_zero_bit_drift": true,
+        "max_abs_diff_across_B": 0.0,
+        "per_batch": [
+          {
+            "B": 1,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 2,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 4,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 8,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 16,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 32,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          },
+          {
+            "B": 64,
+            "max_abs_diff": 0.0,
+            "byte_mismatches": 0,
+            "sha256_identical": true
+          }
+        ]
+      }
+    },
+    "q32_overflow_count": 0,
+    "full_model_bf16_greedy_b1_vs_b32": [
+      {
+        "prompt_idx": 0,
+        "tokens_generated": 64,
+        "first_divergent_token_step": 1,
+        "total_divergent_tokens": 34,
+        "exact_match": false
+      },
+      {
+        "prompt_idx": 1,
+        "tokens_generated": 64,
+        "first_divergent_token_step": -1,
+        "total_divergent_tokens": 0,
+        "exact_match": true
+      },
+      {
+        "prompt_idx": 2,
+        "tokens_generated": 64,
+        "first_divergent_token_step": 26,
+        "total_divergent_tokens": 1,
+        "exact_match": false
+      },
+      {
+        "prompt_idx": 3,
+        "tokens_generated": 64,
+        "first_divergent_token_step": 35,
+        "total_divergent_tokens": 29,
+        "exact_match": false
+      }
+    ]
+  },
+  "axis_b_tensor_parallel_invariance": {
+    "bf16_default": {
+      "tp1_sha256": "391597965fb10c22",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 0.015625,
+          "byte_mismatches": 61419,
+          "sha256_identical": false
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 0.03125,
+          "byte_mismatches": 82614,
+          "sha256_identical": false
+        }
+      },
+      "strict_zero_bit_drift_across_tp": false
+    },
+    "bf16_det_flags": {
+      "tp1_sha256": "a10463f83657e983",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 0.01171875,
+          "byte_mismatches": 168092,
+          "sha256_identical": false
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 0.010009765625,
+          "byte_mismatches": 214623,
+          "sha256_identical": false
+        }
+      },
+      "strict_zero_bit_drift_across_tp": false
+    },
+    "bf16_batch_invariant": {
+      "tp1_sha256": "d33362292cf7ec02",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 1.1324882507324219e-05,
+          "byte_mismatches": 169301,
+          "sha256_identical": false
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 9.655952453613281e-06,
+          "byte_mismatches": 172108,
+          "sha256_identical": false
+        }
+      },
+      "strict_zero_bit_drift_across_tp": false
+    },
+    "bitplane_q32_t2": {
+      "tp1_sha256": "deec16d0cc308962",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "sha256_identical": true
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "sha256_identical": true
+        }
+      },
+      "strict_zero_bit_drift_across_tp": true
+    },
+    "bitplane_q32_t3": {
+      "tp1_sha256": "441b444876370e71",
+      "comparisons": {
+        "tp1_vs_tp2": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "sha256_identical": true
+        },
+        "tp1_vs_tp4": {
+          "max_abs_diff": 0.0,
+          "byte_mismatches": 0,
+          "sha256_identical": true
+        }
+      },
+      "strict_zero_bit_drift_across_tp": true
+    }
+  },
+  "axis_c_data_parallel_training_invariance": {
+    "bf16_ddp": {
+      "dp1_sha256": "af3bed79b193a7df",
+      "dp1_last_loss": 0.9210984706878662,
+      "comparisons": {
+        "dp1_vs_dp2": {
+          "max_loss_diff": 0.003526449203491211,
+          "final_weights_sha256_identical": false,
+          "dp_sha256": "d4e7de61d30a011a",
+          "nccl_i64_calls": 0
+        },
+        "dp1_vs_dp4": {
+          "max_loss_diff": 0.0037736892700195312,
+          "final_weights_sha256_identical": false,
+          "dp_sha256": "130a71ad59cefe1b",
+          "nccl_i64_calls": 0
+        }
+      },
+      "strict_zero_bit_drift_across_dp": false
+    },
+    "fp32_ddp": {
+      "dp1_sha256": "eafe9e7001203a04",
+      "dp1_last_loss": 0.9235503673553467,
+      "comparisons": {
+        "dp1_vs_dp2": {
+          "max_loss_diff": 9.5367431640625e-07,
+          "final_weights_sha256_identical": true,
+          "dp_sha256": "eafe9e7001203a04",
+          "nccl_i64_calls": 0
+        },
+        "dp1_vs_dp4": {
+          "max_loss_diff": 9.5367431640625e-07,
+          "final_weights_sha256_identical": true,
+          "dp_sha256": "eafe9e7001203a04",
+          "nccl_i64_calls": 0
+        }
+      },
+      "strict_zero_bit_drift_across_dp": true
+    },
+    "bitplane_q32_i64_ddp": {
+      "dp1_sha256": "5c891c4ff7c18a1a",
+      "dp1_last_loss": 0.9215039312839508,
+      "comparisons": {
+        "dp1_vs_dp2": {
+          "max_loss_diff": 0.0,
+          "final_weights_sha256_identical": true,
+          "dp_sha256": "5c891c4ff7c18a1a",
+          "nccl_i64_calls": 910
+        },
+        "dp1_vs_dp4": {
+          "max_loss_diff": 0.0,
+          "final_weights_sha256_identical": true,
+          "dp_sha256": "5c891c4ff7c18a1a",
+          "nccl_i64_calls": 910
+        }
+      },
+      "strict_zero_bit_drift_across_dp": true
+    }
+  },
+  "axis_d_migration_and_audit_receipt": {
+    "merkle_root": "3cbe3404bdfe44bd5c5435d627164439e6e4523198f401fbd9c012b70b702359",
+    "evicted_bytes": 12451840,
+    "gpu_evict_reload_0bit_match": true,
+    "gpu_evict_reload_receipt_verified": true,
+    "cross_hardware_cpu_regulator_0bit_match": true,
+    "cross_hardware_cpu_receipt_verified": true,
+    "sample_receipt": {
+      "schema": "bitplane_os.audit_receipt.v1",
+      "model_merkle_root": "3cbe3404bdfe44bd5c5435d627164439e6e4523198f401fbd9c012b70b702359",
+      "tier_mask_sha256": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+      "tier_summary": {
+        "min": 2,
+        "max": 2
+      },
+      "input_sha256": "02f546c5cd47952b623aae53232c651488b76421f6b7dd2692c0e7adad744974",
+      "output_sha256": "630d3ddd26dabfc77de3271470c9e5aaa790c34009bfbe19cf943c72300d8b0f",
+      "receipt_sha256": "6bf381dae35f1d0f7369b854686a4eec1707fe5b6aa3ad83428825e51a36178a",
+      "runtime_context": {
+        "batch_size": 4,
+        "tp_world_size": 1
+      }
+    }
+  }
+}

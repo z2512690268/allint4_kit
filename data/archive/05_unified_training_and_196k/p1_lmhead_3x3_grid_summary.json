@@ -1,0 +1,209 @@
+{
+  "f1_b1": {
+    "dev": 0.908491,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.199115,
+        "heldout_fresh_ood": 1.970789
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.167089,
+        "heldout_fresh_ood": 1.901568
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.179882,
+        "heldout_fresh_ood": 1.934082
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.168071,
+        "heldout_fresh_ood": 1.903116
+      }
+    },
+    "lm_bits": 4.0625,
+    "full_bits": 5.669
+  },
+  "f1_b2": {
+    "dev": 0.855991,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.164072,
+        "heldout_fresh_ood": 1.903451
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.147031,
+        "heldout_fresh_ood": 1.847198
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.164854,
+        "heldout_fresh_ood": 1.882223
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.147163,
+        "heldout_fresh_ood": 1.847713
+      }
+    },
+    "lm_bits": 4.0625,
+    "full_bits": 5.669
+  },
+  "f1_b3": {
+    "dev": 0.8588,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.168213,
+        "heldout_fresh_ood": 1.904184
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.147571,
+        "heldout_fresh_ood": 1.84624
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.164617,
+        "heldout_fresh_ood": 1.888037
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.147324,
+        "heldout_fresh_ood": 1.847654
+      }
+    },
+    "lm_bits": 4.0625,
+    "full_bits": 5.669
+  },
+  "f2_b1": {
+    "dev": 0.875334,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.156972,
+        "heldout_fresh_ood": 1.915328
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.13982,
+        "heldout_fresh_ood": 1.884092
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.150371,
+        "heldout_fresh_ood": 1.921888
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.140436,
+        "heldout_fresh_ood": 1.886347
+      }
+    },
+    "lm_bits": 8.125,
+    "full_bits": 5.669
+  },
+  "f2_b2": {
+    "dev": 0.842141,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.144033,
+        "heldout_fresh_ood": 1.874655
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.128882,
+        "heldout_fresh_ood": 1.836503
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.141757,
+        "heldout_fresh_ood": 1.871997
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.129442,
+        "heldout_fresh_ood": 1.838559
+      }
+    },
+    "lm_bits": 8.125,
+    "full_bits": 5.669
+  },
+  "f2_b3": {
+    "dev": 0.847846,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.13911,
+        "heldout_fresh_ood": 1.872772
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.125736,
+        "heldout_fresh_ood": 1.839866
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.135637,
+        "heldout_fresh_ood": 1.872782
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.127518,
+        "heldout_fresh_ood": 1.841911
+      }
+    },
+    "lm_bits": 8.125,
+    "full_bits": 5.669
+  },
+  "f3_b1": {
+    "dev": 0.86578,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.148279,
+        "heldout_fresh_ood": 1.906878
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.139282,
+        "heldout_fresh_ood": 1.88236
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.149185,
+        "heldout_fresh_ood": 1.925083
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.14015,
+        "heldout_fresh_ood": 1.884411
+      }
+    },
+    "lm_bits": 12.1875,
+    "full_bits": 5.669
+  },
+  "f3_b2": {
+    "dev": 0.840991,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.141889,
+        "heldout_fresh_ood": 1.872068
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.127247,
+        "heldout_fresh_ood": 1.838332
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.137834,
+        "heldout_fresh_ood": 1.883701
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.127523,
+        "heldout_fresh_ood": 1.839937
+      }
+    },
+    "lm_bits": 12.1875,
+    "full_bits": 5.669
+  },
+  "f3_b3": {
+    "dev": 0.851925,
+    "cross": {
+      "native_deploy": {
+        "heldout_gsm8k_test": 1.140419,
+        "heldout_fresh_ood": 1.864811
+      },
+      "bf16_recovery": {
+        "heldout_gsm8k_test": 1.124938,
+        "heldout_fresh_ood": 1.837097
+      },
+      "iso_int4_4p56b": {
+        "heldout_gsm8k_test": 1.134146,
+        "heldout_fresh_ood": 1.873214
+      },
+      "iso_int4_8p06b": {
+        "heldout_gsm8k_test": 1.125601,
+        "heldout_fresh_ood": 1.837501
+      }
+    },
+    "lm_bits": 12.1875,
+    "full_bits": 5.669
+  }
+}

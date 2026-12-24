@@ -1,0 +1,705 @@
+{
+  "gpu_name": "NVIDIA H20",
+  "gpu_total_vram_gb": 102.09,
+  "gpu_sm_count": 78,
+  "python_version": "3.9.17",
+  "torch_version": "2.3.0+cu121",
+  "cuda_runtime_version": "12.1",
+  "allow_tf32_matmul": false,
+  "percentile_method": "nearest_rank_ceil_pN_minus_1",
+  "trained_65k_stereo_512": {
+    "num_gaussians": 65536,
+    "num_blocks": 512,
+    "render_res_per_eye": "512x512",
+    "adam_steps": 60,
+    "center_gaze": {
+      "gaze_name": "center_0_0",
+      "gaze_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "counts_left": {
+        "plane0": 305,
+        "plane01": 149,
+        "plane012": 58
+      },
+      "counts_right": {
+        "plane0": 308,
+        "plane01": 147,
+        "plane012": 57
+      },
+      "counts_shared": {
+        "plane0": 299,
+        "plane01": 152,
+        "plane012": 61
+      },
+      "methods": {
+        "fp16": {
+          "uniform_psnr_db": 38.23,
+          "foveated_psnr_db": 39.76,
+          "fovea_psnr_db": 45.33,
+          "parafovea_psnr_db": 44.51,
+          "periphery_psnr_db": 37.94,
+          "ssim": 0.9933,
+          "stereo_disparity_rmse_px": 0.0129,
+          "stereo_bytes": 15466496,
+          "bw_vs_fp32": 2.0,
+          "bw_vs_fp16": 1.0
+        },
+        "uniform_p0_scalar": {
+          "uniform_psnr_db": 18.86,
+          "foveated_psnr_db": 17.94,
+          "fovea_psnr_db": 13.75,
+          "parafovea_psnr_db": 21.53,
+          "periphery_psnr_db": 18.74,
+          "ssim": 0.6521,
+          "stereo_disparity_rmse_px": 0.287,
+          "stereo_bytes": 4175872,
+          "bw_vs_fp32": 7.41,
+          "bw_vs_fp16": 3.7
+        },
+        "uniform_p0_full_rht": {
+          "uniform_psnr_db": 18.17,
+          "foveated_psnr_db": 17.15,
+          "fovea_psnr_db": 13.47,
+          "parafovea_psnr_db": 19.92,
+          "periphery_psnr_db": 18.09,
+          "ssim": 0.6083,
+          "stereo_disparity_rmse_px": 0.3135,
+          "stereo_bytes": 4175872,
+          "bw_vs_fp32": 7.41,
+          "bw_vs_fp16": 3.7
+        },
+        "uniform_p0_geo8_hybrid": {
+          "uniform_psnr_db": 31.32,
+          "foveated_psnr_db": 32.11,
+          "fovea_psnr_db": 31.15,
+          "parafovea_psnr_db": 35.11,
+          "periphery_psnr_db": 31.11,
+          "ssim": 0.9667,
+          "stereo_disparity_rmse_px": 0.1491,
+          "stereo_bytes": 4372480,
+          "bw_vs_fp32": 7.07,
+          "bw_vs_fp16": 3.54
+        },
+        "uniform_p01_hybrid": {
+          "uniform_psnr_db": 32.68,
+          "foveated_psnr_db": 33.84,
+          "fovea_psnr_db": 32.47,
+          "parafovea_psnr_db": 38.57,
+          "periphery_psnr_db": 32.41,
+          "ssim": 0.9744,
+          "stereo_disparity_rmse_px": 0.1463,
+          "stereo_bytes": 8042496,
+          "bw_vs_fp32": 3.85,
+          "bw_vs_fp16": 1.92
+        },
+        "uniform_p012_hybrid": {
+          "uniform_psnr_db": 45.73,
+          "foveated_psnr_db": 47.93,
+          "fovea_psnr_db": 60.63,
+          "parafovea_psnr_db": 53.41,
+          "periphery_psnr_db": 45.41,
+          "ssim": 0.9985,
+          "stereo_disparity_rmse_px": 0.0233,
+          "stereo_bytes": 11909120,
+          "bw_vs_fp32": 2.6,
+          "bw_vs_fp16": 1.3
+        },
+        "fov_raw_hybrid": {
+          "uniform_psnr_db": 20.57,
+          "foveated_psnr_db": 23.45,
+          "fovea_psnr_db": 37.89,
+          "parafovea_psnr_db": 34.98,
+          "periphery_psnr_db": 20.2,
+          "ssim": 0.747,
+          "stereo_disparity_rmse_px": 0.1025,
+          "stereo_bytes": 6162048,
+          "bw_vs_fp32": 5.02,
+          "bw_vs_fp16": 2.51
+        },
+        "fov_p01_geo8_hybrid": {
+          "uniform_psnr_db": 31.69,
+          "foveated_psnr_db": 33.15,
+          "fovea_psnr_db": 32.47,
+          "parafovea_psnr_db": 38.57,
+          "periphery_psnr_db": 31.4,
+          "ssim": 0.9693,
+          "stereo_disparity_rmse_px": 0.1463,
+          "stereo_bytes": 5845504,
+          "bw_vs_fp32": 5.29,
+          "bw_vs_fp16": 2.65
+        },
+        "fov_geo8_scalar": {
+          "uniform_psnr_db": 29.22,
+          "foveated_psnr_db": 31.74,
+          "fovea_psnr_db": 43.54,
+          "parafovea_psnr_db": 41.09,
+          "periphery_psnr_db": 28.86,
+          "ssim": 0.9532,
+          "stereo_disparity_rmse_px": 0.0338,
+          "stereo_bytes": 6279744,
+          "bw_vs_fp32": 4.93,
+          "bw_vs_fp16": 2.46
+        },
+        "fov_geo8_full_rht": {
+          "uniform_psnr_db": 30.68,
+          "foveated_psnr_db": 32.93,
+          "fovea_psnr_db": 46.28,
+          "parafovea_psnr_db": 40.63,
+          "periphery_psnr_db": 30.33,
+          "ssim": 0.9621,
+          "stereo_disparity_rmse_px": 0.0367,
+          "stereo_bytes": 6279744,
+          "bw_vs_fp32": 4.93,
+          "bw_vs_fp16": 2.46
+        },
+        "fov_geo8_hybrid": {
+          "uniform_psnr_db": 31.76,
+          "foveated_psnr_db": 34.0,
+          "fovea_psnr_db": 43.54,
+          "parafovea_psnr_db": 41.1,
+          "periphery_psnr_db": 31.41,
+          "ssim": 0.9698,
+          "stereo_disparity_rmse_px": 0.0338,
+          "stereo_bytes": 6279744,
+          "bw_vs_fp32": 4.93,
+          "bw_vs_fp16": 2.46
+        },
+        "burst5x_para15pct_hybrid": {
+          "uniform_psnr_db": 31.49,
+          "foveated_psnr_db": 33.55,
+          "fovea_psnr_db": 43.54,
+          "parafovea_psnr_db": 39.38,
+          "periphery_psnr_db": 31.17,
+          "ssim": 0.9681,
+          "stereo_disparity_rmse_px": 0.0338,
+          "stereo_bytes": 5376576,
+          "bw_vs_fp32": 5.75,
+          "bw_vs_fp16": 2.88
+        },
+        "burst5x_para05pct_hybrid": {
+          "uniform_psnr_db": 31.45,
+          "foveated_psnr_db": 33.46,
+          "fovea_psnr_db": 43.54,
+          "parafovea_psnr_db": 38.58,
+          "periphery_psnr_db": 31.14,
+          "ssim": 0.9678,
+          "stereo_disparity_rmse_px": 0.0338,
+          "stereo_bytes": 5269056,
+          "bw_vs_fp32": 5.87,
+          "bw_vs_fp16": 2.94
+        }
+      }
+    },
+    "offaxis_gaze": {
+      "gaze_name": "offaxis_yaw12_pitchm4",
+      "gaze_dir": [
+        0.20740522838853231,
+        -0.0697564737441253,
+        0.9757648823399446
+      ],
+      "counts_left": {
+        "plane0": 295,
+        "plane01": 178,
+        "plane012": 39
+      },
+      "counts_right": {
+        "plane0": 292,
+        "plane01": 179,
+        "plane012": 41
+      },
+      "counts_shared": {
+        "plane0": 286,
+        "plane01": 185,
+        "plane012": 41
+      },
+      "methods": {
+        "fp16": {
+          "uniform_psnr_db": 38.23,
+          "foveated_psnr_db": 39.09,
+          "fovea_psnr_db": 40.15,
+          "parafovea_psnr_db": 40.48,
+          "periphery_psnr_db": 38.06,
+          "ssim": 0.9933,
+          "stereo_disparity_rmse_px": 0.0129,
+          "stereo_bytes": 15466496,
+          "bw_vs_fp32": 2.0,
+          "bw_vs_fp16": 1.0
+        },
+        "uniform_p0_scalar": {
+          "uniform_psnr_db": 18.86,
+          "foveated_psnr_db": 19.65,
+          "fovea_psnr_db": 24.93,
+          "parafovea_psnr_db": 19.26,
+          "periphery_psnr_db": 18.8,
+          "ssim": 0.6521,
+          "stereo_disparity_rmse_px": 0.287,
+          "stereo_bytes": 4175872,
+          "bw_vs_fp32": 7.41,
+          "bw_vs_fp16": 3.7
+        },
+        "uniform_p0_full_rht": {
+          "uniform_psnr_db": 18.17,
+          "foveated_psnr_db": 18.76,
+          "fovea_psnr_db": 23.24,
+          "parafovea_psnr_db": 17.69,
+          "periphery_psnr_db": 18.2,
+          "ssim": 0.6083,
+          "stereo_disparity_rmse_px": 0.3135,
+          "stereo_bytes": 4175872,
+          "bw_vs_fp32": 7.41,
+          "bw_vs_fp16": 3.7
+        },
+        "uniform_p0_geo8_hybrid": {
+          "uniform_psnr_db": 31.32,
+          "foveated_psnr_db": 32.46,
+          "fovea_psnr_db": 35.88,
+          "parafovea_psnr_db": 32.7,
+          "periphery_psnr_db": 31.19,
+          "ssim": 0.9667,
+          "stereo_disparity_rmse_px": 0.1491,
+          "stereo_bytes": 4372480,
+          "bw_vs_fp32": 7.07,
+          "bw_vs_fp16": 3.54
+        },
+        "uniform_p01_hybrid": {
+          "uniform_psnr_db": 32.68,
+          "foveated_psnr_db": 34.12,
+          "fovea_psnr_db": 38.22,
+          "parafovea_psnr_db": 34.62,
+          "periphery_psnr_db": 32.52,
+          "ssim": 0.9744,
+          "stereo_disparity_rmse_px": 0.1463,
+          "stereo_bytes": 8042496,
+          "bw_vs_fp32": 3.85,
+          "bw_vs_fp16": 1.92
+        },
+        "uniform_p012_hybrid": {
+          "uniform_psnr_db": 45.73,
+          "foveated_psnr_db": 47.23,
+          "fovea_psnr_db": 53.31,
+          "parafovea_psnr_db": 48.91,
+          "periphery_psnr_db": 45.51,
+          "ssim": 0.9985,
+          "stereo_disparity_rmse_px": 0.0233,
+          "stereo_bytes": 11909120,
+          "bw_vs_fp32": 2.6,
+          "bw_vs_fp16": 1.3
+        },
+        "fov_raw_hybrid": {
+          "uniform_psnr_db": 20.48,
+          "foveated_psnr_db": 23.92,
+          "fovea_psnr_db": 37.32,
+          "parafovea_psnr_db": 34.57,
+          "periphery_psnr_db": 20.08,
+          "ssim": 0.7534,
+          "stereo_disparity_rmse_px": 0.1763,
+          "stereo_bytes": 6128064,
+          "bw_vs_fp32": 5.05,
+          "bw_vs_fp16": 2.52
+        },
+        "fov_p01_geo8_hybrid": {
+          "uniform_psnr_db": 31.68,
+          "foveated_psnr_db": 33.45,
+          "fovea_psnr_db": 38.22,
+          "parafovea_psnr_db": 34.62,
+          "periphery_psnr_db": 31.46,
+          "ssim": 0.9692,
+          "stereo_disparity_rmse_px": 0.1463,
+          "stereo_bytes": 5938688,
+          "bw_vs_fp32": 5.21,
+          "bw_vs_fp16": 2.6
+        },
+        "fov_geo8_scalar": {
+          "uniform_psnr_db": 29.35,
+          "foveated_psnr_db": 32.16,
+          "fovea_psnr_db": 53.31,
+          "parafovea_psnr_db": 36.71,
+          "periphery_psnr_db": 29.0,
+          "ssim": 0.9546,
+          "stereo_disparity_rmse_px": 0.1461,
+          "stereo_bytes": 6240768,
+          "bw_vs_fp32": 4.96,
+          "bw_vs_fp16": 2.48
+        },
+        "fov_geo8_full_rht": {
+          "uniform_psnr_db": 30.67,
+          "foveated_psnr_db": 32.84,
+          "fovea_psnr_db": 41.98,
+          "parafovea_psnr_db": 34.26,
+          "periphery_psnr_db": 30.42,
+          "ssim": 0.9623,
+          "stereo_disparity_rmse_px": 0.1202,
+          "stereo_bytes": 6240768,
+          "bw_vs_fp32": 4.96,
+          "bw_vs_fp16": 2.48
+        },
+        "fov_geo8_hybrid": {
+          "uniform_psnr_db": 31.77,
+          "foveated_psnr_db": 34.19,
+          "fovea_psnr_db": 53.28,
+          "parafovea_psnr_db": 36.72,
+          "periphery_psnr_db": 31.48,
+          "ssim": 0.97,
+          "stereo_disparity_rmse_px": 0.1461,
+          "stereo_bytes": 6240768,
+          "bw_vs_fp32": 4.96,
+          "bw_vs_fp16": 2.48
+        },
+        "burst5x_para15pct_hybrid": {
+          "uniform_psnr_db": 31.5,
+          "foveated_psnr_db": 33.67,
+          "fovea_psnr_db": 53.28,
+          "parafovea_psnr_db": 35.63,
+          "periphery_psnr_db": 31.23,
+          "ssim": 0.9681,
+          "stereo_disparity_rmse_px": 0.1369,
+          "stereo_bytes": 5147648,
+          "bw_vs_fp32": 6.01,
+          "bw_vs_fp16": 3.0
+        },
+        "burst5x_para05pct_hybrid": {
+          "uniform_psnr_db": 31.49,
+          "foveated_psnr_db": 33.6,
+          "fovea_psnr_db": 53.28,
+          "parafovea_psnr_db": 35.25,
+          "periphery_psnr_db": 31.23,
+          "ssim": 0.968,
+          "stereo_disparity_rmse_px": 0.1473,
+          "stereo_bytes": 5018624,
+          "bw_vs_fp32": 6.16,
+          "bw_vs_fp16": 3.08
+        }
+      }
+    }
+  },
+  "codec_memory_scaling": [
+    {
+      "num_gaussians": 65536,
+      "num_blocks": 512,
+      "encode_mean_ms": 2.245,
+      "encode_mgps": 29.19,
+      "gaze_stereo_ms": {
+        "iters": 100,
+        "mean": 0.6,
+        "p50": 0.593,
+        "p95": 0.619,
+        "p99": 0.913,
+        "max": 0.914
+      },
+      "decode_p0_geo8_ms": {
+        "iters": 100,
+        "mean": 0.421,
+        "p50": 0.42,
+        "p95": 0.441,
+        "p99": 0.452,
+        "max": 0.465
+      },
+      "decode_fov_geo8_ms": {
+        "iters": 100,
+        "mean": 1.197,
+        "p50": 1.178,
+        "p95": 1.312,
+        "p99": 1.53,
+        "max": 1.562
+      },
+      "unfused_pytorch_e2e_fov_ms": {
+        "iters": 15,
+        "mean": 10.759,
+        "p50": 10.604,
+        "p95": 11.695,
+        "p99": 11.695,
+        "max": 11.695
+      },
+      "unfused_pytorch_e2e_fp16_ms": {
+        "iters": 15,
+        "mean": 9.038,
+        "p50": 8.832,
+        "p95": 10.922,
+        "p99": 10.922,
+        "max": 10.922
+      },
+      "vram_fp32_mb": 15.47,
+      "vram_fp16_mb": 7.73,
+      "backing_3plane_mb": 5.95,
+      "active_working_set_geo8_mb": 2.48,
+      "peak_cuda_decode_alloc_mb": 106.37,
+      "bw_reduction_vs_fp32_geo8": 6.23,
+      "bw_reduction_vs_fp16_geo8": 3.12
+    },
+    {
+      "num_gaussians": 131072,
+      "num_blocks": 1024,
+      "encode_mean_ms": 2.605,
+      "encode_mgps": 50.32,
+      "gaze_stereo_ms": {
+        "iters": 100,
+        "mean": 0.621,
+        "p50": 0.603,
+        "p95": 0.753,
+        "p99": 0.898,
+        "max": 0.92
+      },
+      "decode_p0_geo8_ms": {
+        "iters": 100,
+        "mean": 0.561,
+        "p50": 0.549,
+        "p95": 0.648,
+        "p99": 0.67,
+        "max": 0.683
+      },
+      "decode_fov_geo8_ms": {
+        "iters": 100,
+        "mean": 1.2,
+        "p50": 1.176,
+        "p95": 1.362,
+        "p99": 1.644,
+        "max": 1.722
+      },
+      "unfused_pytorch_e2e_fov_ms": {
+        "iters": 15,
+        "mean": 18.539,
+        "p50": 17.29,
+        "p95": 22.453,
+        "p99": 22.453,
+        "max": 22.453
+      },
+      "unfused_pytorch_e2e_fp16_ms": {
+        "iters": 15,
+        "mean": 16.522,
+        "p50": 16.1,
+        "p95": 19.18,
+        "p99": 19.18,
+        "max": 19.18
+      },
+      "vram_fp32_mb": 30.93,
+      "vram_fp16_mb": 15.47,
+      "backing_3plane_mb": 11.91,
+      "active_working_set_geo8_mb": 5.0,
+      "peak_cuda_decode_alloc_mb": 180.36,
+      "bw_reduction_vs_fp32_geo8": 6.19,
+      "bw_reduction_vs_fp16_geo8": 3.09
+    },
+    {
+      "num_gaussians": 262144,
+      "num_blocks": 2048,
+      "encode_mean_ms": 3.183,
+      "encode_mgps": 82.36,
+      "gaze_stereo_ms": {
+        "iters": 100,
+        "mean": 0.588,
+        "p50": 0.587,
+        "p95": 0.609,
+        "p99": 0.615,
+        "max": 0.616
+      },
+      "decode_p0_geo8_ms": {
+        "iters": 100,
+        "mean": 1.024,
+        "p50": 1.024,
+        "p95": 1.031,
+        "p99": 1.035,
+        "max": 1.036
+      },
+      "decode_fov_geo8_ms": {
+        "iters": 100,
+        "mean": 1.275,
+        "p50": 1.263,
+        "p95": 1.321,
+        "p99": 1.624,
+        "max": 1.647
+      },
+      "unfused_pytorch_e2e_fov_ms": {
+        "iters": 15,
+        "mean": 30.498,
+        "p50": 29.967,
+        "p95": 34.202,
+        "p99": 34.202,
+        "max": 34.202
+      },
+      "unfused_pytorch_e2e_fp16_ms": {
+        "iters": 15,
+        "mean": 28.788,
+        "p50": 28.445,
+        "p95": 29.908,
+        "p99": 29.908,
+        "max": 29.908
+      },
+      "vram_fp32_mb": 61.87,
+      "vram_fp16_mb": 30.93,
+      "backing_3plane_mb": 23.82,
+      "active_working_set_geo8_mb": 9.93,
+      "peak_cuda_decode_alloc_mb": 327.0,
+      "bw_reduction_vs_fp32_geo8": 6.23,
+      "bw_reduction_vs_fp16_geo8": 3.12
+    },
+    {
+      "num_gaussians": 524288,
+      "num_blocks": 4096,
+      "encode_mean_ms": 5.077,
+      "encode_mgps": 103.27,
+      "gaze_stereo_ms": {
+        "iters": 100,
+        "mean": 0.614,
+        "p50": 0.602,
+        "p95": 0.689,
+        "p99": 0.755,
+        "max": 1.079
+      },
+      "decode_p0_geo8_ms": {
+        "iters": 100,
+        "mean": 1.982,
+        "p50": 1.98,
+        "p95": 1.992,
+        "p99": 1.998,
+        "max": 2.036
+      },
+      "decode_fov_geo8_ms": {
+        "iters": 100,
+        "mean": 2.271,
+        "p50": 2.27,
+        "p95": 2.278,
+        "p99": 2.284,
+        "max": 2.311
+      },
+      "unfused_pytorch_e2e_fov_ms": {
+        "iters": 15,
+        "mean": 58.237,
+        "p50": 57.57,
+        "p95": 65.072,
+        "p99": 65.072,
+        "max": 65.072
+      },
+      "unfused_pytorch_e2e_fp16_ms": {
+        "iters": 15,
+        "mean": 55.98,
+        "p50": 54.526,
+        "p95": 66.884,
+        "p99": 66.884,
+        "max": 66.884
+      },
+      "vram_fp32_mb": 123.73,
+      "vram_fp16_mb": 61.87,
+      "backing_3plane_mb": 47.64,
+      "active_working_set_geo8_mb": 19.81,
+      "peak_cuda_decode_alloc_mb": 618.01,
+      "bw_reduction_vs_fp32_geo8": 6.25,
+      "bw_reduction_vs_fp16_geo8": 3.12
+    },
+    {
+      "num_gaussians": 1048576,
+      "num_blocks": 8192,
+      "encode_mean_ms": 8.385,
+      "encode_mgps": 125.05,
+      "gaze_stereo_ms": {
+        "iters": 100,
+        "mean": 0.594,
+        "p50": 0.594,
+        "p95": 0.615,
+        "p99": 0.624,
+        "max": 0.624
+      },
+      "decode_p0_geo8_ms": {
+        "iters": 100,
+        "mean": 3.896,
+        "p50": 3.891,
+        "p95": 3.935,
+        "p99": 3.946,
+        "max": 3.958
+      },
+      "decode_fov_geo8_ms": {
+        "iters": 100,
+        "mean": 4.347,
+        "p50": 4.334,
+        "p95": 4.407,
+        "p99": 4.53,
+        "max": 4.557
+      },
+      "unfused_pytorch_e2e_fov_ms": {
+        "iters": 15,
+        "mean": 121.397,
+        "p50": 121.316,
+        "p95": 141.041,
+        "p99": 141.041,
+        "max": 141.041
+      },
+      "unfused_pytorch_e2e_fp16_ms": {
+        "iters": 15,
+        "mean": 117.83,
+        "p50": 116.519,
+        "p95": 137.248,
+        "p99": 137.248,
+        "max": 137.248
+      },
+      "vram_fp32_mb": 247.46,
+      "vram_fp16_mb": 123.73,
+      "backing_3plane_mb": 95.27,
+      "active_working_set_geo8_mb": 39.54,
+      "peak_cuda_decode_alloc_mb": 1204.49,
+      "bw_reduction_vs_fp32_geo8": 6.26,
+      "bw_reduction_vs_fp16_geo8": 3.13
+    }
+  ],
+  "real_cpu_vs_gpu_colliding_physics_10k": {
+    "ticks": 10000,
+    "num_bodies": 8,
+    "total_pairwise_collisions": 279,
+    "q24_safe_global_coord_limit_m": 52.25,
+    "q24_safe_global_vel_limit_m_s": 45.25,
+    "observed_max_abs_x_m": 3.3407,
+    "observed_max_abs_v_m_s": 11.6592,
+    "cpu_vs_gpu_int64_bit_diffs": 0,
+    "checkpoint_bit_diffs_1k_to_10k": [
+      {
+        "tick": 1000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 2000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 3000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 4000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 5000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 6000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 7000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 8000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 9000,
+        "q24_bit_diffs": 0
+      },
+      {
+        "tick": 10000,
+        "q24_bit_diffs": 0
+      }
+    ],
+    "cpu_sha256": "ba5dd443e2a20d8356df6147a0a2ccd9d635d177e917c508ca3cedd0074c01fe",
+    "gpu_sha256": "ba5dd443e2a20d8356df6147a0a2ccd9d635d177e917c508ca3cedd0074c01fe",
+    "fp32_cpu_vs_gpu_bit_diffs": 248,
+    "fp32_cpu_vs_gpu_final_pos_drift_m": 2.038955,
+    "fp32_cpu_vs_gpu_peak_pos_drift_m": 3.50753,
+    "q24_vs_fp64_err_500t_m": 0.533846,
+    "fp32_vs_fp64_err_500t_m": 0.029103,
+    "elapsed_s": 102.43
+  }
+}

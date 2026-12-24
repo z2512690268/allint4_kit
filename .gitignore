@@ -1,0 +1,39 @@
+# Local environments and native builds
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.so
+*.dylib
+*.dll
+*.o
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.cache/
+.DS_Store
+.vscode/
+.idea/
+
+# Private settings, logs and credentials
+.env
+.env.*
+*.pem
+*.key
+*.log
+wandb/
+
+# Source and converted model artifacts
+models/
+checkpoints/
+hf_model/
+packed*/
+*.safetensors
+*.safetensors.index.json
+allint4_manifest.json
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx

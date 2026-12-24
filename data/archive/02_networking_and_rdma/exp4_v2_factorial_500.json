@@ -1,0 +1,334 @@
+{
+  "world_size": 8,
+  "gpu_name": "NVIDIA H20",
+  "n_fg": 500,
+  "stall_threshold_ms": 0.5647,
+  "clean_fg_baseline": {
+    "n": 500,
+    "mean_ms": 0.2011,
+    "std_ms": 0.1351,
+    "ci95_mean_ms": 0.0118,
+    "p50_ms": 0.1861,
+    "p95_ms": 0.1983,
+    "p99_ms": 0.4518,
+    "p99_ci95_ms": [
+      0.2098,
+      1.4881
+    ],
+    "max_ms": 1.698
+  },
+  "duty_sweep": [
+    {
+      "duty_cycle": "light_25pct",
+      "idle_gap_ms": 2.0,
+      "arms": {
+        "unpaced_fp16_bulk": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.244,
+            "std_ms": 0.2516,
+            "ci95_mean_ms": 0.0221,
+            "p50_ms": 0.191,
+            "p95_ms": 0.4203,
+            "p99_ms": 1.4815,
+            "p99_ci95_ms": [
+              0.9895,
+              2.126
+            ],
+            "max_ms": 2.8946
+          },
+          "stalls": 42,
+          "stall_rate_pct": 8.4,
+          "stall_ci95_pct": [
+            6.27,
+            11.16
+          ],
+          "ttfs_ms": 836.11,
+          "exact_done_ms": 836.11
+        },
+        "chunked_fp16_1m_unpaced": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.257,
+            "std_ms": 0.1755,
+            "ci95_mean_ms": 0.0154,
+            "p50_ms": 0.2144,
+            "p95_ms": 0.4595,
+            "p99_ms": 1.0429,
+            "p99_ci95_ms": [
+              0.6723,
+              1.6493
+            ],
+            "max_ms": 2.0738
+          },
+          "stalls": 113,
+          "stall_rate_pct": 22.6,
+          "stall_ci95_pct": [
+            19.15,
+            26.47
+          ],
+          "ttfs_ms": 650.3,
+          "exact_done_ms": 650.3
+        },
+        "chunked_fp16_1m_paced": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2264,
+            "std_ms": 0.0889,
+            "ci95_mean_ms": 0.0078,
+            "p50_ms": 0.2001,
+            "p95_ms": 0.3778,
+            "p99_ms": 0.5981,
+            "p99_ci95_ms": [
+              0.5298,
+              0.6763
+            ],
+            "max_ms": 1.172
+          },
+          "stalls": 37,
+          "stall_rate_pct": 7.4,
+          "stall_ci95_pct": [
+            5.42,
+            10.03
+          ],
+          "ttfs_ms": 278.54,
+          "exact_done_ms": 278.54,
+          "yield_events": 21
+        },
+        "bitplane_scavenger_1m": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2028,
+            "std_ms": 0.0681,
+            "ci95_mean_ms": 0.006,
+            "p50_ms": 0.1833,
+            "p95_ms": 0.3041,
+            "p99_ms": 0.4939,
+            "p99_ci95_ms": [
+              0.3809,
+              0.6731
+            ],
+            "max_ms": 0.845
+          },
+          "stalls": 29,
+          "stall_rate_pct": 5.8,
+          "stall_ci95_pct": [
+            4.07,
+            8.21
+          ],
+          "ttfs_ms": 8.0,
+          "exact_done_ms": 181.31,
+          "yield_events": 9
+        }
+      }
+    },
+    {
+      "duty_cycle": "medium_50pct",
+      "idle_gap_ms": 0.8,
+      "arms": {
+        "unpaced_fp16_bulk": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.212,
+            "std_ms": 0.0917,
+            "ci95_mean_ms": 0.008,
+            "p50_ms": 0.2012,
+            "p95_ms": 0.2858,
+            "p99_ms": 0.441,
+            "p99_ci95_ms": [
+              0.3821,
+              0.5652
+            ],
+            "max_ms": 1.9231
+          },
+          "stalls": 22,
+          "stall_rate_pct": 4.4,
+          "stall_ci95_pct": [
+            2.92,
+            6.57
+          ],
+          "ttfs_ms": 391.46,
+          "exact_done_ms": 391.46
+        },
+        "chunked_fp16_1m_unpaced": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.242,
+            "std_ms": 0.1225,
+            "ci95_mean_ms": 0.0107,
+            "p50_ms": 0.2125,
+            "p95_ms": 0.3541,
+            "p99_ms": 0.9472,
+            "p99_ci95_ms": [
+              0.6554,
+              1.1544
+            ],
+            "max_ms": 1.2397
+          },
+          "stalls": 68,
+          "stall_rate_pct": 13.6,
+          "stall_ci95_pct": [
+            10.87,
+            16.88
+          ],
+          "ttfs_ms": 333.12,
+          "exact_done_ms": 333.12
+        },
+        "chunked_fp16_1m_paced": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2092,
+            "std_ms": 0.1171,
+            "ci95_mean_ms": 0.0103,
+            "p50_ms": 0.1845,
+            "p95_ms": 0.2995,
+            "p99_ms": 0.9163,
+            "p99_ci95_ms": [
+              0.6683,
+              1.0006
+            ],
+            "max_ms": 1.0839
+          },
+          "stalls": 26,
+          "stall_rate_pct": 5.2,
+          "stall_ci95_pct": [
+            3.57,
+            7.51
+          ],
+          "ttfs_ms": 341.3,
+          "exact_done_ms": 341.3,
+          "yield_events": 32
+        },
+        "bitplane_scavenger_1m": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2121,
+            "std_ms": 0.1126,
+            "ci95_mean_ms": 0.0099,
+            "p50_ms": 0.1855,
+            "p95_ms": 0.3466,
+            "p99_ms": 0.8574,
+            "p99_ci95_ms": [
+              0.611,
+              0.9545
+            ],
+            "max_ms": 1.0616
+          },
+          "stalls": 35,
+          "stall_rate_pct": 7.0,
+          "stall_ci95_pct": [
+            5.08,
+            9.58
+          ],
+          "ttfs_ms": 5.47,
+          "exact_done_ms": 257.5,
+          "yield_events": 26
+        }
+      }
+    },
+    {
+      "duty_cycle": "heavy_75pct",
+      "idle_gap_ms": 0.3,
+      "arms": {
+        "unpaced_fp16_bulk": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.1968,
+            "std_ms": 0.0582,
+            "ci95_mean_ms": 0.0051,
+            "p50_ms": 0.1852,
+            "p95_ms": 0.2757,
+            "p99_ms": 0.4957,
+            "p99_ci95_ms": [
+              0.346,
+              0.5728
+            ],
+            "max_ms": 0.5969
+          },
+          "stalls": 20,
+          "stall_rate_pct": 4.0,
+          "stall_ci95_pct": [
+            2.6,
+            6.1
+          ],
+          "ttfs_ms": 209.62,
+          "exact_done_ms": 209.62
+        },
+        "chunked_fp16_1m_unpaced": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2613,
+            "std_ms": 0.2311,
+            "ci95_mean_ms": 0.0203,
+            "p50_ms": 0.2117,
+            "p95_ms": 0.409,
+            "p99_ms": 1.6739,
+            "p99_ci95_ms": [
+              0.8252,
+              2.0602
+            ],
+            "max_ms": 2.3069
+          },
+          "stalls": 79,
+          "stall_rate_pct": 15.8,
+          "stall_ci95_pct": [
+            12.87,
+            19.26
+          ],
+          "ttfs_ms": 212.55,
+          "exact_done_ms": 212.55
+        },
+        "chunked_fp16_1m_paced": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2111,
+            "std_ms": 0.213,
+            "ci95_mean_ms": 0.0187,
+            "p50_ms": 0.1764,
+            "p95_ms": 0.2439,
+            "p99_ms": 1.4008,
+            "p99_ci95_ms": [
+              0.3833,
+              1.462
+            ],
+            "max_ms": 3.233
+          },
+          "stalls": 14,
+          "stall_rate_pct": 2.8,
+          "stall_ci95_pct": [
+            1.68,
+            4.64
+          ],
+          "ttfs_ms": 479.27,
+          "exact_done_ms": 479.27,
+          "yield_events": 35
+        },
+        "bitplane_scavenger_1m": {
+          "fg": {
+            "n": 500,
+            "mean_ms": 0.2107,
+            "std_ms": 0.1806,
+            "ci95_mean_ms": 0.0158,
+            "p50_ms": 0.1792,
+            "p95_ms": 0.2512,
+            "p99_ms": 1.2476,
+            "p99_ci95_ms": [
+              0.4671,
+              1.363
+            ],
+            "max_ms": 2.4137
+          },
+          "stalls": 18,
+          "stall_rate_pct": 3.6,
+          "stall_ci95_pct": [
+            2.29,
+            5.62
+          ],
+          "ttfs_ms": 5.39,
+          "exact_done_ms": 372.67,
+          "yield_events": 26
+        }
+      }
+    }
+  ]
+}

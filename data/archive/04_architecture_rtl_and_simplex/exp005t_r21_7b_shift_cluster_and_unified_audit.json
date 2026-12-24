@@ -1,0 +1,216 @@
+{
+  "ticket": "EXP-005T-R21-7B-SHIFT-CLUSTER-AND-UNIFIED-AUDIT",
+  "elapsed_s": 45.25,
+  "cluster4_sh7_synthesis": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "cluster4_i4c_pipe4_arb4_sh7": {
+        "module": "cluster4_i4c_pipe4_arb4_sh7",
+        "elapsed_s": 10.82,
+        "chip_area_um2": 2251.5165,
+        "seq_area_um2": 460.203,
+        "num_cells": 22524,
+        "critical_path_delay_ps": 1783.48,
+        "fmax_GHz": 0.5607,
+        "vdd_V": 0.7,
+        "dff_count": 1214,
+        "comb_cell_count": 21306,
+        "area_per_mac_um2": 140.7198,
+        "comb_area_um2": 1666.611,
+        "static_leakage_uW": 1.1153,
+        "raw_CV2_per_mac_fJ": 884.3333,
+        "active_energy_per_mac_fJ": 187.797,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 84.7954,
+          "alpha0.20_wire1.3": 187.797,
+          "alpha0.35_wire1.8": 421.1485
+        },
+        "throughput_density_GMAC_s_mm2": 3984.5,
+        "cluster_lanes": 64,
+        "true_area_per_mac_um2": 35.18,
+        "true_energy_per_mac_fJ": 46.949,
+        "true_leak_uW_per_tile": 0.279,
+        "true_density_TM_s_mm2": 15.938
+      },
+      "cluster4_i6st_pipe4_arb4_sh7": {
+        "module": "cluster4_i6st_pipe4_arb4_sh7",
+        "elapsed_s": 10.51,
+        "chip_area_um2": 2766.35088,
+        "seq_area_um2": 536.019,
+        "num_cells": 26346,
+        "critical_path_delay_ps": 1982.71,
+        "fmax_GHz": 0.5044,
+        "vdd_V": 0.7,
+        "dff_count": 1414,
+        "comb_cell_count": 24928,
+        "area_per_mac_um2": 172.8969,
+        "comb_area_um2": 2103.267,
+        "static_leakage_uW": 1.4239,
+        "raw_CV2_per_mac_fJ": 1104.2372,
+        "active_energy_per_mac_fJ": 231.7919,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 103.8062,
+          "alpha0.20_wire1.3": 231.7919,
+          "alpha0.35_wire1.8": 522.122
+        },
+        "throughput_density_GMAC_s_mm2": 2917.3,
+        "cluster_lanes": 64,
+        "true_area_per_mac_um2": 43.224,
+        "true_energy_per_mac_fJ": 57.948,
+        "true_leak_uW_per_tile": 0.356,
+        "true_density_TM_s_mm2": 11.669
+      }
+    },
+    "Nangate_45nm_Typical": {
+      "cluster4_i4c_pipe4_arb4_sh7": {
+        "module": "cluster4_i4c_pipe4_arb4_sh7",
+        "elapsed_s": 10.22,
+        "chip_area_um2": 28348.684,
+        "seq_area_um2": 6458.48,
+        "num_cells": 22841,
+        "critical_path_delay_ps": 3233.58,
+        "fmax_GHz": 0.3093,
+        "vdd_V": 1.1,
+        "dff_count": 1214,
+        "comb_cell_count": 21623,
+        "area_per_mac_um2": 1771.7928,
+        "comb_area_um2": 21890.204,
+        "static_leakage_uW": 602.1674,
+        "raw_CV2_per_mac_fJ": 6484.1188,
+        "active_energy_per_mac_fJ": 1369.0857,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 643.5488,
+          "alpha0.20_wire1.3": 1369.0857,
+          "alpha0.35_wire1.8": 3030.5811
+        },
+        "throughput_density_GMAC_s_mm2": 174.6,
+        "cluster_lanes": 64,
+        "true_area_per_mac_um2": 442.948,
+        "true_energy_per_mac_fJ": 342.271,
+        "true_leak_uW_per_tile": 150.542,
+        "true_density_TM_s_mm2": 0.698
+      },
+      "cluster4_i6st_pipe4_arb4_sh7": {
+        "module": "cluster4_i6st_pipe4_arb4_sh7",
+        "elapsed_s": 11.62,
+        "chip_area_um2": 34994.694,
+        "seq_area_um2": 7522.48,
+        "num_cells": 28651,
+        "critical_path_delay_ps": 3235.64,
+        "fmax_GHz": 0.3091,
+        "vdd_V": 1.1,
+        "dff_count": 1414,
+        "comb_cell_count": 27233,
+        "area_per_mac_um2": 2187.1684,
+        "comb_area_um2": 27472.214,
+        "static_leakage_uW": 750.8178,
+        "raw_CV2_per_mac_fJ": 7995.1241,
+        "active_energy_per_mac_fJ": 1682.5193,
+        "sensitivity_energy_fJ": {
+          "alpha0.10_wire1.0": 789.6138,
+          "alpha0.20_wire1.3": 1682.5193,
+          "alpha0.35_wire1.8": 3728.3551
+        },
+        "throughput_density_GMAC_s_mm2": 141.3,
+        "cluster_lanes": 64,
+        "true_area_per_mac_um2": 546.792,
+        "true_energy_per_mac_fJ": 420.63,
+        "true_leak_uW_per_tile": 187.704,
+        "true_density_TM_s_mm2": 0.565
+      }
+    }
+  },
+  "rtl_sh7_differential_audit": {
+    "vectors_tested": 100000,
+    "exact_mismatches": 0,
+    "reviewer_vec_plus_2_64_caught_by_lsh_ovf": true,
+    "reviewer_vec_plus_2_63_caught_by_lsh_ovf": true,
+    "reviewer_vec_minus_2_63_exact_and_add_ovf": true,
+    "rsh_inexact_caught": 13456,
+    "lsh_ovf_caught": 29033,
+    "add_ovf_caught": 1013
+  },
+  "r21_unified_audits": {
+    "whole_cluster4_70budget_native": {
+      "wins_i4": 69,
+      "wins_i6": 1,
+      "pockets": [
+        {
+          "A_lo": 450,
+          "A_hi": 518,
+          "k4": 3,
+          "k6": 2,
+          "gain_pct": 29.48
+        },
+        {
+          "A_lo": 519,
+          "A_hi": 519,
+          "k4": 3,
+          "k6": 3,
+          "gain_pct": -13.68
+        }
+      ]
+    },
+    "whole_cluster4_70budget_common": {
+      "wins_i4": 69,
+      "wins_i6": 1,
+      "pockets": [
+        {
+          "A_lo": 450,
+          "A_hi": 518,
+          "k4": 3,
+          "k6": 2,
+          "gain_pct": 16.42
+        },
+        {
+          "A_lo": 519,
+          "A_hi": 519,
+          "k4": 3,
+          "k6": 3,
+          "gain_pct": -22.39
+        }
+      ]
+    },
+    "cluster4_continuous_delta_pct": {
+      "native": 6.04,
+      "common": -4.65
+    },
+    "cluster4_unit_areas": {
+      "A_cl4": 140.72,
+      "A_cl6": 172.88,
+      "t4_ps": 1783,
+      "t6_ps": 1983
+    },
+    "pipe4_flat_steering_continuous_phase_II": [
+      2.5,
+      11.4
+    ],
+    "llama_p10_static_vs_comp_A519": {
+      "n_st_flat": 18,
+      "gain_st_flat_pct": 44.95,
+      "n_st_hom": 20,
+      "gain_st_hom_pct": 61.06
+    },
+    "weight_footprint_ratios_vs_int6": {
+      "static_q0": {
+        "ratio": 1.5,
+        "reduction_pct": 33.3
+      },
+      "qwen_2.174": {
+        "ratio": 1.468,
+        "reduction_pct": 31.9
+      },
+      "qwen_2.959": {
+        "ratio": 1.457,
+        "reduction_pct": 31.4
+      },
+      "llama_9.615": {
+        "ratio": 1.368,
+        "reduction_pct": 26.9
+      }
+    },
+    "qwen_int6_q32_exactness_pct": {
+      "group_level": "99.999999925%",
+      "output_level": "99.999997%"
+    }
+  }
+}

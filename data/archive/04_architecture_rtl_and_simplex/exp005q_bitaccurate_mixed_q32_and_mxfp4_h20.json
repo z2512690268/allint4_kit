@@ -1,0 +1,204 @@
+{
+  "experiment": "EXP-005Q-GPU: Bit-Accurate Q32 int64 + E5M3 Mixed-Precision Schedule Audit & OCP Group-32 MXFP4",
+  "device": "NVIDIA H20",
+  "results": {
+    "Llama-3.1-8B-Instruct": {
+      "model": "Llama-3.1-8B-Instruct",
+      "ocp_mxfp4_g32_e8m0": {
+        "block_size": 32,
+        "scale_fmt": "e8m0",
+        "gsm": {
+          "ppl": 3.9119,
+          "rel_delta_pct": 7.085,
+          "ci95_pct": [
+            5.354,
+            8.845
+          ]
+        },
+        "bbh": {
+          "ppl": 5.63035,
+          "rel_delta_pct": 6.438,
+          "ci95_pct": [
+            5.127,
+            7.765
+          ]
+        }
+      },
+      "bitaccurate_q32_mixed_schedules": {
+        "Llama_H128_r63_p10": {
+          "prefix_r": 63,
+          "q_mac_pct": 9.615,
+          "elapsed_sec": 189.4,
+          "total_groups": 893353197568,
+          "total_outputs": 22548578304,
+          "total_val_fails": 0,
+          "val_fail_pct": 0.0,
+          "total_fail_outputs": 0,
+          "exact_outputs_pct": 100.0,
+          "replay_outputs_pct": 0.0,
+          "w4_groups": 807453851648,
+          "w4_val_fails": 0,
+          "w8_groups": 85899345920,
+          "w8_val_fails": 0,
+          "w8_val_fail_pct": 0.0,
+          "w8_outputs": 2684354560,
+          "w8_fail_outputs": 0,
+          "w8_replay_outputs_pct": 0.0,
+          "overflows": 0,
+          "max_asym_abs_q32": 1790162411520,
+          "asym_headroom_bits": 22.297,
+          "layers_with_any_fail": 0,
+          "top5_failing_layers": [],
+          "q32_hw_vs_bf16": {
+            "gsm": {
+              "ppl": 3.92166,
+              "rel_delta_pct": 7.352,
+              "ci95_pct": [
+                5.899,
+                8.825
+              ]
+            },
+            "bbh": {
+              "ppl": 5.63644,
+              "rel_delta_pct": 6.553,
+              "ci95_pct": [
+                4.988,
+                8.142
+              ]
+            }
+          },
+          "q32_hw_vs_emulated_e5m3": {
+            "gsm_rel_pct": -0.537,
+            "bbh_rel_pct": 0.184,
+            "max_win_nll_abs_diff_gsm": 0.056497771679305364,
+            "max_win_nll_abs_diff_bbh": 0.03142773055283765
+          }
+        }
+      }
+    },
+    "Qwen3-8B": {
+      "model": "Qwen3-8B",
+      "ocp_mxfp4_g32_e8m0": {
+        "block_size": 32,
+        "scale_fmt": "e8m0",
+        "gsm": {
+          "ppl": 3.93668,
+          "rel_delta_pct": 6.581,
+          "ci95_pct": [
+            3.871,
+            9.362
+          ]
+        },
+        "bbh": {
+          "ppl": 5.66082,
+          "rel_delta_pct": 4.028,
+          "ci95_pct": [
+            1.857,
+            6.245
+          ]
+        }
+      },
+      "bitaccurate_q32_mixed_schedules": {
+        "Qwen_H128_r15_p5": {
+          "prefix_r": 15,
+          "q_mac_pct": 2.959,
+          "elapsed_sec": 185.1,
+          "total_groups": 889058230272,
+          "total_outputs": 22951231488,
+          "total_val_fails": 0,
+          "val_fail_pct": 0.0,
+          "total_fail_outputs": 0,
+          "exact_outputs_pct": 100.0,
+          "replay_outputs_pct": 0.0,
+          "w4_groups": 862751555584,
+          "w4_val_fails": 0,
+          "w8_groups": 26306674688,
+          "w8_val_fails": 0,
+          "w8_val_fail_pct": 0.0,
+          "w8_outputs": 553648128,
+          "w8_fail_outputs": 0,
+          "w8_replay_outputs_pct": 0.0,
+          "overflows": 0,
+          "max_asym_abs_q32": 59856145881856,
+          "asym_headroom_bits": 17.233,
+          "layers_with_any_fail": 0,
+          "top5_failing_layers": [],
+          "q32_hw_vs_bf16": {
+            "gsm": {
+              "ppl": 3.7536,
+              "rel_delta_pct": 1.625,
+              "ci95_pct": [
+                -0.242,
+                3.526
+              ]
+            },
+            "bbh": {
+              "ppl": 5.62033,
+              "rel_delta_pct": 3.284,
+              "ci95_pct": [
+                1.336,
+                5.268
+              ]
+            }
+          },
+          "q32_hw_vs_emulated_e5m3": {
+            "gsm_rel_pct": -0.906,
+            "bbh_rel_pct": 0.124,
+            "max_win_nll_abs_diff_gsm": 0.16707782782687142,
+            "max_win_nll_abs_diff_bbh": 0.06838409961319702
+          }
+        },
+        "Qwen_H128_r8_p7p5": {
+          "prefix_r": 8,
+          "q_mac_pct": 2.174,
+          "elapsed_sec": 182.68,
+          "total_groups": 889058230272,
+          "total_outputs": 22951231488,
+          "total_val_fails": 0,
+          "val_fail_pct": 0.0,
+          "total_fail_outputs": 0,
+          "exact_outputs_pct": 100.0,
+          "replay_outputs_pct": 0.0,
+          "w4_groups": 869730877440,
+          "w4_val_fails": 0,
+          "w8_groups": 19327352832,
+          "w8_val_fails": 0,
+          "w8_val_fail_pct": 0.0,
+          "w8_outputs": 335544320,
+          "w8_fail_outputs": 0,
+          "w8_replay_outputs_pct": 0.0,
+          "overflows": 0,
+          "max_asym_abs_q32": 59856145881856,
+          "asym_headroom_bits": 17.233,
+          "layers_with_any_fail": 0,
+          "top5_failing_layers": [],
+          "q32_hw_vs_bf16": {
+            "gsm": {
+              "ppl": 3.80565,
+              "rel_delta_pct": 3.034,
+              "ci95_pct": [
+                1.43,
+                4.663
+              ]
+            },
+            "bbh": {
+              "ppl": 5.67263,
+              "rel_delta_pct": 4.245,
+              "ci95_pct": [
+                2.44,
+                6.081
+              ]
+            }
+          },
+          "q32_hw_vs_emulated_e5m3": {
+            "gsm_rel_pct": -0.514,
+            "bbh_rel_pct": 0.73,
+            "max_win_nll_abs_diff_gsm": 0.10977298266267121,
+            "max_win_nll_abs_diff_bbh": 0.0798177401846869
+          }
+        }
+      }
+    }
+  },
+  "total_elapsed_sec": 777.74
+}

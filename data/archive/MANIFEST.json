@@ -1,0 +1,3206 @@
+{
+  "archive_version": "v2.1-hardened",
+  "generated_date": "2026-12-23",
+  "total_files": 216,
+  "total_bytes": 5568831,
+  "domains": [
+    "01_kv_cache_and_mckp",
+    "02_networking_and_rdma",
+    "03_hpc_super_fp64_fp128",
+    "04_architecture_rtl_and_simplex",
+    "05_unified_training_and_196k",
+    "06_production_serving_and_dom_accel",
+    "07_vector_db_ann",
+    "08_os_storage_vmm_audit",
+    "09_cryptography_zkml_fhe",
+    "10_programming_languages_types",
+    "11_3d_graphics_3dgs",
+    "12_virtual_reality_xr",
+    "13_intelligence_density_and_zero_train",
+    "14_mmlu_14042_intelligence_lossless",
+    "15_mmlu_bstar_pareto_and_gsm8k"
+  ],
+  "files": [
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_icml_r10_final_audit.json",
+      "size_bytes": 6318,
+      "sha256_16": "c5f45d4fb7fa2e13",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "exact_physical_slab_gpu",
+        "qwen3_4b_inst",
+        "llama31_8b_inst"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_icml_r10_kivi_blk_llama3_2k8k.json",
+      "size_bytes": 22071,
+      "sha256_16": "7edbaecb81ef912c",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_icml_r10_kivi_blk_qwen3_2k8k.json",
+      "size_bytes": 22039,
+      "sha256_16": "4c1c7330d2a8c340",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_icml_r10_kivi_blk_qwen3_32k.json",
+      "size_bytes": 8716,
+      "sha256_16": "59ad78024bc4a7bc",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p1_causal_kv_2k8k_llama31_8b.json",
+      "size_bytes": 44103,
+      "sha256_16": "d8e9840ecd669109",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_corpus_raw_tokens",
+        "dual_suffix_nonaligned_audits",
+        "progressive_bitplane_integrity",
+        "context_results",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p1_causal_kv_2k8k_qwen3_4b.json",
+      "size_bytes": 44111,
+      "sha256_16": "e4ca6a1ce3b550a9",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_corpus_raw_tokens",
+        "dual_suffix_nonaligned_audits",
+        "progressive_bitplane_integrity",
+        "context_results",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p1_causal_kv_32k_qwen3_4b.json",
+      "size_bytes": 21756,
+      "sha256_16": "f876ac13f1603c77",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_corpus_raw_tokens",
+        "dual_suffix_nonaligned_audits",
+        "progressive_bitplane_integrity",
+        "context_results",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p1_u8_row_llama31_8b.json",
+      "size_bytes": 11738,
+      "sha256_16": "1c0ccda936545bf0",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_tokens",
+        "eval_len",
+        "theta_tail_share",
+        "results",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p1_u8_row_qwen3_4b.json",
+      "size_bytes": 11746,
+      "sha256_16": "f91910090a243b19",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_tokens",
+        "eval_len",
+        "theta_tail_share",
+        "results",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p2_u7_mckp_llama31_8b.json",
+      "size_bytes": 16689,
+      "sha256_16": "0c3057f474c296a1",
+      "top_keys": [
+        "experiment",
+        "model",
+        "bf16_oracle_ppl",
+        "target_param_fraction_pct",
+        "heavy_tail_spectrum_stats",
+        "thm_u7_mckp_vs_exact_dp",
+        "prop1_activation_crossterm_audit",
+        "factorial_floor_vs_greedy",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_p2_u7_mckp_qwen3_4b.json",
+      "size_bytes": 16699,
+      "sha256_16": "e52861605f8dfc0c",
+      "top_keys": [
+        "experiment",
+        "model",
+        "bf16_oracle_ppl",
+        "target_param_fraction_pct",
+        "heavy_tail_spectrum_stats",
+        "thm_u7_mckp_vs_exact_dp",
+        "prop1_activation_crossterm_audit",
+        "factorial_floor_vs_greedy",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r10_final_audit.json",
+      "size_bytes": 6318,
+      "sha256_16": "c5f45d4fb7fa2e13",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "exact_physical_slab_gpu",
+        "qwen3_4b_inst",
+        "llama31_8b_inst"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r10_kivi_blk_llama3_2k8k.json",
+      "size_bytes": 22071,
+      "sha256_16": "7edbaecb81ef912c",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r10_kivi_blk_qwen3_2k8k.json",
+      "size_bytes": 22039,
+      "sha256_16": "4c1c7330d2a8c340",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r10_kivi_blk_qwen3_32k.json",
+      "size_bytes": 8716,
+      "sha256_16": "59ad78024bc4a7bc",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r2_audit_llama31_8b.json",
+      "size_bytes": 3409,
+      "sha256_16": "3a35b178bbbb2926",
+      "top_keys": [
+        "experiment",
+        "model",
+        "post_warmup_dual_suffix_audits",
+        "transient_peak_memory_traces",
+        "u8_row_s_req_fallback_audit",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r2_audit_qwen3_4b.json",
+      "size_bytes": 3400,
+      "sha256_16": "9c25549ccc62d717",
+      "top_keys": [
+        "experiment",
+        "model",
+        "post_warmup_dual_suffix_audits",
+        "transient_peak_memory_traces",
+        "u8_row_s_req_fallback_audit",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r3_kv_u7_llama31_8b.json",
+      "size_bytes": 6984,
+      "sha256_16": "3d75f19fe4dd379b",
+      "top_keys": [
+        "experiment",
+        "model",
+        "trajectory_traces_2k",
+        "direct_int4_matched_policy",
+        "u7_multidepth_and_dp_scaling",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r3_kv_u7_qwen3_4b.json",
+      "size_bytes": 8537,
+      "sha256_16": "7b573a87c5f751fe",
+      "top_keys": [
+        "experiment",
+        "model",
+        "trajectory_traces_2k",
+        "direct_int4_matched_policy",
+        "u7_multidepth_and_dp_scaling",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r3_u8_llama31_8b.json",
+      "size_bytes": 3781,
+      "sha256_16": "b97f399855bd07f5",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_config",
+        "bf16_oracle",
+        "u8_row_r3_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r3_u8_qwen3_4b.json",
+      "size_bytes": 3779,
+      "sha256_16": "2f34c9583646ac66",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_config",
+        "bf16_oracle",
+        "u8_row_r3_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r4_kv_llama31_8b.json",
+      "size_bytes": 11667,
+      "sha256_16": "2def29f3608ed97a",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "trajectory_comparison_2k",
+        "controlled_ablation",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r4_kv_qwen3_4b.json",
+      "size_bytes": 11663,
+      "sha256_16": "bfa45725d6a9327f",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "trajectory_comparison_2k",
+        "controlled_ablation",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r4_u8_llama31_8b.json",
+      "size_bytes": 8798,
+      "sha256_16": "6dfff772528e96e6",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_jsonl",
+        "L512_matched_arms",
+        "L2048_B4_audit",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r4_u8_qwen3_4b.json",
+      "size_bytes": 8801,
+      "sha256_16": "56bdead3cbe81daf",
+      "top_keys": [
+        "experiment",
+        "model",
+        "arch",
+        "eval_jsonl",
+        "L512_matched_arms",
+        "L2048_B4_audit",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r6_accept_llama31_8b.json",
+      "size_bytes": 19291,
+      "sha256_16": "63bd54594d0c4021",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "packed_slab_bench",
+        "u8_vo_vs_dual",
+        "kv_matched_precision",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r6_accept_qwen3_4b.json",
+      "size_bytes": 19301,
+      "sha256_16": "c91d746acee50329",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "packed_slab_bench",
+        "u8_vo_vs_dual",
+        "kv_matched_precision",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4_online_fp16_llama3_2k8k.json",
+      "size_bytes": 10173,
+      "sha256_16": "15b2f7fa422c29d8",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4_online_fp16_qwen3_2k8k.json",
+      "size_bytes": 10172,
+      "sha256_16": "66708b2fa44b5360",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4_online_fp16_qwen3_32k.json",
+      "size_bytes": 3842,
+      "sha256_16": "851d363a2dd55b26",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4exact_online_fp16_llama3_2k8k.json",
+      "size_bytes": 10157,
+      "sha256_16": "358431c1e6f15e0b",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4exact_online_fp16_qwen3_2k8k.json",
+      "size_bytes": 10140,
+      "sha256_16": "aeac77af61ceef82",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4exact_online_fp16_qwen3_32k_b1525.json",
+      "size_bytes": 2137,
+      "sha256_16": "dcd818c64e6ff70f",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_t4exact_online_fp16_qwen3_32k_b3545.json",
+      "size_bytes": 2151,
+      "sha256_16": "b210b9924b490923",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "w_hist_dtype",
+        "w_hist_floor",
+        "w_hist_charged_bits",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_u8_t9_llama31_8b.json",
+      "size_bytes": 10767,
+      "sha256_16": "cf7a55f9bccbc36b",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "elapsed_s",
+        "slab_bench",
+        "u8_authoritative",
+        "t9_online_fp16_true"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r7_u8_t9_slab_qwen3_4b_inst.json",
+      "size_bytes": 12067,
+      "sha256_16": "7a3790deb78b7c99",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "elapsed_s",
+        "slab_bench",
+        "u8_authoritative",
+        "t9_online_fp16_true"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r8_kivi_skvq_llama3_2k8k.json",
+      "size_bytes": 4171,
+      "sha256_16": "9164a065febec63e",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r8_kivi_skvq_qwen3_2k8k.json",
+      "size_bytes": 4119,
+      "sha256_16": "7c87a712abb54417",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r8_kivi_skvq_qwen3_32k.json",
+      "size_bytes": 2213,
+      "sha256_16": "c9fe60a9e936425f",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r9_controls_and_slab.json",
+      "size_bytes": 5159,
+      "sha256_16": "14dc8c4235d61093",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "mckp_allocator_timing",
+        "physical_packed_slab_gpu",
+        "qwen3_4b_base",
+        "qwen3_4b_inst",
+        "llama31_8b_inst"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r9_kivi_exact_llama3_2k8k.json",
+      "size_bytes": 22834,
+      "sha256_16": "afb2b18819dfa7a2",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r9_kivi_exact_qwen3_2k8k.json",
+      "size_bytes": 22792,
+      "sha256_16": "76bcb602b3b7f9e4",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_r9_kivi_exact_qwen3_32k.json",
+      "size_bytes": 8820,
+      "sha256_16": "9fa150f3446c24fc",
+      "top_keys": [
+        "experiment",
+        "model",
+        "eval_jsonl",
+        "raw_corpus_tokens",
+        "elapsed_s",
+        "context_results"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_u8_coupling_bitplane_decoupling.json",
+      "size_bytes": 5601,
+      "sha256_16": "63bc1fa571239b89",
+      "top_keys": [
+        "experiment",
+        "part_a_physics",
+        "part_b_llm_attention",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "01_kv_cache_and_mckp",
+      "path": "01_kv_cache_and_mckp/exp_u9_causal_online_kv.json",
+      "size_bytes": 14299,
+      "sha256_16": "ff2990bf28cf23eb",
+      "top_keys": [
+        "experiment",
+        "model",
+        "ppl_corpus_honest_label",
+        "dual_suffix_causal_invariance_audit",
+        "bf16_oracle",
+        "budget_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp4_v2_factorial_500.json",
+      "size_bytes": 8022,
+      "sha256_16": "a22096fad9b12da1",
+      "top_keys": [
+        "world_size",
+        "gpu_name",
+        "n_fg",
+        "stall_threshold_ms",
+        "clean_fg_baseline",
+        "duty_sweep"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp6_real_llm_coldstart.json",
+      "size_bytes": 1171,
+      "sha256_16": "3919d8a511f990c1",
+      "top_keys": [
+        "model_name",
+        "world_size",
+        "gpu_name",
+        "n_linear_layers",
+        "linear_bf16_gib",
+        "other_tensors_gib",
+        "plane0_linear_wire_fraction",
+        "total_lossless_linear_wire_ratio",
+        "linear_only_cold_start_wire_speedup_x",
+        "full_model_cold_start_wire_speedup_x",
+        "measured_bf16_broadcast_ms",
+        "measured_p0_ttfs_ms",
+        "measured_p01_ms",
+        "measured_p012_exact_ms",
+        "measured_ttfs_speedup_x",
+        "pack_time_s",
+        "tier_quality"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp6_v2_qwen_netregime.json",
+      "size_bytes": 2694,
+      "sha256_16": "f1ffc4d41b971d8e",
+      "top_keys": [
+        "model_name",
+        "world_size",
+        "gpu_name",
+        "nccl_p2p_disable",
+        "nccl_shm_disable",
+        "n_linear_layers",
+        "linear_params",
+        "linear_bf16_gib",
+        "other_tensors_gib",
+        "plane0_fwht_fp16scale_linear_wire_frac",
+        "linear_cold_start_wire_speedup_x",
+        "full_model_cold_start_wire_speedup_x",
+        "total_lossless_linear_wire_ratio",
+        "total_lossless_full_model_wire_ratio",
+        "coalesced_linear_bcast_bf16",
+        "coalesced_linear_bcast_p0",
+        "measured_coalesced_linear_bcast_speedup_x",
+        "coalesced_full_bcast_bf16",
+        "coalesced_full_bcast_p0",
+        "measured_coalesced_full_bcast_speedup_x",
+        "p0_gpu_reconstruct_252layers",
+        "real_qwen_e2e_ttft_bf16",
+        "real_qwen_e2e_ttft_p0_plus_reconstruct_plus_infer",
+        "measured_real_qwen_e2e_ttft_speedup_x",
+        "pack_time_s",
+        "group128_counterexample_check",
+        "group128_layer0_exact_serving_cos",
+        "tier_quality"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp6_v2_qwen_nvlink.json",
+      "size_bytes": 2684,
+      "sha256_16": "e10a42d1f12455bf",
+      "top_keys": [
+        "model_name",
+        "world_size",
+        "gpu_name",
+        "nccl_p2p_disable",
+        "nccl_shm_disable",
+        "n_linear_layers",
+        "linear_params",
+        "linear_bf16_gib",
+        "other_tensors_gib",
+        "plane0_fwht_fp16scale_linear_wire_frac",
+        "linear_cold_start_wire_speedup_x",
+        "full_model_cold_start_wire_speedup_x",
+        "total_lossless_linear_wire_ratio",
+        "total_lossless_full_model_wire_ratio",
+        "coalesced_linear_bcast_bf16",
+        "coalesced_linear_bcast_p0",
+        "measured_coalesced_linear_bcast_speedup_x",
+        "coalesced_full_bcast_bf16",
+        "coalesced_full_bcast_p0",
+        "measured_coalesced_full_bcast_speedup_x",
+        "p0_gpu_reconstruct_252layers",
+        "real_qwen_e2e_ttft_bf16",
+        "real_qwen_e2e_ttft_p0_plus_reconstruct_plus_infer",
+        "measured_real_qwen_e2e_ttft_speedup_x",
+        "pack_time_s",
+        "group128_counterexample_check",
+        "group128_layer0_exact_serving_cos",
+        "tier_quality"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_10_round7_accept.json",
+      "size_bytes": 65237,
+      "sha256_16": "16700a86b0a4f801",
+      "top_keys": [
+        "experiment",
+        "batched_concurrent_gpu_rx",
+        "paired_packet_coupled_se_mc",
+        "causal_ut9_lowloss_highrtt_be_audit",
+        "continuous_36layer_kv_75MB",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_11_round8_accept.json",
+      "size_bytes": 60262,
+      "sha256_16": "2dc7640c7f046d04",
+      "top_keys": [
+        "experiment",
+        "matched_c_cpu_full_rx",
+        "ut8_and_ut10_reconciled",
+        "kv_and_faithful_irn",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_12_round9_accept.json",
+      "size_bytes": 73244,
+      "sha256_16": "0153b14039bf878f",
+      "top_keys": [
+        "experiment",
+        "ut11_ecn_slowdown_tail_erasure",
+        "dense_rtt_loss_grid_80trials",
+        "driftfree_36l_kv_and_tail_kl",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_13_round10_accept.json",
+      "size_bytes": 26170,
+      "sha256_16": "092dcc56b9931751",
+      "top_keys": [
+        "experiment",
+        "ut12_abrupt_slowdown_and_timing",
+        "h20_stripe_partition_gpu_bench",
+        "kv_50seed_and_dynamic_suite",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_1_ge_burst_transport.json",
+      "size_bytes": 31374,
+      "sha256_16": "2bc2998483d58a7d",
+      "top_keys": [
+        "experiment",
+        "device",
+        "wire_format_and_equal_byte_accounting",
+        "theorem_u6_burst_verification",
+        "gpu_codec_microbenchmark",
+        "fattree_incast_microburst_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_1_v2_triton.json",
+      "size_bytes": 37031,
+      "sha256_16": "54bb836d77d64c68",
+      "top_keys": [
+        "experiment",
+        "device",
+        "wire_format_and_equal_byte_accounting",
+        "theorem_u6_burst_verification",
+        "gpu_codec_microbenchmark",
+        "fattree_incast_microburst_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_2_kv_migration_burst.json",
+      "size_bytes": 22596,
+      "sha256_16": "70e7d6658fbbf2b2",
+      "top_keys": [
+        "experiment",
+        "model",
+        "gpu",
+        "prefix_len",
+        "suffix_len",
+        "n_eval_seqs",
+        "kv_elems_per_seq",
+        "kv_bf16_mb_per_seq",
+        "bf16_oracle_decode_ppl",
+        "ge_burst_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_2_v2_radix16.json",
+      "size_bytes": 26018,
+      "sha256_16": "db97d70757169f36",
+      "top_keys": [
+        "experiment",
+        "model",
+        "gpu",
+        "prefix_len",
+        "suffix_len",
+        "n_eval_seqs",
+        "kv_elems_per_seq",
+        "kv_bf16_mb_per_seq",
+        "bf16_oracle_decode_ppl",
+        "triton_kv_codec_ms",
+        "ge_burst_sweep",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_3_nccl_burst_allreduce.json",
+      "size_bytes": 4517,
+      "sha256_16": "9eb529c47e41c209",
+      "top_keys": [
+        "experiment",
+        "world_size",
+        "gpu",
+        "e2e_nccl_allreduce_breakdown",
+        "out_of_order_10_permutations",
+        "distributed_4gpu_training_ge_burst_p10_L8",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_3_v2_triton.json",
+      "size_bytes": 4748,
+      "sha256_16": "939ce1464986ef0b",
+      "top_keys": [
+        "experiment",
+        "world_size",
+        "gpu",
+        "e2e_nccl_allreduce_breakdown",
+        "out_of_order_10_permutations",
+        "distributed_4gpu_training_ge_burst",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_4_true_packet_sim.json",
+      "size_bytes": 72754,
+      "sha256_16": "b7c088af396adce5",
+      "top_keys": [
+        "experiment",
+        "packet_and_stripe_plan",
+        "ge_channel_formula",
+        "ge_stripe_sizing_N100_L8",
+        "scenarios",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_5_kv_fair_baselines.json",
+      "size_bytes": 9041,
+      "sha256_16": "28b3cdf0593553b1",
+      "top_keys": [
+        "experiment",
+        "model",
+        "gpu",
+        "n_eval_seqs",
+        "prefix_len",
+        "suffix_len",
+        "seeds",
+        "clean_controls",
+        "regimes",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_6_integrated_trace_kv.json",
+      "size_bytes": 112094,
+      "sha256_16": "2096834110847ad6",
+      "top_keys": [
+        "experiment",
+        "wire_protocol",
+        "tor_scenarios",
+        "kv_trace_replay",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_7_final_reconciled.json",
+      "size_bytes": 88489,
+      "sha256_16": "824ff8c0ac38a9e3",
+      "top_keys": [
+        "experiment",
+        "exact_wire_accounting",
+        "exact_markov_dp_audit",
+        "tor_2MiB_scenarios",
+        "kv_full_36layer_75MB",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_8_causal_accept.json",
+      "size_bytes": 139108,
+      "sha256_16": "8617502aa7fa0243",
+      "top_keys": [
+        "experiment",
+        "triton_mds_erasure_sweep",
+        "discrete_allocation_sweep",
+        "causal_unit_tests_and_ecn_audit",
+        "tor_2MiB_scenarios",
+        "irn_rto_sensitivity",
+        "kv_full_36layer_75MB",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_9_round6_accept.json",
+      "size_bytes": 169065,
+      "sha256_16": "5f78592e72fd5d18",
+      "top_keys": [
+        "experiment",
+        "complete_gpu_triton_benchmark",
+        "exact_joint_dp_and_500k_mc",
+        "causal_unit_tests_and_ecn_audit",
+        "tor_2MiB_scenarios",
+        "irn_rto_sensitivity_same_seed",
+        "kv_full_36layer_75MB",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_fused_nvlink_8xh20.json",
+      "size_bytes": 14662,
+      "sha256_16": "fb50089b920d9b33",
+      "top_keys": [
+        "fabric_tag",
+        "timestamp_utc",
+        "gpu_name",
+        "world_size",
+        "nccl_p2p_disable",
+        "nccl_shm_disable",
+        "fused_exp1_moe_alltoall",
+        "fused_exp2_reduce_scatter",
+        "refined_exp4_congestion_zero_stall",
+        "fused_exp5_codec_throughput"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_fused_pcie_8xh20.json",
+      "size_bytes": 9244,
+      "sha256_16": "193eae66901cde4f",
+      "top_keys": [
+        "fabric_tag",
+        "timestamp_utc",
+        "gpu_name",
+        "world_size",
+        "nccl_p2p_disable",
+        "nccl_shm_disable",
+        "fused_exp1_moe_alltoall",
+        "fused_exp2_reduce_scatter"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_fused_rdma_8xh20.json",
+      "size_bytes": 9251,
+      "sha256_16": "2fc1c2b9511ea217",
+      "top_keys": [
+        "fabric_tag",
+        "timestamp_utc",
+        "gpu_name",
+        "world_size",
+        "nccl_p2p_disable",
+        "nccl_shm_disable",
+        "fused_exp1_moe_alltoall",
+        "fused_exp2_reduce_scatter"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_multinode_2x8_rdma.json",
+      "size_bytes": 12949,
+      "sha256_16": "21836e231455910f",
+      "top_keys": [
+        "timestamp_utc",
+        "n_nodes",
+        "world_size",
+        "backend",
+        "device_name",
+        "moe_alltoall_rdma",
+        "reducescatter_rdma",
+        "coldstart_broadcast_rdma"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_net1_bpnet_llm.json",
+      "size_bytes": 4242,
+      "sha256_16": "9707dbba387da54d",
+      "top_keys": [
+        "experiment",
+        "model",
+        "bf16_oracle_ppl",
+        "inference_congestion_sweep",
+        "training_100step_lossy_link",
+        "out_of_order_10_permutations",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_net2_wdm_kkt_uep.json",
+      "size_bytes": 8079,
+      "sha256_16": "ac36b033504c99d4",
+      "top_keys": [
+        "experiment",
+        "N_vec",
+        "n_trials_per_snr",
+        "S_bitplanes",
+        "equal_budget_channel_uses_per_scalar",
+        "snr_sweep",
+        "matrix_N2048_26dB",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_net3_nccl_anytime_bw.json",
+      "size_bytes": 5530,
+      "sha256_16": "6a46d7df30000b6e",
+      "top_keys": [
+        "experiment",
+        "world_size",
+        "gpu",
+        "trials",
+        "allreduce_benchmarks",
+        "out_of_order_10_permutations",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_net4_pet_bpnet_lossless.json",
+      "size_bytes": 12680,
+      "sha256_16": "87b283111c794079",
+      "top_keys": [
+        "experiment",
+        "code_spec",
+        "part_a_qwen3_4b_weight_tensor",
+        "part_b_fp64_matrix_128x128",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_nvlink_8xh20.json",
+      "size_bytes": 58416,
+      "sha256_16": "cc7258f0b6202253",
+      "top_keys": [
+        "fabric_tag",
+        "timestamp_utc",
+        "hardware",
+        "int_mm_verified",
+        "module_self_test",
+        "exp1_moe_alltoall",
+        "exp2_reduce_scatter_allreduce_ddp",
+        "exp3_progressive_coldstart",
+        "exp4_congestion_zero_stall",
+        "exp5_microbenchmarks"
+      ]
+    },
+    {
+      "domain": "02_networking_and_rdma",
+      "path": "02_networking_and_rdma/exp_pcie_rdma_8xh20.json",
+      "size_bytes": 47855,
+      "sha256_16": "ee90c0e874d06b9b",
+      "top_keys": [
+        "fabric_tag",
+        "timestamp_utc",
+        "hardware",
+        "int_mm_verified",
+        "module_self_test",
+        "exp1_moe_alltoall",
+        "exp2_reduce_scatter_allreduce_ddp",
+        "exp3_progressive_coldstart"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/exp_sin_rmt_mechanism.json",
+      "size_bytes": 11913,
+      "sha256_16": "313fb68a1bcdbaa3",
+      "top_keys": [
+        "device",
+        "exp1_rmt_scaling",
+        "exp2_3_adversarial_rtn_vs_sr",
+        "exp4_spectral_dealignment",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/ppopp27_dom_accel_full_benchmarks.json",
+      "size_bytes": 39316,
+      "sha256_16": "b9a4c5e3c90cc7fb",
+      "top_keys": [
+        "platform",
+        "torch_version",
+        "hardware_profile",
+        "timestamp_utc",
+        "exp1_phase_transition",
+        "exp2_gemm_scaling",
+        "exp3_linear_systems",
+        "exp4_pde_stencils",
+        "exp5_eigensolver",
+        "exp6_nbody",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/ppopp27_h20_full_benchmarks.json",
+      "size_bytes": 39361,
+      "sha256_16": "f97e10086db264d0",
+      "top_keys": [
+        "platform",
+        "torch_version",
+        "hardware_profile",
+        "timestamp_utc",
+        "exp1_phase_transition",
+        "exp2_gemm_scaling",
+        "exp3_linear_systems",
+        "exp4_pde_stencils",
+        "exp5_eigensolver",
+        "exp6_nbody",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/ppopp27_r2_dom_accel_benchmarks.json",
+      "size_bytes": 35052,
+      "sha256_16": "5c50f76451a46dc4",
+      "top_keys": [
+        "platform",
+        "environment",
+        "hardware_profile",
+        "timestamp_utc",
+        "r2_exp1",
+        "r2_exp2",
+        "r2_exp3",
+        "r2_exp4",
+        "r2_exp6",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/ppopp27_r2_h20_benchmarks.json",
+      "size_bytes": 34943,
+      "sha256_16": "c2a47641147c3cea",
+      "top_keys": [
+        "platform",
+        "environment",
+        "hardware_profile",
+        "timestamp_utc",
+        "r2_exp1",
+        "r2_exp2",
+        "r2_exp3",
+        "r2_exp4",
+        "r2_exp6",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/ppopp27_r3_dom_accel_benchmarks.json",
+      "size_bytes": 33519,
+      "sha256_16": "eedda7b30b887cf5",
+      "top_keys": [
+        "tag",
+        "timestamp_utc",
+        "env",
+        "hardware_profile",
+        "r3_exp1",
+        "r3_exp2",
+        "r3_solvers"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/ppopp27_r3_h20_benchmarks.json",
+      "size_bytes": 33483,
+      "sha256_16": "466679ddf40fc5cb",
+      "top_keys": [
+        "tag",
+        "timestamp_utc",
+        "env",
+        "hardware_profile",
+        "r3_exp1",
+        "r3_exp2",
+        "r3_solvers"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_hpc678_h20_raw.json",
+      "size_bytes": 4660,
+      "sha256_16": "159df72e76b6fc7d",
+      "top_keys": [
+        "experiment",
+        "gpu",
+        "hpc6_quad_fp128_s29",
+        "hpc7_1m_fsm_prefix_scan",
+        "hpc8_bitplane_hbm_bandwidth",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_p1_1_h20_unified_sweep.json",
+      "size_bytes": 33455,
+      "sha256_16": "930d6130f5968fb5",
+      "top_keys": [
+        "experiment",
+        "platform",
+        "device",
+        "detected_backend",
+        "part_a_paired_trials",
+        "part_b_thm_u3_and_pow2_ruiz",
+        "part_c_large_scale_sweep",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_p1_2_h20_ozaki_and_u8row.json",
+      "size_bytes": 11264,
+      "sha256_16": "4207ff11cfa104d0",
+      "top_keys": [
+        "experiment",
+        "platform",
+        "device",
+        "backend",
+        "part_a_dense_dgemm_and_cuda_wmma",
+        "part_b1_thm_u8_row_q240_audit",
+        "part_b2_thm_u8_row_gpu_speedup_energy",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_p1_2b_h20_fused_cuda_u8row.json",
+      "size_bytes": 4538,
+      "sha256_16": "e8d4211b7e10f445",
+      "top_keys": [
+        "experiment",
+        "device",
+        "backend",
+        "part_a_s16_dd_precast_vs_postcast",
+        "part_b_fused_cuda_u8row_n4096",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_p1_3_h20_audit_closures_hpc456.json",
+      "size_bytes": 22960,
+      "sha256_16": "f205ac3a875eab2a",
+      "top_keys": [
+        "experiment",
+        "platform",
+        "device",
+        "hpc4_every_step_nbody_and_ref_scale",
+        "hpc5_16entry_int_rom_q60_transcendentals",
+        "hpc6_input_vs_reduction_isolation",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_p1_4_dom_accel_true_fp64_sweep.json",
+      "size_bytes": 10365,
+      "sha256_16": "416c97926884f49f",
+      "top_keys": [
+        "experiment",
+        "platform",
+        "device",
+        "dgemm_sweep",
+        "hpl_unlock",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r11_architecture_evolution.json",
+      "size_bytes": 54251,
+      "sha256_16": "a032ccf8c9d0c804",
+      "top_keys": [
+        "experiment",
+        "device",
+        "backend",
+        "ptxas_r11_profiling",
+        "idle_rested_R5",
+        "pack_X_oz_ms",
+        "pack_X_i4_ms",
+        "shared_dense_fp64",
+        "part_a_ozaki8_canonical_30trials",
+        "part_b_five_workloads_randomized",
+        "part_c_heteroscedastic_rho_sweep",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r11b_pow2_row_equil.json",
+      "size_bytes": 6681,
+      "sha256_16": "1bdcac898432e86f",
+      "top_keys": [
+        "experiment",
+        "device",
+        "idle_rested_R5",
+        "pack_X_oz_warm_ms",
+        "cases",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r12_paired_e2e_closure.json",
+      "size_bytes": 11718,
+      "sha256_16": "788cdab95ac1096e",
+      "top_keys": [
+        "experiment",
+        "device",
+        "pack_X_oz_warm",
+        "workloads",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r13_ozaki91011_and_c_diff.json",
+      "size_bytes": 8944,
+      "sha256_16": "a6291a7d54d4851b",
+      "top_keys": [
+        "experiment",
+        "device",
+        "part_a_dense_30trials",
+        "part_b_severe_cancellation",
+        "part_c_large_scale_ozaki",
+        "part_d_compiled_diff_and_proofs",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r2_fair_baselines_and_accuracy.json",
+      "size_bytes": 36058,
+      "sha256_16": "70d5401f475d0393",
+      "top_keys": [
+        "experiment",
+        "device",
+        "backend",
+        "torch_version",
+        "cuda_version",
+        "part_a_counterexamples",
+        "part_b_reconciled_30trials",
+        "part_c_fair_8method_cuda_and_sustained_power",
+        "part_d_nbody_energy_conservation",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r3_certified_closure.json",
+      "size_bytes": 47105,
+      "sha256_16": "5e600d3e08f74538",
+      "top_keys": [
+        "experiment",
+        "device",
+        "backend",
+        "torch_version",
+        "cuda_version",
+        "part_a_executable_contracts",
+        "part_b_dense_and_exact_int_oracle",
+        "part_c_certified_spatial_suite",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r4_final_accept_closure.json",
+      "size_bytes": 18798,
+      "sha256_16": "a4b004f91beb9c2b",
+      "top_keys": [
+        "experiment",
+        "device",
+        "backend",
+        "part_a_directed_div_up",
+        "part_b_dense_30trials_exact_dd",
+        "part_c_clean_nvml_and_certified_controls",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r5_stronger_controls_and_audit.json",
+      "size_bytes": 18393,
+      "sha256_16": "4fcd2f7ebcbc5fbd",
+      "top_keys": [
+        "experiment",
+        "device",
+        "arch",
+        "backend",
+        "idle_rested_R5",
+        "ptxas_kernel_profiling",
+        "dense_ozaki8_encode_X_ms",
+        "tile_pack_X_ozaki_ms",
+        "tile_pack_X_int4_ms",
+        "workloads",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r7_unified_session_accept.json",
+      "size_bytes": 54003,
+      "sha256_16": "f7c66b1c71f99972",
+      "top_keys": [
+        "experiment",
+        "device",
+        "arch",
+        "backend",
+        "dd_algorithms",
+        "scheduler_rounding",
+        "rbf_rng",
+        "idle_rested_R5",
+        "ptxas_r7_profiling",
+        "dense_ozaki8_encode_X_ms",
+        "tile_pack_X_ozaki_ms",
+        "tile_pack_X_int4_ms",
+        "shared_dense_controls",
+        "workloads",
+        "thm3_predicted_vs_observed",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "03_hpc_super_fp64_fp128",
+      "path": "03_hpc_super_fp64_fp128/sc27_r8_digit_aware_and_fallback.json",
+      "size_bytes": 7166,
+      "sha256_16": "a557e3fc99b1cfab",
+      "top_keys": [
+        "experiment",
+        "device",
+        "arch",
+        "idle_rested_R5",
+        "setup_breakdown_ms",
+        "yukawa_xi0_25_ozaki_paired",
+        "clustered_rbf_int4_paired",
+        "fallback_demonstrations",
+        "encoder_regression_24k",
+        "total_elapsed_s"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/bitplane_dma_experiments.json",
+      "size_bytes": 96106,
+      "sha256_16": "2d5f11dc7d2ff3de",
+      "top_keys": [
+        "elapsed_s",
+        "exp1_hbm3e_jedec",
+        "exp2_theorem1_elementwise_kv",
+        "exp3_wave_scheduler",
+        "exp4_dynamic_switching",
+        "exp5_coupled_execution"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/dual_pdk_synthesis.json",
+      "size_bytes": 338550,
+      "sha256_16": "e5526182387ead70",
+      "top_keys": [
+        "methodology",
+        "yosys_version",
+        "elapsed_s",
+        "pdk_synthesis",
+        "comparisons"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005a_isoquality_bitwidth_h20.json",
+      "size_bytes": 10935,
+      "sha256_16": "00207e8ccd0f8a21",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "h20_cuda_bitwidth_microbench",
+        "llm_iso_quality_sweep"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005b_rtl_synthesis_isow.json",
+      "size_bytes": 18905,
+      "sha256_16": "5db4533bc4ae5468",
+      "top_keys": [
+        "ticket",
+        "status",
+        "yosys_version",
+        "elapsed_s",
+        "pdk_synthesis",
+        "thm4_gen_calibration",
+        "iso_quality_asap7_ucurve"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005b_rtl_synthesis_v2.json",
+      "size_bytes": 24277,
+      "sha256_16": "36ec6290754aa49f",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "pdk_synthesis",
+        "analysis"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005b_rtl_synthesis_v3.json",
+      "size_bytes": 8382,
+      "sha256_16": "f4d23197c19fb615",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "composable_synthesis",
+        "unified_analysis"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005b_rtl_synthesis_v4.json",
+      "size_bytes": 15416,
+      "sha256_16": "25326ac6142af391",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "synthesis"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005c_h20_kernel_rigor_suite.json",
+      "size_bytes": 17922,
+      "sha256_16": "2475b5e5700eff3f",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "sm_arch",
+        "elapsed_s",
+        "hpc8_bitplane_rigor",
+        "hpc7_fsm_controls",
+        "thm7_q32_ood_audit"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005d_dom_accel_native_int4_bench.json",
+      "size_bytes": 2643,
+      "sha256_16": "0c578e5ce13446da",
+      "top_keys": [
+        "benchmark",
+        "hardware",
+        "source_cpp",
+        "shape",
+        "probe_M512_ms",
+        "sweep_ms"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005e_isoquality_macweighted_h20.json",
+      "size_bytes": 48854,
+      "sha256_16": "6c45ce9df4252456",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "models_evaluated",
+        "results"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005f_samedevice_unpack_and_q32_h20.json",
+      "size_bytes": 5386,
+      "sha256_16": "0b3d333f31fa0715",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "sm_arch",
+        "elapsed_s",
+        "h20_samedevice_matched_shapes",
+        "q32_oracle_and_adversarial_order_audit"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005g_exhaustive_wonly_vs_wawa_h20.json",
+      "size_bytes": 214033,
+      "sha256_16": "749a0c6a049bc6c7",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "results"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005h_hadamard_wawa_theorem1b_h20.json",
+      "size_bytes": 204388,
+      "sha256_16": "46d69c342c3def18",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "results"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005i_heldout_int16_exhaustive_h20.json",
+      "size_bytes": 89985,
+      "sha256_16": "178280df979aa068",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "results"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005j_rtl_switching_het_and_conv.json",
+      "size_bytes": 7681,
+      "sha256_16": "dd8de75ee169290d",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "new_syntheses",
+        "leakage_audit_44_tiles",
+        "gate_level_switching_sim",
+        "switching_adjusted_7nm_crossovers"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005k_icg_steering_q32_synth.json",
+      "size_bytes": 9724,
+      "sha256_16": "6ad95ba7e9cb0402",
+      "top_keys": [
+        "ticket",
+        "synthesis",
+        "derived_overhead_metrics",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005l_q32_e5m3_bbh_samevec_h20.json",
+      "size_bytes": 8707,
+      "sha256_16": "cd7a49c4b4093597",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "same_vector_cuda_vs_python_oracle",
+        "models"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005m_q32_real_2adic_oracle_h20.json",
+      "size_bytes": 7623,
+      "sha256_16": "678f8cadefef4bcc",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "models"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005n_r15_synth_and_sweeps.json",
+      "size_bytes": 60396,
+      "sha256_16": "0584a9b47d0d00bb",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "karatsuba_65536_verified",
+        "nangate45_het_leakage_reconciliation",
+        "discrete_multi_budget_and_static_split",
+        "new_dual_pdk_syntheses"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005o_exact_t7_hw_scales_h20.json",
+      "size_bytes": 8412,
+      "sha256_16": "5e0ac000c59b829b",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "elapsed_s",
+        "models"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005p_r17_defcorr_and_wholeunit.json",
+      "size_bytes": 5566,
+      "sha256_16": "8423e248fd266dd1",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "defcorr_65536_verified",
+        "whole_unit_provisioning",
+        "scope_and_w4a4_headroom",
+        "defcorr_dual_pdk_synthesis"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005q_bitaccurate_mixed_q32_and_mxfp4_h20.json",
+      "size_bytes": 5780,
+      "sha256_16": "a7537135e4c5b22c",
+      "top_keys": [
+        "experiment",
+        "device",
+        "results",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005q_local_joint_kkt_and_pipe_q32.json",
+      "size_bytes": 19218,
+      "sha256_16": "b7aa728186c19176",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "pipe3_q32_arb4_synth",
+        "joint_cost_519_unpipelined_14p4",
+        "joint_cost_519_pipelined_arb4",
+        "whole_unit_llama_9p615_sweep",
+        "energy_decomposition",
+        "p04_exact_checks"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005r_r19_pipe4_23b_int6_and_verify.json",
+      "size_bytes": 34882,
+      "sha256_16": "71e0c3c8a093fde3",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "pipe4_dual_pdk_synth",
+        "u_sc_7nm_printed",
+        "table6_top",
+        "whole_unit_llama_9p615",
+        "budget_packing_450_519"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005s_matched_hw_arith_h20.json",
+      "size_bytes": 5501,
+      "sha256_16": "b9f60fa126098d6a",
+      "top_keys": [
+        "ticket",
+        "gpu",
+        "models",
+        "elapsed_s"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005s_r20_integrated_cluster_and_sweeps.json",
+      "size_bytes": 10167,
+      "sha256_16": "f0c59913164c948e",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "integrated_cluster4_synthesis",
+        "rtl_differential_and_burst_verification",
+        "r20_sweeps"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005t_r21_7b_shift_cluster_and_unified_audit.json",
+      "size_bytes": 6229,
+      "sha256_16": "225cb2fe4d60900d",
+      "top_keys": [
+        "ticket",
+        "elapsed_s",
+        "cluster4_sh7_synthesis",
+        "rtl_sh7_differential_audit",
+        "r21_unified_audits"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005u_r22_connected_clusters_awe_and_audits.json",
+      "size_bytes": 17221,
+      "sha256_16": "90a1537c3713a9d5",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "new_syntheses",
+        "critical_paths_asap7",
+        "connected_cluster_sweeps",
+        "connected_cluster_energy_upper_bound_llama",
+        "table7_reconciliation",
+        "awe_factored_breakdown"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005v_r23_constrained_clusters_fp32_pareto.json",
+      "size_bytes": 14684,
+      "sha256_16": "0d80a197f20b4e19",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "constrained_pipe5_clusters",
+        "constrained_cluster_sweeps",
+        "constrained_cont_deltas_pct",
+        "constrained_split_cmp",
+        "qwen_a519_exact_pareto",
+        "awe_3corner_sensitivity"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005w_r24_complete_connected_clusters_and_verify.json",
+      "size_bytes": 9345,
+      "sha256_16": "7ff82c6ccd9a4a3d",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "new_static_pipe5_clusters",
+        "matched_6cluster_qwen_7p5",
+        "matched_6cluster_llama_9p6",
+        "common_clocks_ps",
+        "monotonic_diff_area_qwen",
+        "partial_util_check",
+        "exact_cluster_areas",
+        "fp64_counterexample_verified"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005x_r25_hetero_connected_and_t2_collapse.json",
+      "size_bytes": 70632,
+      "sha256_16": "b6839630dc595354",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "new_syntheses_95_to_100",
+        "thm2_connected_collapse",
+        "mode_gated_split_energy",
+        "qwen_519_hetero_zero_steer_top15",
+        "qwen_519_hetero_with_steer_top15",
+        "qwen_519_hetero_strict_idle_top10",
+        "llama_519_hetero_zero_steer_top10",
+        "llama_519_hetero_with_steer_top10",
+        "qwen_budget_sweep_350_650",
+        "reconciliations"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005x_synth_cache.json",
+      "size_bytes": 5789,
+      "sha256_16": "e370030aad063771",
+      "top_keys": [
+        "ASAP7_7nm_FinFET_RVT_TT",
+        "Nangate_45nm_Typical"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/exp005y_r26_local_ablation_and_frontier.json",
+      "size_bytes": 27914,
+      "sha256_16": "964c427597d7f12e",
+      "top_keys": [
+        "experiment",
+        "elapsed_s",
+        "ablation_i4st_23b_pipe5",
+        "complete_steering_frontier_519",
+        "full_5vertex_hull_and_3clocks",
+        "rep160_packing",
+        "table6_exact_ranges"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/fixedpoint_lm_quality.json",
+      "size_bytes": 24068,
+      "sha256_16": "b231cef952e33706",
+      "top_keys": [
+        "device",
+        "elapsed_s",
+        "corpus",
+        "config",
+        "models"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/round7_ablations.json",
+      "size_bytes": 5702,
+      "sha256_16": "bf783c709794df59",
+      "top_keys": [
+        "elapsed_s",
+        "slice_distribution",
+        "bf16_ucmc_intmix"
+      ]
+    },
+    {
+      "domain": "04_architecture_rtl_and_simplex",
+      "path": "04_architecture_rtl_and_simplex/rtl_gate_verification.json",
+      "size_bytes": 2011,
+      "sha256_16": "cc3e9ae00e2f63b0",
+      "top_keys": [
+        "status",
+        "elapsed_s",
+        "total_mismatches",
+        "total_cycles_verified",
+        "tests"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/64gpu_196k_cp16_25steps_curve.json",
+      "size_bytes": 5906,
+      "sha256_16": "502637f4f8cf3f39",
+      "top_keys": [
+        "experiment",
+        "date",
+        "official_bf16_baseline",
+        "allint4_orthfisher_e8m0_arm_d"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_cross_table_gsm8k_2seed.json",
+      "size_bytes": 27788,
+      "sha256_16": "e26dca938b0bcfce",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows",
+        "markdown_table"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_cross_table_gsm8k_3seed.json",
+      "size_bytes": 27908,
+      "sha256_16": "1e694725123f079b",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows",
+        "markdown_table"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_cross_table_gsm8k_wave1.json",
+      "size_bytes": 27688,
+      "sha256_16": "b950275102d90d2d",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows",
+        "markdown_table"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_cross_table_ood_3seed.json",
+      "size_bytes": 27893,
+      "sha256_16": "d9bfcf9ba256dbab",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows",
+        "markdown_table"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_cross_table_ood_wave1.json",
+      "size_bytes": 27698,
+      "sha256_16": "9d6b81583ec6f20b",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows",
+        "markdown_table"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_devcal_cross_table_gsm8k_3seed.json",
+      "size_bytes": 19098,
+      "sha256_16": "1bfe929f96c219d2",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_devcal_cross_table_ood_3seed.json",
+      "size_bytes": 19062,
+      "sha256_16": "08ae271f9ce305a4",
+      "top_keys": [
+        "dataset",
+        "ni_margin",
+        "rows"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_e1_devcal_sensitivity_summary.json",
+      "size_bytes": 36078,
+      "sha256_16": "cc7b611d52a0019f",
+      "top_keys": [
+        "heldout_gsm8k_test",
+        "heldout_fresh_ood",
+        "t2_vs_bf16",
+        "static_minus_ramp",
+        "telemetry"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_r6_verified_stats.json",
+      "size_bytes": 29506,
+      "sha256_16": "c5e10fa90d76f011",
+      "top_keys": [
+        "bf16_abs_per_seed",
+        "paired_chunk_boot_vs_bf16",
+        "seed_t2_vs_bf16",
+        "matched_format_interactions"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_r7_verified_stats.json",
+      "size_bytes": 35438,
+      "sha256_16": "240df9fb7669b810",
+      "top_keys": [
+        "bf16_abs_per_seed",
+        "paired_chunk_boot_vs_bf16",
+        "seed_t2_vs_bf16",
+        "devcal_means",
+        "p01_static_minus_ramp"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/nips_r9_verified_stats.json",
+      "size_bytes": 89187,
+      "sha256_16": "cec94b64cb83d1d5",
+      "top_keys": [
+        "r9_a",
+        "r9_b",
+        "r9_c"
+      ]
+    },
+    {
+      "domain": "05_unified_training_and_196k",
+      "path": "05_unified_training_and_196k/p1_lmhead_3x3_grid_summary.json",
+      "size_bytes": 4999,
+      "sha256_16": "746bdad43ad2c9f3",
+      "top_keys": [
+        "f1_b1",
+        "f1_b2",
+        "f1_b3",
+        "f2_b1",
+        "f2_b2",
+        "f2_b3",
+        "f3_b1",
+        "f3_b2",
+        "f3_b3"
+      ]
+    },
+    {
+      "domain": "06_production_serving_and_dom_accel",
+      "path": "06_production_serving_and_dom_accel/01_dom_accel_unified_kernel_bench.json",
+      "size_bytes": 9504,
+      "sha256_16": "62d5d3e5cdb0ff29",
+      "top_keys": [
+        "hardware",
+        "device",
+        "library",
+        "hbm_raw_copy_512mb",
+        "op1_ucmc_mode1",
+        "op2_w4_to_w8_zero_dup",
+        "op3_fused_w4a16_gemv",
+        "op4_kv_int4_pack_unpack"
+      ]
+    },
+    {
+      "domain": "06_production_serving_and_dom_accel",
+      "path": "06_production_serving_and_dom_accel/02_dom_accel_unified_v4_vs_v3_ab.json",
+      "size_bytes": 14531,
+      "sha256_16": "5da63c19031fe670",
+      "top_keys": [
+        "hardware",
+        "model_geometry",
+        "unified_hook",
+        "unified_so",
+        "new_zero_dup_kn_kernel",
+        "op3_cluster_barrier_fix",
+        "latency_61_layers",
+        "weight_hbm_footprint",
+        "numerical_fidelity_m1_outlier_stress",
+        "cudagraph_verification"
+      ]
+    },
+    {
+      "domain": "06_production_serving_and_dom_accel",
+      "path": "06_production_serving_and_dom_accel/03_prod_349task_high_concurrency_summary.json",
+      "size_bytes": 3491,
+      "sha256_16": "224a9bb22b6db80f",
+      "top_keys": [
+        "benchmark",
+        "date",
+        "baselines_and_v3",
+        "honest_notes"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/h20_0_real_llm_embeddings.json",
+      "size_bytes": 6438,
+      "sha256_16": "6e064aea16f4f06d",
+      "top_keys": [
+        "hardware",
+        "benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/h20_0_real_llm_embeddings_r2.json",
+      "size_bytes": 6794,
+      "sha256_16": "7df557343b059ed5",
+      "top_keys": [
+        "hardware",
+        "benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/h20_0_real_llm_embeddings_r3.json",
+      "size_bytes": 10888,
+      "sha256_16": "f47c4cba0ee53949",
+      "top_keys": [
+        "hardware",
+        "benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/h20_x86_avx2_llm_benchmarks.json",
+      "size_bytes": 1803,
+      "sha256_16": "6c49975aed86a117",
+      "top_keys": [
+        "hardware",
+        "benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/h20_x86_avx2_llm_benchmarks_r2.json",
+      "size_bytes": 1893,
+      "sha256_16": "13e43e22901afcbf",
+      "top_keys": [
+        "hardware",
+        "benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/h20_x86_avx2_llm_benchmarks_r3.json",
+      "size_bytes": 2984,
+      "sha256_16": "b0eeb13da8754652",
+      "top_keys": [
+        "hardware",
+        "benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/local_arm64_benchmarks.json",
+      "size_bytes": 36420,
+      "sha256_16": "3f403bc083bda62f",
+      "top_keys": [
+        "hardware",
+        "flat_benchmarks",
+        "indexed_ann_benchmarks",
+        "tiering_benchmarks",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/local_arm64_benchmarks_r2.json",
+      "size_bytes": 17079,
+      "sha256_16": "01172263452aa18e",
+      "top_keys": [
+        "hardware",
+        "flat_r2",
+        "ivf_r2",
+        "tiering_r2",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/local_arm64_benchmarks_r3.json",
+      "size_bytes": 31795,
+      "sha256_16": "a127153af8ba9669",
+      "top_keys": [
+        "hardware",
+        "flat_r3",
+        "ivf_r3",
+        "tiering_r3",
+        "total_elapsed_sec"
+      ]
+    },
+    {
+      "domain": "07_vector_db_ann",
+      "path": "07_vector_db_ann/theorem_verification.json",
+      "size_bytes": 3090,
+      "sha256_16": "49752a4b969478b9",
+      "top_keys": [
+        "theorem1",
+        "theorem2",
+        "theorem3_real",
+        "elapsed_sec"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp1_coldstart_progressive.json",
+      "size_bytes": 15449,
+      "sha256_16": "e8d8274105a77ed4",
+      "top_keys": [
+        "experiment",
+        "device",
+        "io_threads",
+        "models"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp2_elastic_reclamation.json",
+      "size_bytes": 11966,
+      "sha256_16": "e2037f1bae358d91",
+      "top_keys": [
+        "experiment",
+        "device",
+        "total_hbm_gib",
+        "vmm_granularity_mib",
+        "gpu_vmm_reclamation",
+        "baselines_requant_and_pcie",
+        "live_kv_surge_scenario",
+        "kv_cache_bitplane_eviction",
+        "host_dram_madvise"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp3_auditable_determinism_qwen4b.json",
+      "size_bytes": 12380,
+      "sha256_16": "ec8d3f2877922b1d",
+      "top_keys": [
+        "experiment",
+        "device",
+        "axis_a_batch_invariance",
+        "axis_b_tensor_parallel_invariance",
+        "axis_c_data_parallel_training_invariance",
+        "axis_d_migration_and_audit_receipt"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp4_storage_and_runtime_overhead.json",
+      "size_bytes": 13212,
+      "sha256_16": "cecc6fcaee320327",
+      "top_keys": [
+        "experiment",
+        "device",
+        "skip_bf16_gemm",
+        "models",
+        "kernel_overhead_us"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp_r2a_serving_quality_cow.json",
+      "size_bytes": 14877,
+      "sha256_16": "6553937d1eed92c9",
+      "top_keys": [
+        "experiment",
+        "device",
+        "models",
+        "bounded_scratch_layerwise_requant",
+        "cow_and_sharded_ceph"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp_r2b_fullmodel_det_triton.json",
+      "size_bytes": 6525,
+      "sha256_16": "c11757023421b169",
+      "top_keys": [
+        "experiment",
+        "device",
+        "competitive_kernel_bench",
+        "full36_q32_e2e_and_reload",
+        "tp1_2_4_triton_tc_vs_q32_v2"
+      ]
+    },
+    {
+      "domain": "08_os_storage_vmm_audit",
+      "path": "08_os_storage_vmm_audit/exp_r3_integrated_osdi.json",
+      "size_bytes": 29185,
+      "sha256_16": "7bc389d9685e08a6",
+      "top_keys": [
+        "experiment",
+        "device",
+        "unit_tests_8of8_passed",
+        "part1_lifecycle",
+        "part2_quality",
+        "part3_det_tbik",
+        "part4_cow_merkle"
+      ]
+    },
+    {
+      "domain": "09_cryptography_zkml_fhe",
+      "path": "09_cryptography_zkml_fhe/benchmark_summary.json",
+      "size_bytes": 47436,
+      "sha256_16": "e528a87752f9b62d",
+      "top_keys": [
+        "cpu_model",
+        "python_version",
+        "benchmark_elapsed_sec",
+        "poly_error_certificates",
+        "exp1_compiled_r1cs",
+        "exp2_factorial_ablation",
+        "exp3_compiled_plonkish",
+        "exp4_llm_scaling",
+        "exp5_ckks_stability_causality"
+      ]
+    },
+    {
+      "domain": "09_cryptography_zkml_fhe",
+      "path": "09_cryptography_zkml_fhe/e2e_spartan_hyrax.json",
+      "size_bytes": 24865,
+      "sha256_16": "57fb372ed0dfb31e",
+      "top_keys": [
+        "protocol",
+        "compiler",
+        "elapsed_sec",
+        "rows",
+        "setting_b_rows",
+        "offline_weight_range_rows"
+      ]
+    },
+    {
+      "domain": "09_cryptography_zkml_fhe",
+      "path": "09_cryptography_zkml_fhe/lm_utility.json",
+      "size_bytes": 16664,
+      "sha256_16": "1d665a34103d28b1",
+      "top_keys": [
+        "elapsed_sec",
+        "corpus_manifest",
+        "architecture",
+        "iso_utility_resized_std_baselines",
+        "summary_3seed_T32",
+        "summary_3seed_T8_matched",
+        "paired_deltas_T32",
+        "verified_2layer_T8_seed0",
+        "total_int16_overflows_all_seeds",
+        "per_seed"
+      ]
+    },
+    {
+      "domain": "10_programming_languages_types",
+      "path": "10_programming_languages_types/adversarial_verification_105k.json",
+      "size_bytes": 1912,
+      "sha256_16": "9a97b030130fa4a1",
+      "top_keys": [
+        "seed",
+        "elapsed_sec",
+        "exhaustive_codepoints_s1_to_3",
+        "exhaustive_codepoints_s4",
+        "exhaustive_codepoints_total",
+        "total_adversarial_trials",
+        "total_soundness_violations",
+        "pillar_a_bilinear",
+        "pillar_b_accumulator_q32",
+        "pillar_c_zero_log2_outward_pruning",
+        "pillar_d_tau_star_rational_interval",
+        "pillar_e_dag_synthesis_and_exec",
+        "report_sha256"
+      ]
+    },
+    {
+      "domain": "10_programming_languages_types",
+      "path": "10_programming_languages_types/example_certificate.json",
+      "size_bytes": 11227,
+      "sha256_16": "77f81d01c1d16eb0",
+      "top_keys": [
+        "valid_certificate",
+        "outward_ulp_gap_f64",
+        "concrete_w2_1_5000_abs_err",
+        "concrete_w2_1_5000_bound",
+        "verify_valid",
+        "verify_tampered",
+        "verify_semantic_forgery"
+      ]
+    },
+    {
+      "domain": "10_programming_languages_types",
+      "path": "10_programming_languages_types/real_graph_benchmarks.json",
+      "size_bytes": 76418,
+      "sha256_16": "668184cb741023f7",
+      "top_keys": [
+        "architecture_benchmarks",
+        "q32_enabled_transformer_benchmarks",
+        "scale_discipline_ablation_llama8b_5e3",
+        "spmv_row_pruning_benchmark",
+        "accumulator_and_q32_audit",
+        "exact_mode_dyadic_qkv",
+        "q16_pwl_lut_verification",
+        "tau_star_reference_table",
+        "benchmark_sha256"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_benchmarks.json",
+      "size_bytes": 6810,
+      "sha256_16": "27ce6430da64e9f8",
+      "top_keys": [
+        "hardware",
+        "scaling_1m_2m_gpu",
+        "trained_3dgs_eval"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_benchmarks_v2.json",
+      "size_bytes": 19830,
+      "sha256_16": "0338035edd47df75",
+      "top_keys": [
+        "hardware",
+        "directory_schema_bytes_per_block",
+        "scaling_gpu_v2",
+        "trained_3dgs_suite"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_benchmarks_v3.json",
+      "size_bytes": 25052,
+      "sha256_16": "3629409759484075",
+      "top_keys": [
+        "hardware",
+        "fair_eviction_30trials",
+        "trained_suite_v3"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_benchmarks_v4.json",
+      "size_bytes": 12765,
+      "sha256_16": "8d9cc98bcb88d838",
+      "top_keys": [
+        "hardware",
+        "exact_memory_and_cycle_v4",
+        "trained_v4_additions"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_evict_v4b.json",
+      "size_bytes": 7414,
+      "sha256_16": "bed38bee602df245",
+      "top_keys": [
+        "hardware",
+        "exact_memory_and_cycle_v4",
+        "trained_v4_additions"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_outdoor_v3c.json",
+      "size_bytes": 6968,
+      "sha256_16": "eee893a315de2767",
+      "top_keys": [
+        "hardware",
+        "trained_suite_v3b"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/h20_gpu_trained_v3b.json",
+      "size_bytes": 20634,
+      "sha256_16": "dec3d16d6e7a32bf",
+      "top_keys": [
+        "hardware",
+        "trained_suite_v3b"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/multiscene_benchmarks.json",
+      "size_bytes": 50327,
+      "sha256_16": "cc4bd1aefe7d30b6",
+      "top_keys": [
+        "hardware",
+        "total_wall_s",
+        "scenes"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/multiscene_benchmarks_v2.json",
+      "size_bytes": 63028,
+      "sha256_16": "2e3e3f4c81ae57a5",
+      "top_keys": [
+        "hardware",
+        "directory_schema_bytes_per_block",
+        "total_wall_s",
+        "scenes"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/multiscene_benchmarks_v4.json",
+      "size_bytes": 85365,
+      "sha256_16": "4be2a4ce1860e986",
+      "top_keys": [
+        "hardware",
+        "directory_schema_bytes_per_block",
+        "total_wall_s",
+        "scenes"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/theorem_verification.json",
+      "size_bytes": 1679,
+      "sha256_16": "a7ab6c77e98f5b2b",
+      "top_keys": [
+        "theorem1_crest_contraction",
+        "theorem1_walsh_adversary",
+        "theorem1_radix16_quant_bounds",
+        "theorem2_alpha_compositing_bound"
+      ]
+    },
+    {
+      "domain": "11_3d_graphics_3dgs",
+      "path": "11_3d_graphics_3dgs/theorem_verification_v2.json",
+      "size_bytes": 1708,
+      "sha256_16": "235af68958ece6c0",
+      "top_keys": [
+        "theorem1_crest_contraction",
+        "theorem1_walsh_adversary",
+        "theorem1_radix16_zero_slack",
+        "theorem2_alpha_compositing"
+      ]
+    },
+    {
+      "domain": "12_virtual_reality_xr",
+      "path": "12_virtual_reality_xr/h20_vr_gpu_benchmarks.json",
+      "size_bytes": 3658,
+      "sha256_16": "eaef1534f1a2d9c6",
+      "top_keys": [
+        "gpu_name",
+        "torch_version",
+        "cuda_version",
+        "scale_benchmarks",
+        "gpu_vs_cpu_physics_10k"
+      ]
+    },
+    {
+      "domain": "12_virtual_reality_xr",
+      "path": "12_virtual_reality_xr/h20_vr_gpu_benchmarks_r2.json",
+      "size_bytes": 6715,
+      "sha256_16": "e18a801fe4560a97",
+      "top_keys": [
+        "gpu_name",
+        "python_version",
+        "torch_version",
+        "cuda_runtime_version",
+        "trained_32k_stereo_256",
+        "e2e_stereo_scaling",
+        "real_cpu_vs_gpu_colliding_physics_10k"
+      ]
+    },
+    {
+      "domain": "12_virtual_reality_xr",
+      "path": "12_virtual_reality_xr/h20_vr_gpu_benchmarks_r3.json",
+      "size_bytes": 13575,
+      "sha256_16": "40f63abc71d38a06",
+      "top_keys": [
+        "gpu_name",
+        "gpu_total_vram_gb",
+        "gpu_sm_count",
+        "python_version",
+        "torch_version",
+        "cuda_runtime_version",
+        "allow_tf32_matmul",
+        "percentile_method",
+        "trained_65k_stereo_512",
+        "codec_memory_scaling",
+        "real_cpu_vs_gpu_colliding_physics_10k"
+      ]
+    },
+    {
+      "domain": "12_virtual_reality_xr",
+      "path": "12_virtual_reality_xr/h20_vr_gpu_benchmarks_r4.json",
+      "size_bytes": 19332,
+      "sha256_16": "0eed2436883ccabe",
+      "top_keys": [
+        "gpu_name",
+        "gpu_total_vram_gb",
+        "gpu_sm_count",
+        "python_version",
+        "torch_version",
+        "cuda_runtime_version",
+        "allow_tf32_matmul",
+        "percentile_method",
+        "trained_65k_stereo_512",
+        "codec_memory_scaling",
+        "real_cpu_vs_gpu_colliding_physics_10k"
+      ]
+    },
+    {
+      "domain": "12_virtual_reality_xr",
+      "path": "12_virtual_reality_xr/vr_benchmarks.json",
+      "size_bytes": 205099,
+      "sha256_16": "f4034998ee5e8044",
+      "top_keys": [
+        "exp1_stereo_foveation",
+        "exp2_anytime_deadline",
+        "exp3_wireless_pet",
+        "exp4_deterministic_physics",
+        "total_bench_elapsed_s"
+      ]
+    },
+    {
+      "domain": "13_intelligence_density_and_zero_train",
+      "path": "13_intelligence_density_and_zero_train/lab_j_theorem_s9_intelligence_density.json",
+      "size_bytes": 7923,
+      "sha256_16": "99d5d70b20f6d396",
+      "top_keys": [
+        "schema",
+        "device",
+        "elapsed_s",
+        "task_meta",
+        "algorithmic_arms",
+        "cold_knowledge_arms",
+        "verdicts"
+      ]
+    },
+    {
+      "domain": "13_intelligence_density_and_zero_train",
+      "path": "13_intelligence_density_and_zero_train/theorem_s9_real_zoo_intelligence_density.json",
+      "size_bytes": 10157,
+      "sha256_16": "ed57c98c5c55541b",
+      "top_keys": [
+        "schema",
+        "models_audited",
+        "verdicts",
+        "rows"
+      ]
+    },
+    {
+      "domain": "13_intelligence_density_and_zero_train",
+      "path": "13_intelligence_density_and_zero_train/ucmc_clean_engine_llama3p1_8b.json",
+      "size_bytes": 1830,
+      "sha256_16": "d358c006ee80d86e",
+      "top_keys": [
+        "schema",
+        "model_id",
+        "device",
+        "elapsed_s",
+        "weight_compression",
+        "bf16_full_kv",
+        "ucmc_clean_engine_o1"
+      ]
+    },
+    {
+      "domain": "13_intelligence_density_and_zero_train",
+      "path": "13_intelligence_density_and_zero_train/ucmc_clean_engine_qwen2p5_7b.json",
+      "size_bytes": 1806,
+      "sha256_16": "344e65e7e441b753",
+      "top_keys": [
+        "schema",
+        "model_id",
+        "device",
+        "elapsed_s",
+        "weight_compression",
+        "bf16_full_kv",
+        "ucmc_clean_engine_o1"
+      ]
+    },
+    {
+      "domain": "13_intelligence_density_and_zero_train",
+      "path": "13_intelligence_density_and_zero_train/ucmc_clean_engine_qwen3_8b.json",
+      "size_bytes": 1720,
+      "sha256_16": "bdb8b5539cffdafb",
+      "top_keys": [
+        "schema",
+        "model_id",
+        "device",
+        "elapsed_s",
+        "weight_compression",
+        "bf16_full_kv",
+        "ucmc_clean_engine_o1"
+      ]
+    },
+    {
+      "domain": "13_intelligence_density_and_zero_train",
+      "path": "13_intelligence_density_and_zero_train/zero_train_structural_absorption_qwen3_8b.json",
+      "size_bytes": 1028,
+      "sha256_16": "4c2e2ad4feaed36a",
+      "top_keys": [
+        "schema",
+        "model",
+        "device",
+        "elapsed_s",
+        "all_layers_bit_exact_pass",
+        "layers"
+      ]
+    },
+    {
+      "domain": "14_mmlu_14042_intelligence_lossless",
+      "path": "14_mmlu_14042_intelligence_lossless/Llama-3.1-8B-Instruct_mmlu14042.json",
+      "size_bytes": 1832,
+      "sha256_16": "b1e4fb6d8f934406",
+      "top_keys": [
+        "model_name",
+        "model_path",
+        "dataset",
+        "n_questions",
+        "bf16_ref",
+        "ucmc_t1_int4_fixed",
+        "ucmc_t2_int8_2slice"
+      ]
+    },
+    {
+      "domain": "14_mmlu_14042_intelligence_lossless",
+      "path": "14_mmlu_14042_intelligence_lossless/Qwen2.5-7B-Instruct_mmlu14042.json",
+      "size_bytes": 1824,
+      "sha256_16": "8f73ac8fc751c1a4",
+      "top_keys": [
+        "model_name",
+        "model_path",
+        "dataset",
+        "n_questions",
+        "bf16_ref",
+        "ucmc_t1_int4_fixed",
+        "ucmc_t2_int8_2slice"
+      ]
+    },
+    {
+      "domain": "14_mmlu_14042_intelligence_lossless",
+      "path": "14_mmlu_14042_intelligence_lossless/Qwen3-4B-Instruct-2507_mmlu14042.json",
+      "size_bytes": 1827,
+      "sha256_16": "8d6f8a049ed3cf62",
+      "top_keys": [
+        "model_name",
+        "model_path",
+        "dataset",
+        "n_questions",
+        "bf16_ref",
+        "ucmc_t1_int4_fixed",
+        "ucmc_t2_int8_2slice"
+      ]
+    },
+    {
+      "domain": "14_mmlu_14042_intelligence_lossless",
+      "path": "14_mmlu_14042_intelligence_lossless/Qwen3-8B_mmlu14042.json",
+      "size_bytes": 1805,
+      "sha256_16": "92e3d59580b0c491",
+      "top_keys": [
+        "model_name",
+        "model_path",
+        "dataset",
+        "n_questions",
+        "bf16_ref",
+        "ucmc_t1_int4_fixed",
+        "ucmc_t2_int8_2slice"
+      ]
+    },
+    {
+      "domain": "14_mmlu_14042_intelligence_lossless",
+      "path": "14_mmlu_14042_intelligence_lossless/Qwen3.5-0.8B_mmlu14042.json",
+      "size_bytes": 1817,
+      "sha256_16": "51196974fdeab054",
+      "top_keys": [
+        "model_name",
+        "model_path",
+        "dataset",
+        "n_questions",
+        "bf16_ref",
+        "ucmc_t1_int4_fixed",
+        "ucmc_t2_int8_2slice"
+      ]
+    },
+    {
+      "domain": "14_mmlu_14042_intelligence_lossless",
+      "path": "14_mmlu_14042_intelligence_lossless/Qwen3.5-4B_mmlu14042.json",
+      "size_bytes": 1806,
+      "sha256_16": "614bcba4ecd2306d",
+      "top_keys": [
+        "model_name",
+        "model_path",
+        "dataset",
+        "n_questions",
+        "bf16_ref",
+        "ucmc_t1_int4_fixed",
+        "ucmc_t2_int8_2slice"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Llama-3.1-8B-Instruct_fisher_pareto.json",
+      "size_bytes": 34983,
+      "sha256_16": "921ce7d99203c860",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry_full",
+        "bf16_margin_geometry_heldout",
+        "summary",
+        "pareto_sweep",
+        "top20_fisher_layers",
+        "bottom10_fisher_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Llama-3.1-8B-Instruct_pareto_act.json",
+      "size_bytes": 36097,
+      "sha256_16": "364b5a563d646be2",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry",
+        "summary",
+        "pareto_sweep",
+        "top20_sensitive_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen2.5-7B-Instruct_fisher_pareto.json",
+      "size_bytes": 34933,
+      "sha256_16": "e3b5c4e37dcaf09f",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry_full",
+        "bf16_margin_geometry_heldout",
+        "summary",
+        "pareto_sweep",
+        "top20_fisher_layers",
+        "bottom10_fisher_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen2.5-7B-Instruct_pareto_act.json",
+      "size_bytes": 36133,
+      "sha256_16": "2667ed9051fe1cc0",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry",
+        "summary",
+        "pareto_sweep",
+        "top20_sensitive_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3-4B-Instruct-2507_fisher_pareto.json",
+      "size_bytes": 34892,
+      "sha256_16": "a030b4507e0b2907",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry_full",
+        "bf16_margin_geometry_heldout",
+        "summary",
+        "pareto_sweep",
+        "top20_fisher_layers",
+        "bottom10_fisher_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3-4B-Instruct-2507_pareto_act.json",
+      "size_bytes": 36069,
+      "sha256_16": "eb6cc9207795b3ba",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry",
+        "summary",
+        "pareto_sweep",
+        "top20_sensitive_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3-8B_fisher_pareto.json",
+      "size_bytes": 34857,
+      "sha256_16": "cf70fda6fcff9cc3",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry_full",
+        "bf16_margin_geometry_heldout",
+        "summary",
+        "pareto_sweep",
+        "top20_fisher_layers",
+        "bottom10_fisher_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3-8B_pareto_act.json",
+      "size_bytes": 36063,
+      "sha256_16": "f676117834ffa883",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry",
+        "summary",
+        "pareto_sweep",
+        "top20_sensitive_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3.5-0.8B_fisher_pareto.json",
+      "size_bytes": 35056,
+      "sha256_16": "029d30a5fa876c83",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry_full",
+        "bf16_margin_geometry_heldout",
+        "summary",
+        "pareto_sweep",
+        "top20_fisher_layers",
+        "bottom10_fisher_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3.5-0.8B_pareto_act.json",
+      "size_bytes": 36032,
+      "sha256_16": "2d2d9cd907e02385",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry",
+        "summary",
+        "pareto_sweep",
+        "top20_sensitive_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3.5-4B_fisher_pareto.json",
+      "size_bytes": 35153,
+      "sha256_16": "0963f9f50c4cdcba",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry_full",
+        "bf16_margin_geometry_heldout",
+        "summary",
+        "pareto_sweep",
+        "top20_fisher_layers",
+        "bottom10_fisher_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/Qwen3.5-4B_pareto_act.json",
+      "size_bytes": 36114,
+      "sha256_16": "47f0be444f498d78",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "model_accounting",
+        "bf16_margin_geometry",
+        "summary",
+        "pareto_sweep",
+        "top20_sensitive_layers"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/qwen25_7b_gsm8k.json",
+      "size_bytes": 6871,
+      "sha256_16": "5766c562e003120d",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "bf16_baseline",
+        "arms",
+        "total_wall_seconds"
+      ]
+    },
+    {
+      "domain": "15_mmlu_bstar_pareto_and_gsm8k",
+      "path": "15_mmlu_bstar_pareto_and_gsm8k/qwen3_4b_gsm8k.json",
+      "size_bytes": 6823,
+      "sha256_16": "987fbcbf5e070e4f",
+      "top_keys": [
+        "schema_version",
+        "config",
+        "bf16_baseline",
+        "arms",
+        "total_wall_seconds"
+      ]
+    }
+  ]
+}

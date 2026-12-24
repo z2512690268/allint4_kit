@@ -1,0 +1,20 @@
+# 🧭 Índice Experto de los 10 Dominios de AllINT4
+
+[简体中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | **Español** | [Français](README.fr.md) | [Deutsch](README.de.md)
+
+[← Volver al README en Español](../i18n/README.es.md) · [Resultados en 13 Dominios](../RESULTS.md) · [Guía de Portabilidad](../PORTING_GUIDE.md)
+
+**Un único cambio fundamental** — sustituir los flotantes IEEE-754 monolíticos por **planos de bits `INT4` Radix-16 por columnas + $`\tau^*(K)`$ sin números mágicos + asociatividad `Q32 int64` + arquitecturas nativas sin FPU** — transforma **10 campos clave de la informática**.
+
+| # | Campo de la Informática | Guía Experta (2 min) | Código / RTL | Impacto Verificado |
+| :-: | :--- | :--- | :--- | :--- |
+| **01** | **Inferencia, Entrenamiento LLM y `UCMC-Ω v2`** | [01_llm_inference_and_training.md](01_llm_inference_and_training.md) | [allint4/core/](../../allint4/core/) | `2.48 TB` ahorrados en `24` modelos exportados (`25` estimados); 125B SFT `19/19` pasos con `-4.9%` menor pérdida y más rápido; `UCMC-Ω v2` domina en `309M/1B/7B` |
+| **02** | **HPC y Super-FP64 / FP128** | [02_hpc_super_fp64.md](02_hpc_super_fp64.md) | [allint4/hpc/](../../allint4/hpc/) | 某国产芯片 sin FP64 alcanza **`1.753` staged / `0.025` E2E TFLOPS FP64 (`2.95×` H20 nativo staged)**, `N=512` `0`-ULP e identidad `SHA-256` H20==某国产芯片 |
+| **03** | **Bases de Datos Vectoriales (`BitPlane-ANN`)** | [03_vector_databases.md](03_vector_databases.md) | [bitplane_ann.py](../../allint4/systems/bitplane_ann.py) | **`0` falsos descartes en `30M`** (6/6 contraejemplos reforzados), **`7.35×` (R1 8T) / `5.355×` (R3 8T) / `3.449×` (R3 1T)** vs FP32 Flat, degradación `O(1)` |
+| **04** | **SO, Almacenamiento y CUDA VMM** | [04_os_storage_and_determinism.md](04_os_storage_and_determinism.md) | [bitplane_store.py](../../allint4/systems/bitplane_store.py) | Arranque `O_DIRECT` **`5.91×–7.36×`**, CUDA VMM libera **`49.6%–66.3%`** HBM, `0`-bit de deriva y auditoría `GPU==CPU` |
+| **05** | **Redes, Colectivas y Streaming Resiliente** | [05_networking_and_collectives.md](05_networking_and_collectives.md) | [bitplane_comm.py](../../allint4/systems/bitplane_comm.py) | `INT8` All-to-All **`1.68×`**, reducción de bytes en red **`3.879×`** (E2E TTFT `0.943×` / `0.266×`), `GF(256)` **`0` errores con 35% de pérdida** |
+| **06** | **Arquitectura de Hardware y RTL Sin FPU** | [06_hardware_rtl_and_asic.md](06_hardware_rtl_and_asic.md) | [rtl_ucmc_npu/](../../hardware/rtl_ucmc_npu/) | 18 módulos Verilog: núcleo sin FPU (**100% SFU eliminado, ASAP7 `7.859× TOPS/mm²`, `4.938× TOPS/W`, 309M `2.207×`**), `DMA` `584.7 MHz` (`1.66%`/`1.71%` SRAM) |
+| **07** | **Gráficos 3D (`BitPlane-3DGS`)** | [07_3d_graphics_3dgs.md](07_3d_graphics_3dgs.md) | [bitplane_3dgs.py](../../allint4/systems/bitplane_3dgs.py) | H20 GPU 2.10M primitivas: **`7.47×` menos VRAM total (`66.29 MB`; `65.73 MB` = `7.53×` CUDA alloc)**, `314.6M G/s`, `253 µs` `O(1)` LoD |
+| **08** | **Realidad Virtual (`BitPlane-VR`)** | [08_virtual_reality_xr.md](08_virtual_reality_xr.md) | [bitplane_vr.py](../../allint4/systems/bitplane_vr.py) | Foveado estéreo **`6.48×–6.53×`**, H20 2.10M decode `p99=7.15 ms` (sim `0.00%` caídas; E2E sin fusionar `141.04 ms`), 30% pérdida **`1.25%` apagón** (35%: `3.5%`), física `Q32` **`69.33×`** |
+| **09** | **Criptografía, ZKML y FHE (`ZeroFloat-ZKML`)** | [09_cryptography_zkml_fhe.md](09_cryptography_zkml_fhe.md) | [zerofloat_zkml.py](../../allint4/systems/zerofloat_zkml.py) | BN254 R1CS/Plonkish: **`0` brecha de aproximación**, **`6.00×`** archivado (`6.35×` previo) menos R1CS, LUT **`52.2×`** (`37.3×`) menor |
+| **10** | **Lenguajes y Verificación (`BitPlane-Type`)** | [10_programming_languages_verification.md](10_programming_languages_verification.md) | [precision_type_checker.py](../../allint4/systems/precision_type_checker.py) | Tipos dependientes: **`0` fallos en `105,000` pruebas** (`5,788` desbordamientos detectados), **`1.8×–5.3×`** menos MACs, **`100%` (`200/200`)** óptimo global |

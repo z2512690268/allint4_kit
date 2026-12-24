@@ -1,0 +1,226 @@
+{
+  "ticket": "EXP-005P-R17-DEFCORR-AND-WHOLEUNIT",
+  "elapsed_s": 3.34,
+  "defcorr_65536_verified": 65536,
+  "whole_unit_provisioning": {
+    "table2_rounded": {
+      "A=500": {
+        "I4_comp": {
+          "n": 16,
+          "units": 4,
+          "area": 472.8,
+          "T_norm": 12.418,
+          "D_occ": 15.13
+        },
+        "I6_st": {
+          "n": 12,
+          "units": 3,
+          "area": 459.36,
+          "T_norm": 12.0,
+          "D_occ": 15.048
+        },
+        "T_gain_I4_vs_I6_pct": 3.48,
+        "D_occ_gain_I4_vs_I6_pct": 0.54
+      },
+      "A=519": {
+        "I4_comp": {
+          "n": 17,
+          "units": 5,
+          "area": 513.15,
+          "T_norm": 13.194,
+          "D_occ": 14.811
+        },
+        "I6_st": {
+          "n": 13,
+          "units": 4,
+          "area": 507.54,
+          "T_norm": 13.0,
+          "D_occ": 14.754
+        },
+        "T_gain_I4_vs_I6_pct": 1.49,
+        "D_occ_gain_I4_vs_I6_pct": 0.39
+      },
+      "A=750": {
+        "I4_comp": {
+          "n": 25,
+          "units": 7,
+          "area": 749.55,
+          "T_norm": 19.403,
+          "D_occ": 14.912
+        },
+        "I6_st": {
+          "n": 19,
+          "units": 5,
+          "area": 730.62,
+          "T_norm": 19.0,
+          "D_occ": 14.98
+        },
+        "T_gain_I4_vs_I6_pct": 2.12,
+        "D_occ_gain_I4_vs_I6_pct": -0.45
+      },
+      "A=1000": {
+        "I4_comp": {
+          "n": 33,
+          "units": 9,
+          "area": 985.95,
+          "T_norm": 25.612,
+          "D_occ": 14.964
+        },
+        "I6_st": {
+          "n": 25,
+          "units": 7,
+          "area": 966.9,
+          "T_norm": 25.0,
+          "D_occ": 14.894
+        },
+        "T_gain_I4_vs_I6_pct": 2.45,
+        "D_occ_gain_I4_vs_I6_pct": 0.47
+      }
+    },
+    "raw_unrounded": {
+      "A=500": {
+        "I4_comp": {
+          "n": 16,
+          "units": 4,
+          "area": 472.85,
+          "T_norm": 12.418,
+          "D_occ": 15.128
+        },
+        "I6_st": {
+          "n": 12,
+          "units": 3,
+          "area": 459.24,
+          "T_norm": 12.0,
+          "D_occ": 15.052
+        },
+        "T_gain_I4_vs_I6_pct": 3.48,
+        "D_occ_gain_I4_vs_I6_pct": 0.5
+      },
+      "A=519": {
+        "I4_comp": {
+          "n": 17,
+          "units": 5,
+          "area": 513.21,
+          "T_norm": 13.194,
+          "D_occ": 14.809
+        },
+        "I6_st": {
+          "n": 13,
+          "units": 4,
+          "area": 507.38,
+          "T_norm": 13.0,
+          "D_occ": 14.759
+        },
+        "T_gain_I4_vs_I6_pct": 1.49,
+        "D_occ_gain_I4_vs_I6_pct": 0.34
+      },
+      "A=750": {
+        "I4_comp": {
+          "n": 25,
+          "units": 7,
+          "area": 749.64,
+          "T_norm": 19.403,
+          "D_occ": 14.91
+        },
+        "I6_st": {
+          "n": 19,
+          "units": 5,
+          "area": 730.42,
+          "T_norm": 19.0,
+          "D_occ": 14.984
+        },
+        "T_gain_I4_vs_I6_pct": 2.12,
+        "D_occ_gain_I4_vs_I6_pct": -0.49
+      },
+      "A=1000": {
+        "I4_comp": {
+          "n": 33,
+          "units": 9,
+          "area": 986.06,
+          "T_norm": 25.612,
+          "D_occ": 14.962
+        },
+        "I6_st": {
+          "n": 25,
+          "units": 7,
+          "area": 966.62,
+          "T_norm": 25.0,
+          "D_occ": 14.898
+        },
+        "T_gain_I4_vs_I6_pct": 2.45,
+        "D_occ_gain_I4_vs_I6_pct": 0.43
+      }
+    }
+  },
+  "scope_and_w4a4_headroom": {
+    "llama_q9p615_densities_TM_s_mm2": {
+      "seq_shared_static_oracle": 15.23,
+      "seq_hom_INT4_comp": 17.23,
+      "concurrent_static_split": 24.43
+    },
+    "w4a4_1slice_analytical_headroom": {
+      "K=8192": {
+        "sym_7_headroom_bits": 11.572,
+        "unr_8_headroom_bits": 11.186
+      },
+      "K=12288": {
+        "sym_7_headroom_bits": 10.987,
+        "unr_8_headroom_bits": 10.601
+      },
+      "K=14336": {
+        "sym_7_headroom_bits": 10.764,
+        "unr_8_headroom_bits": 10.379
+      }
+    }
+  },
+  "defcorr_dual_pdk_synthesis": {
+    "ASAP7_7nm_FinFET_RVT_TT": {
+      "module": "pe_tile_int4_defcorr",
+      "elapsed_s": 2.5,
+      "num_cells": 3606,
+      "chip_area_um2": 378.01566,
+      "critical_path_delay_ps": 2402.23,
+      "fmax_GHz": 0.4163,
+      "vdd_V": 0.7,
+      "dff_count": 197,
+      "comb_cell_count": 3409,
+      "area_per_mac_um2": 23.626,
+      "comb_area_um2": 280.461,
+      "seq_area_um2": 74.679,
+      "static_leakage_uW": 0.1962,
+      "raw_CV2_per_mac_fJ": 151.5136,
+      "active_energy_per_mac_fJ": 31.8895,
+      "sensitivity_energy_fJ": {
+        "alpha0.10_wire1.0": 14.31,
+        "alpha0.20_wire1.3": 31.8895,
+        "alpha0.35_wire1.8": 71.7567
+      },
+      "throughput_density_GMAC_s_mm2": 17620.4,
+      "leakage_energy_per_mac_fJ": 0.0295
+    },
+    "Nangate_45nm_Typical": {
+      "module": "pe_tile_int4_defcorr",
+      "elapsed_s": 2.61,
+      "num_cells": 5006,
+      "chip_area_um2": 5608.344,
+      "critical_path_delay_ps": 2241.49,
+      "fmax_GHz": 0.4461,
+      "vdd_V": 1.1,
+      "dff_count": 197,
+      "comb_cell_count": 4809,
+      "area_per_mac_um2": 350.5215,
+      "comb_area_um2": 4560.304,
+      "seq_area_um2": 1048.04,
+      "static_leakage_uW": 117.9774,
+      "raw_CV2_per_mac_fJ": 1433.6124,
+      "active_energy_per_mac_fJ": 285.8957,
+      "sensitivity_energy_fJ": {
+        "alpha0.10_wire1.0": 126.965,
+        "alpha0.20_wire1.3": 285.8957,
+        "alpha0.35_wire1.8": 650.7745
+      },
+      "throughput_density_GMAC_s_mm2": 1272.7,
+      "leakage_energy_per_mac_fJ": 16.5278
+    }
+  }
+}

@@ -1,0 +1,492 @@
+{
+  "experiment": "ICML-R4-B Zero-Confounding Controlled 6-Arm Progressive-Downgrade & SKVQ Ablation",
+  "model": "Qwen3-4B-Instruct-2507",
+  "eval_jsonl": "test-00000-of-00001.jsonl",
+  "trajectory_comparison_2k": {
+    "nested_4to1": [
+      {
+        "target_phys_bits": 4.5,
+        "pre_peak": 5.168,
+        "post_max": 4.5,
+        "terminal": 4.499,
+        "evicted": 196.0
+      },
+      {
+        "target_phys_bits": 4.95,
+        "pre_peak": 5.5938,
+        "post_max": 4.9271,
+        "terminal": 4.7539,
+        "evicted": 80.0
+      },
+      {
+        "target_phys_bits": 5.3,
+        "pre_peak": 5.9062,
+        "post_max": 5.2396,
+        "terminal": 4.9297,
+        "evicted": 0.0
+      }
+    ],
+    "direct_int4": [
+      {
+        "target_phys_bits": 4.5,
+        "pre_peak": 5.1419,
+        "post_max": 4.5,
+        "terminal": 4.5,
+        "evicted": 188.0
+      },
+      {
+        "target_phys_bits": 4.95,
+        "pre_peak": 5.5677,
+        "post_max": 4.9288,
+        "terminal": 4.7549,
+        "evicted": 72.0
+      },
+      {
+        "target_phys_bits": 5.3,
+        "pre_peak": 5.849,
+        "post_max": 5.2101,
+        "terminal": 4.9131,
+        "evicted": 0.0
+      }
+    ]
+  },
+  "controlled_ablation": [
+    {
+      "context_len": 2048,
+      "n_niah": 48,
+      "bf16_oracle": {
+        "ppl": 7.2362,
+        "niah_correct": 48,
+        "niah_total": 48,
+        "niah_acc_pct": 100.0,
+        "niah_ci95": [
+          92.6,
+          100.0
+        ],
+        "quartiles": {
+          "q1": 100.0,
+          "q2": 100.0,
+          "q3": 100.0,
+          "q4": 100.0
+        }
+      },
+      "budgets": {
+        "B3.5": {
+          "nested_4to1": {
+            "ppl": 7.3588,
+            "niah_correct": 35,
+            "niah_total": 48,
+            "niah_acc_pct": 72.92,
+            "niah_ci95": [
+              58.15,
+              84.72
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 91.7,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "nested_4321": {
+            "ppl": 7.3847,
+            "niah_correct": 35,
+            "niah_total": 48,
+            "niah_acc_pct": 72.92,
+            "niah_ci95": [
+              58.15,
+              84.72
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 91.7,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "naive_requant4321": {
+            "ppl": 7.3468,
+            "niah_correct": 35,
+            "niah_total": 48,
+            "niah_acc_pct": 72.92,
+            "niah_ci95": [
+              58.15,
+              84.72
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 91.7,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "direct_int4": {
+            "ppl": 7.3574,
+            "niah_correct": 35,
+            "niah_total": 48,
+            "niah_acc_pct": 72.92,
+            "niah_ci95": [
+              58.15,
+              84.72
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 91.7,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "skvq_int4": {
+            "ppl": 7.4077,
+            "niah_correct": 35,
+            "niah_total": 48,
+            "niah_acc_pct": 72.92,
+            "niah_ci95": [
+              58.15,
+              84.72
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 91.7,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "online_score": {
+            "ppl": 7.366,
+            "niah_correct": 14,
+            "niah_total": 48,
+            "niah_acc_pct": 29.17,
+            "niah_ci95": [
+              16.95,
+              44.06
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 8.3,
+              "q3": 41.7,
+              "q4": 66.7
+            }
+          }
+        },
+        "B4.5": {
+          "nested_4to1": {
+            "ppl": 7.2873,
+            "niah_correct": 46,
+            "niah_total": 48,
+            "niah_acc_pct": 95.83,
+            "niah_ci95": [
+              85.75,
+              99.49
+            ],
+            "quartiles": {
+              "q1": 83.3,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "nested_4321": {
+            "ppl": 7.315,
+            "niah_correct": 46,
+            "niah_total": 48,
+            "niah_acc_pct": 95.83,
+            "niah_ci95": [
+              85.75,
+              99.49
+            ],
+            "quartiles": {
+              "q1": 83.3,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "naive_requant4321": {
+            "ppl": 7.2857,
+            "niah_correct": 46,
+            "niah_total": 48,
+            "niah_acc_pct": 95.83,
+            "niah_ci95": [
+              85.75,
+              99.49
+            ],
+            "quartiles": {
+              "q1": 83.3,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "direct_int4": {
+            "ppl": 7.2932,
+            "niah_correct": 46,
+            "niah_total": 48,
+            "niah_acc_pct": 95.83,
+            "niah_ci95": [
+              85.75,
+              99.49
+            ],
+            "quartiles": {
+              "q1": 83.3,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "skvq_int4": {
+            "ppl": 7.3179,
+            "niah_correct": 46,
+            "niah_total": 48,
+            "niah_acc_pct": 95.83,
+            "niah_ci95": [
+              85.75,
+              99.49
+            ],
+            "quartiles": {
+              "q1": 83.3,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "online_score": {
+            "ppl": 7.2297,
+            "niah_correct": 41,
+            "niah_total": 48,
+            "niah_acc_pct": 85.42,
+            "niah_ci95": [
+              72.24,
+              93.93
+            ],
+            "quartiles": {
+              "q1": 83.3,
+              "q2": 58.3,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "context_len": 8192,
+      "n_niah": 24,
+      "bf16_oracle": {
+        "ppl": 6.8387,
+        "niah_correct": 24,
+        "niah_total": 24,
+        "niah_acc_pct": 100.0,
+        "niah_ci95": [
+          85.75,
+          100.0
+        ],
+        "quartiles": {
+          "q1": 100.0,
+          "q2": 100.0,
+          "q3": 100.0,
+          "q4": 100.0
+        }
+      },
+      "budgets": {
+        "B3.5": {
+          "nested_4to1": {
+            "ppl": 6.9363,
+            "niah_correct": 18,
+            "niah_total": 24,
+            "niah_acc_pct": 75.0,
+            "niah_ci95": [
+              53.29,
+              90.23
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "nested_4321": {
+            "ppl": 6.9576,
+            "niah_correct": 18,
+            "niah_total": 24,
+            "niah_acc_pct": 75.0,
+            "niah_ci95": [
+              53.29,
+              90.23
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "naive_requant4321": {
+            "ppl": 6.9352,
+            "niah_correct": 18,
+            "niah_total": 24,
+            "niah_acc_pct": 75.0,
+            "niah_ci95": [
+              53.29,
+              90.23
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "direct_int4": {
+            "ppl": 6.9362,
+            "niah_correct": 18,
+            "niah_total": 24,
+            "niah_acc_pct": 75.0,
+            "niah_ci95": [
+              53.29,
+              90.23
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "skvq_int4": {
+            "ppl": 6.9532,
+            "niah_correct": 18,
+            "niah_total": 24,
+            "niah_acc_pct": 75.0,
+            "niah_ci95": [
+              53.29,
+              90.23
+            ],
+            "quartiles": {
+              "q1": 0.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "online_score": {
+            "ppl": 6.9705,
+            "niah_correct": 14,
+            "niah_total": 24,
+            "niah_acc_pct": 58.33,
+            "niah_ci95": [
+              36.64,
+              77.89
+            ],
+            "quartiles": {
+              "q1": 16.7,
+              "q2": 50.0,
+              "q3": 83.3,
+              "q4": 83.3
+            }
+          }
+        },
+        "B4.5": {
+          "nested_4to1": {
+            "ppl": 6.9141,
+            "niah_correct": 24,
+            "niah_total": 24,
+            "niah_acc_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "quartiles": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "nested_4321": {
+            "ppl": 6.92,
+            "niah_correct": 24,
+            "niah_total": 24,
+            "niah_acc_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "quartiles": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "naive_requant4321": {
+            "ppl": 6.9086,
+            "niah_correct": 24,
+            "niah_total": 24,
+            "niah_acc_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "quartiles": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "direct_int4": {
+            "ppl": 6.9019,
+            "niah_correct": 24,
+            "niah_total": 24,
+            "niah_acc_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "quartiles": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "skvq_int4": {
+            "ppl": 6.9251,
+            "niah_correct": 24,
+            "niah_total": 24,
+            "niah_acc_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "quartiles": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "online_score": {
+            "ppl": 6.8088,
+            "niah_correct": 24,
+            "niah_total": 24,
+            "niah_acc_pct": 100.0,
+            "niah_ci95": [
+              85.75,
+              100.0
+            ],
+            "quartiles": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_s": 6346.25
+}

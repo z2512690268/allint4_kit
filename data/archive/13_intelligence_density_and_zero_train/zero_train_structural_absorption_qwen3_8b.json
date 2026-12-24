@@ -1,0 +1,33 @@
+{
+  "schema": "zero_training_exact_structural_absorption_proof",
+  "model": "<cluster_storage_path>",
+  "device": "NVIDIA H20",
+  "elapsed_s": 78.48,
+  "all_layers_bit_exact_pass": false,
+  "layers": [
+    {
+      "layer_idx": 0,
+      "zero_train_exact_max_abs_diff": 1.9073486328125e-06,
+      "zero_train_exact_rel_l2_err": 6.207797892310988e-07,
+      "zero_train_exact_cosine": 1.0,
+      "bit_exact_pass_lt_1e4": true,
+      "damped_lambda_0p01_cosine": 0.999989
+    },
+    {
+      "layer_idx": 18,
+      "zero_train_exact_max_abs_diff": 3.4332275390625e-05,
+      "zero_train_exact_rel_l2_err": 1.2454712443016592e-06,
+      "zero_train_exact_cosine": 1.0,
+      "bit_exact_pass_lt_1e4": true,
+      "damped_lambda_0p01_cosine": 0.999836
+    },
+    {
+      "layer_idx": 35,
+      "zero_train_exact_max_abs_diff": 0.01123046875,
+      "zero_train_exact_rel_l2_err": 1.2710628450026258e-06,
+      "zero_train_exact_cosine": 1.0,
+      "bit_exact_pass_lt_1e4": false,
+      "damped_lambda_0p01_cosine": 0.999767
+    }
+  ]
+}

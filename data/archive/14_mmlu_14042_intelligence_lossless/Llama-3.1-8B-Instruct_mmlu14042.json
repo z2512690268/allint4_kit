@@ -1,0 +1,85 @@
+{
+  "model_name": "Llama-3.1-8B-Instruct",
+  "model_path": "Llama-3.1-8B-Instruct",
+  "dataset": "cais/mmlu (all 57 subjects, test split)",
+  "n_questions": 14042,
+  "bf16_ref": {
+    "accuracy_pct": 68.4447,
+    "correct": 9611,
+    "choice_dist": [
+      2734,
+      4235,
+      3748,
+      3325
+    ],
+    "eval_s": 418.1,
+    "bs1_vs_bs16_570_ans_diff_pct": 2.1053,
+    "bs1_vs_bs16_570_flips_pct": 1.5789,
+    "bs1_vs_bs16_570_kl_full_fp64": 0.000659
+  },
+  "ucmc_t1_int4_fixed": {
+    "label": "UCMC_T1_INT4_FIXED",
+    "n": 14042,
+    "accuracy_pct": 62.8828,
+    "delta_pp": -5.5619,
+    "bootstrap_95ci_pp": [
+      -6.1743,
+      -4.9138
+    ],
+    "mcnemar_p": 7.442242441857704e-68,
+    "c_c": 8191,
+    "c_w": 1420,
+    "w_c": 639,
+    "w_w": 3792,
+    "retention_pct": 85.2253,
+    "flips_pct": 14.6632,
+    "answer_agreement_pct": 80.4159,
+    "kl_abcd_fp64": 0.181969,
+    "kl_full_570_fp64": 0.134494,
+    "choice_dist": [
+      2610,
+      4791,
+      3624,
+      3017
+    ],
+    "compress_x": 3.467,
+    "effective_bits": 4.6146,
+    "counts": {
+      "int4_fused": 217,
+      "int8_s2": 8,
+      "embed_int4": 1,
+      "passthrough": 65
+    },
+    "tied_embed_protected": false,
+    "eval_s": 366.8
+  },
+  "ucmc_t2_int8_2slice": {
+    "label": "UCMC_T2_INT8_2SLICE",
+    "n": 14042,
+    "accuracy_pct": 68.3735,
+    "delta_pp": -0.0712,
+    "bootstrap_95ci_pp": [
+      -0.292,
+      0.1567
+    ],
+    "mcnemar_p": 0.5811510176419382,
+    "c_c": 9473,
+    "c_w": 138,
+    "w_c": 128,
+    "w_w": 4303,
+    "retention_pct": 98.5641,
+    "flips_pct": 1.8943,
+    "answer_agreement_pct": 97.4505,
+    "kl_abcd_fp64": 0.002205,
+    "kl_full_570_fp64": 0.001728,
+    "choice_dist": [
+      2696,
+      4295,
+      3759,
+      3292
+    ],
+    "compress_x": 1.998,
+    "effective_bits": 8.008,
+    "eval_s": 365.6
+  }
+}

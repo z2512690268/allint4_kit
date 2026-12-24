@@ -1,0 +1,91 @@
+{
+  "experiment": "ICML-R8 Competitive Asymmetric 2-bit KV Baselines (KIVI-Asym-2b & Full SKVQ-Reord-2b) under Exact Matched Physical Accounting",
+  "model": "Qwen3-4B",
+  "eval_jsonl": "eval_heldout_long.jsonl",
+  "raw_corpus_tokens": 106975,
+  "elapsed_s": 1625.96,
+  "context_results": [
+    {
+      "ctx_len": 32768,
+      "n_niah": 12,
+      "arms": {
+        "kivi_asym2b": {
+          "2.5": {
+            "target_b": 2.5,
+            "achieved_terminal_b": 2.4995,
+            "ppl": 2.7146,
+            "niah_ok": 10,
+            "niah_n": 12,
+            "niah_pct": 83.33,
+            "niah_ci95": [
+              51.59,
+              97.91
+            ],
+            "by_quartile": {
+              "q1": 33.3,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          },
+          "3.5": {
+            "target_b": 3.5,
+            "achieved_terminal_b": 3.0481,
+            "ppl": 2.697,
+            "niah_ok": 12,
+            "niah_n": 12,
+            "niah_pct": 100.0,
+            "niah_ci95": [
+              73.54,
+              100.0
+            ],
+            "by_quartile": {
+              "q1": 100.0,
+              "q2": 100.0,
+              "q3": 100.0,
+              "q4": 100.0
+            }
+          }
+        },
+        "skvq_reord2b": {
+          "2.5": {
+            "target_b": 2.5,
+            "achieved_terminal_b": 2.4995,
+            "ppl": 60.4621,
+            "niah_ok": 0,
+            "niah_n": 12,
+            "niah_pct": 0.0,
+            "niah_ci95": [
+              0.0,
+              26.46
+            ],
+            "by_quartile": {
+              "q1": 0.0,
+              "q2": 0.0,
+              "q3": 0.0,
+              "q4": 0.0
+            }
+          },
+          "3.5": {
+            "target_b": 3.5,
+            "achieved_terminal_b": 3.0481,
+            "ppl": 62.1598,
+            "niah_ok": 0,
+            "niah_n": 12,
+            "niah_pct": 0.0,
+            "niah_ci95": [
+              0.0,
+              26.46
+            ],
+            "by_quartile": {
+              "q1": 0.0,
+              "q2": 0.0,
+              "q3": 0.0,
+              "q4": 0.0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

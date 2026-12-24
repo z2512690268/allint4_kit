@@ -1,0 +1,247 @@
+{
+  "ticket": "EXP-005S-GPU-MATCHED-HW-ARITH",
+  "gpu": "NVIDIA H20",
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "model": "Llama-3.1-8B-Instruct",
+      "bf16_gsm_ppl": 3.6531,
+      "bf16_bbh_ppl": 5.2898,
+      "int6_st_q32": {
+        "gsm": {
+          "ppl": 3.67624,
+          "rel_delta_pct": 0.634,
+          "ci95_pct": [
+            -0.235,
+            1.51
+          ]
+        },
+        "bbh": {
+          "ppl": 5.31118,
+          "rel_delta_pct": 0.404,
+          "ci95_pct": [
+            -0.163,
+            0.974
+          ]
+        },
+        "q32_telemetry": {
+          "total_groups": 893353197568,
+          "total_outputs": 22548578304,
+          "val_fails": 0,
+          "val_fail_pct": 0.0,
+          "fail_outputs": 0,
+          "exact_outputs_pct": 100.0,
+          "overflow_count": 0,
+          "asym_headroom_bits": 22.428
+        },
+        "elapsed_s": 167.45
+      },
+      "int4_st_h128_q0_q32": {
+        "gsm": {
+          "ppl": 3.95404,
+          "rel_delta_pct": 8.238,
+          "ci95_pct": [
+            7.015,
+            9.476
+          ]
+        },
+        "bbh": {
+          "ppl": 5.62388,
+          "rel_delta_pct": 6.316,
+          "ci95_pct": [
+            4.936,
+            7.714
+          ]
+        },
+        "q32_telemetry": {
+          "total_groups": 893353197568,
+          "total_outputs": 22548578304,
+          "val_fails": 0,
+          "val_fail_pct": 0.0,
+          "fail_outputs": 0,
+          "exact_outputs_pct": 100.0,
+          "overflow_count": 0,
+          "asym_headroom_bits": 22.294
+        },
+        "elapsed_s": 171.02
+      },
+      "fp4_g128_e5m3_hw": {
+        "gsm": {
+          "ppl": 3.83137,
+          "rel_delta_pct": 4.88,
+          "ci95_pct": [
+            3.951,
+            5.818
+          ]
+        },
+        "bbh": {
+          "ppl": 5.49313,
+          "rel_delta_pct": 3.844,
+          "ci95_pct": [
+            2.524,
+            5.18
+          ]
+        },
+        "elapsed_s": 41.27
+      },
+      "ocp_mxfp4_g32_hw_unrot": {
+        "gsm": {
+          "ppl": 3.9119,
+          "rel_delta_pct": 7.085,
+          "ci95_pct": [
+            5.354,
+            8.845
+          ]
+        },
+        "bbh": {
+          "ppl": 5.63035,
+          "rel_delta_pct": 6.438,
+          "ci95_pct": [
+            5.127,
+            7.765
+          ]
+        },
+        "elapsed_s": 104.73
+      },
+      "ocp_mxfp4_g32_hw_h128": {
+        "gsm": {
+          "ppl": 3.91092,
+          "rel_delta_pct": 7.058,
+          "ci95_pct": [
+            5.471,
+            8.669
+          ]
+        },
+        "bbh": {
+          "ppl": 5.49468,
+          "rel_delta_pct": 3.873,
+          "ci95_pct": [
+            2.097,
+            5.68
+          ]
+        },
+        "elapsed_s": 102.61
+      }
+    },
+    "Qwen3-8B": {
+      "model": "Qwen3-8B",
+      "bf16_gsm_ppl": 3.6936,
+      "bf16_bbh_ppl": 5.4416,
+      "int6_st_q32": {
+        "gsm": {
+          "ppl": 3.66602,
+          "rel_delta_pct": -0.747,
+          "ci95_pct": [
+            -2.114,
+            0.64
+          ]
+        },
+        "bbh": {
+          "ppl": 5.3914,
+          "rel_delta_pct": -0.923,
+          "ci95_pct": [
+            -2.165,
+            0.333
+          ]
+        },
+        "q32_telemetry": {
+          "total_groups": 889058230272,
+          "total_outputs": 22951231488,
+          "val_fails": 664,
+          "val_fail_pct": 0.0,
+          "fail_outputs": 664,
+          "exact_outputs_pct": 99.999997,
+          "overflow_count": 0,
+          "asym_headroom_bits": 17.313
+        },
+        "elapsed_s": 172.89
+      },
+      "int4_st_h128_q0_q32": {
+        "gsm": {
+          "ppl": 3.81252,
+          "rel_delta_pct": 3.22,
+          "ci95_pct": [
+            1.065,
+            5.42
+          ]
+        },
+        "bbh": {
+          "ppl": 5.95329,
+          "rel_delta_pct": 9.402,
+          "ci95_pct": [
+            6.647,
+            12.228
+          ]
+        },
+        "q32_telemetry": {
+          "total_groups": 889058230272,
+          "total_outputs": 22951231488,
+          "val_fails": 0,
+          "val_fail_pct": 0.0,
+          "fail_outputs": 0,
+          "exact_outputs_pct": 100.0,
+          "overflow_count": 0,
+          "asym_headroom_bits": 17.244
+        },
+        "elapsed_s": 172.24
+      },
+      "fp4_g128_e5m3_hw": {
+        "gsm": {
+          "ppl": 3.8627,
+          "rel_delta_pct": 4.578,
+          "ci95_pct": [
+            0.965,
+            8.321
+          ]
+        },
+        "bbh": {
+          "ppl": 5.60043,
+          "rel_delta_pct": 2.918,
+          "ci95_pct": [
+            0.967,
+            4.907
+          ]
+        },
+        "elapsed_s": 43.69
+      },
+      "ocp_mxfp4_g32_hw_unrot": {
+        "gsm": {
+          "ppl": 3.93668,
+          "rel_delta_pct": 6.581,
+          "ci95_pct": [
+            3.871,
+            9.362
+          ]
+        },
+        "bbh": {
+          "ppl": 5.66082,
+          "rel_delta_pct": 4.028,
+          "ci95_pct": [
+            1.857,
+            6.245
+          ]
+        },
+        "elapsed_s": 108.48
+      },
+      "ocp_mxfp4_g32_hw_h128": {
+        "gsm": {
+          "ppl": 3.96234,
+          "rel_delta_pct": 7.276,
+          "ci95_pct": [
+            4.27,
+            10.368
+          ]
+        },
+        "bbh": {
+          "ppl": 5.9874,
+          "rel_delta_pct": 10.029,
+          "ci95_pct": [
+            6.823,
+            13.331
+          ]
+        },
+        "elapsed_s": 111.01
+      }
+    }
+  },
+  "elapsed_s": 1397.21
+}

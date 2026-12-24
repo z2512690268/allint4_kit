@@ -1,0 +1,2372 @@
+{
+  "experiment": "SIGCOMM-Exp4 (Round-2): Packet-by-Packet 100G/512KiB ToR Simulator (De-Confounded F & p, Steel-Man Baselines, Paced vs Unpaced Q0)",
+  "packet_and_stripe_plan": {
+    "n_elems": 1048576,
+    "l2_wire_bytes_per_pkt": 1518,
+    "net_payload_bytes_per_pkt": 1440,
+    "bf16_pkts": 1457,
+    "bp_q0_src_pkts": 376,
+    "bp_q1_src_pkts": 365,
+    "bp_total_pkts": 741,
+    "bp_q0_wire_fraction_pct": 50.74,
+    "pet_q0": {
+      "stripes": 8,
+      "K": 47,
+      "N": 94,
+      "pkts": 752
+    },
+    "pet_q1": {
+      "stripes": 5,
+      "K": 73,
+      "N": 81,
+      "pkts": 405
+    },
+    "pet_total_pkts": 1157,
+    "pet_q0_wire_fraction_pct": 65.0,
+    "urs": {
+      "stripes": 12,
+      "K_list": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        59
+      ],
+      "N_list": [
+        97,
+        97,
+        97,
+        97,
+        97,
+        97,
+        97,
+        97,
+        97,
+        97,
+        97,
+        92
+      ],
+      "pkts": 1159
+    },
+    "exact_packetized_wire_ratio_pet_vs_urs": 0.9983
+  },
+  "ge_channel_formula": "Two-state stationary Markov chain: P(B->G)=1/L_burst, P(G->B)=p_link/(L_burst*(1-p_link)), drop_Bad=1, drop_Good=0",
+  "ge_stripe_sizing_N100_L8": [
+    {
+      "p_link": 0.05,
+      "L_burst": 8.0,
+      "K90_fail_uninterleaved_pct": 17.93,
+      "K90_fail_interleaved4_pct": 11.15,
+      "K64_fail_uninterleaved_pct": 0.8,
+      "K64_fail_interleaved4_pct": 0.0,
+      "K50_fail_uninterleaved_pct": 0.07,
+      "K50_fail_interleaved4_pct": 0.0
+    },
+    {
+      "p_link": 0.1,
+      "L_burst": 8.0,
+      "K90_fail_uninterleaved_pct": 36.43,
+      "K90_fail_interleaved4_pct": 41.85,
+      "K64_fail_uninterleaved_pct": 2.65,
+      "K64_fail_interleaved4_pct": 0.03,
+      "K50_fail_uninterleaved_pct": 0.35,
+      "K50_fail_interleaved4_pct": 0.0
+    },
+    {
+      "p_link": 0.2,
+      "L_burst": 8.0,
+      "K90_fail_uninterleaved_pct": 72.15,
+      "K90_fail_interleaved4_pct": 91.88,
+      "K64_fail_uninterleaved_pct": 11.53,
+      "K64_fail_interleaved4_pct": 2.08,
+      "K50_fail_uninterleaved_pct": 2.38,
+      "K50_fail_interleaved4_pct": 0.07
+    },
+    {
+      "p_link": 0.35,
+      "L_burst": 8.0,
+      "K90_fail_uninterleaved_pct": 96.65,
+      "K90_fail_interleaved4_pct": 99.95,
+      "K64_fail_uninterleaved_pct": 44.55,
+      "K64_fail_interleaved4_pct": 42.48,
+      "K50_fail_uninterleaved_pct": 13.83,
+      "K50_fail_interleaved4_pct": 2.62
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "SweepA_PureIncast_F4_p0",
+      "params": {
+        "F_incast": 4,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 734.9,
+          "fct_p99_us": 758.6,
+          "fct_p99_ci95_us": [
+            756.0,
+            758.8
+          ],
+          "goodput_gbps": 91.37,
+          "delivered_goodput_excl_failed_gbps": 91.37,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 734.9,
+          "fct_p99_us": 758.6,
+          "fct_p99_ci95_us": [
+            756.0,
+            758.8
+          ],
+          "goodput_gbps": 91.37,
+          "delivered_goodput_excl_failed_gbps": 91.37,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 761.1,
+          "fct_p99_us": 761.1,
+          "fct_p99_ci95_us": [
+            761.1,
+            761.1
+          ],
+          "goodput_gbps": 88.18,
+          "delivered_goodput_excl_failed_gbps": 88.18,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.2,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 775.2,
+          "fct_p99_us": 775.2,
+          "fct_p99_ci95_us": [
+            775.2,
+            775.2
+          ],
+          "goodput_gbps": 86.57,
+          "delivered_goodput_excl_failed_gbps": 86.57,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 435.7,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 152.1,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.63171,
+          "p99_nmse": 0.85567,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 67.347,
+          "measured_q1_drop_pct": 67.347,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 972.9,
+          "fct_p99_us": 973.9,
+          "fct_p99_ci95_us": [
+            973.9,
+            974.0
+          ],
+          "goodput_gbps": 68.97,
+          "delivered_goodput_excl_failed_gbps": 68.97,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 1.24,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 233.8,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 314.58,
+          "delivered_goodput_excl_failed_gbps": 78.65,
+          "mean_nmse": 0.51878,
+          "p99_nmse": 0.70365,
+          "flow_fail_pct": 75.0,
+          "flow_fail_ci95_upper_pct": 80.48,
+          "measured_q0_drop_pct": 51.462,
+          "measured_q1_drop_pct": 80.959,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 331.8,
+          "fct_p99_us": 338.5,
+          "fct_p99_ci95_us": [
+            338.3,
+            338.5
+          ],
+          "goodput_gbps": 200.72,
+          "delivered_goodput_excl_failed_gbps": 200.72,
+          "mean_nmse": 0.010456,
+          "p99_nmse": 0.011349,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 1.24,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 75.837,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 462.1,
+          "fct_p99_us": 463.6,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 158.27,
+          "delivered_goodput_excl_failed_gbps": 39.57,
+          "mean_nmse": 0.52472,
+          "p99_nmse": 0.71414,
+          "flow_fail_pct": 75.0,
+          "flow_fail_ci95_upper_pct": 80.48,
+          "measured_q0_drop_pct": 63.224,
+          "measured_q1_drop_pct": 80.37,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 723.8,
+          "fct_p99_us": 724.8,
+          "fct_p99_ci95_us": [
+            724.8,
+            724.9
+          ],
+          "goodput_gbps": 92.72,
+          "delivered_goodput_excl_failed_gbps": 92.72,
+          "mean_nmse": 0.010468,
+          "p99_nmse": 0.011387,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 1.24,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 77.6,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 415.5,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.1,
+            474.2
+          ],
+          "goodput_gbps": 161.44,
+          "delivered_goodput_excl_failed_gbps": 40.36,
+          "mean_nmse": 0.5262,
+          "p99_nmse": 0.71414,
+          "flow_fail_pct": 75.0,
+          "flow_fail_ci95_upper_pct": 80.48,
+          "measured_q0_drop_pct": 67.359,
+          "measured_q1_drop_pct": 67.359,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepA_PureIncast_F8_p0",
+      "params": {
+        "F_incast": 8,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 1449.8,
+          "fct_p99_us": 1494.7,
+          "fct_p99_ci95_us": [
+            1488.6,
+            1496.7
+          ],
+          "goodput_gbps": 92.64,
+          "delivered_goodput_excl_failed_gbps": 92.64,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 1449.8,
+          "fct_p99_us": 1494.7,
+          "fct_p99_ci95_us": [
+            1486.4,
+            1496.7
+          ],
+          "goodput_gbps": 92.64,
+          "delivered_goodput_excl_failed_gbps": 92.64,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 1553.7,
+          "fct_p99_us": 1553.7,
+          "fct_p99_ci95_us": [
+            1553.7,
+            1553.7
+          ],
+          "goodput_gbps": 86.38,
+          "delivered_goodput_excl_failed_gbps": 86.38,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 1610.4,
+          "fct_p99_us": 1610.4,
+          "fct_p99_ci95_us": [
+            1610.4,
+            1610.4
+          ],
+          "goodput_gbps": 83.35,
+          "delivered_goodput_excl_failed_gbps": 83.35,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.0
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 359.0,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.6,
+            494.6
+          ],
+          "goodput_gbps": 330.79,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.81559,
+          "p99_nmse": 0.94367,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 83.641,
+          "measured_q1_drop_pct": 83.641,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 1634.8,
+          "fct_p99_us": 1635.7,
+          "fct_p99_ci95_us": [
+            1635.6,
+            1635.8
+          ],
+          "goodput_gbps": 82.1,
+          "delivered_goodput_excl_failed_gbps": 82.1,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 160.9,
+          "fct_p99_us": 235.3,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 704.47,
+          "delivered_goodput_excl_failed_gbps": 88.06,
+          "mean_nmse": 0.75836,
+          "p99_nmse": 0.88727,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 75.621,
+          "measured_q1_drop_pct": 90.479,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 544.7,
+          "fct_p99_us": 545.6,
+          "fct_p99_ci95_us": [
+            545.5,
+            545.6
+          ],
+          "goodput_gbps": 246.43,
+          "delivered_goodput_excl_failed_gbps": 246.43,
+          "mean_nmse": 0.012159,
+          "p99_nmse": 0.01279,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 88.268,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 338.8,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 345.99,
+          "delivered_goodput_excl_failed_gbps": 43.25,
+          "mean_nmse": 0.76241,
+          "p99_nmse": 0.89252,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 81.565,
+          "measured_q1_drop_pct": 90.185,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 1152.7,
+          "fct_p99_us": 1153.7,
+          "fct_p99_ci95_us": [
+            1153.6,
+            1153.7
+          ],
+          "goodput_gbps": 116.44,
+          "delivered_goodput_excl_failed_gbps": 116.44,
+          "mean_nmse": 0.012169,
+          "p99_nmse": 0.01279,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 89.139,
+          "victim_rpc_p99_us": 25.7,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 338.9,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.3
+          ],
+          "goodput_gbps": 345.6,
+          "delivered_goodput_excl_failed_gbps": 43.2,
+          "mean_nmse": 0.76343,
+          "p99_nmse": 0.88989,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 83.638,
+          "measured_q1_drop_pct": 83.638,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepA_PureIncast_F16_p0",
+      "params": {
+        "F_incast": 16,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 2980.5,
+          "fct_p99_us": 3178.3,
+          "fct_p99_ci95_us": [
+            3111.2,
+            3209.3
+          ],
+          "goodput_gbps": 90.15,
+          "delivered_goodput_excl_failed_gbps": 90.15,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 301.8,
+          "victim_rpc_p99_slowdown_x": 12.07,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 288.6
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 2980.5,
+          "fct_p99_us": 3178.3,
+          "fct_p99_ci95_us": [
+            3108.0,
+            3209.3
+          ],
+          "goodput_gbps": 90.15,
+          "delivered_goodput_excl_failed_gbps": 90.15,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 288.6
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 3309.0,
+          "fct_p99_us": 3309.0,
+          "fct_p99_ci95_us": [
+            3309.0,
+            3309.0
+          ],
+          "goodput_gbps": 81.12,
+          "delivered_goodput_excl_failed_gbps": 81.12,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.0
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 9346.7,
+          "fct_p99_us": 9346.7,
+          "fct_p99_ci95_us": [
+            9346.7,
+            9346.7
+          ],
+          "goodput_gbps": 29.23,
+          "delivered_goodput_excl_failed_gbps": 29.23,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.8,
+          "victim_rpc_p99_slowdown_x": 1.03,
+          "retx_inflation_x": 1.797
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 355.1,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 699.97,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.90785,
+          "p99_nmse": 0.97982,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 91.814,
+          "measured_q1_drop_pct": 91.814,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 2958.4,
+          "fct_p99_us": 2959.5,
+          "fct_p99_ci95_us": [
+            2959.4,
+            2959.5
+          ],
+          "goodput_gbps": 90.74,
+          "delivered_goodput_excl_failed_gbps": 90.74,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.31,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 0.0,
+          "victim_rpc_p99_us": 25.9,
+          "victim_rpc_p99_slowdown_x": 1.04
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 157.1,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.2
+          ],
+          "goodput_gbps": 1533.06,
+          "delivered_goodput_excl_failed_gbps": 95.82,
+          "mean_nmse": 0.87894,
+          "p99_nmse": 0.9581,
+          "flow_fail_pct": 93.75,
+          "flow_fail_ci95_upper_pct": 95.28,
+          "measured_q0_drop_pct": 87.782,
+          "measured_q1_drop_pct": 95.24,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 971.0,
+          "fct_p99_us": 972.1,
+          "fct_p99_ci95_us": [
+            972.0,
+            972.2
+          ],
+          "goodput_gbps": 276.47,
+          "delivered_goodput_excl_failed_gbps": 276.47,
+          "mean_nmse": 0.013015,
+          "p99_nmse": 0.013428,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.31,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 94.52,
+          "victim_rpc_p99_us": 25.9,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 335.1,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 737.47,
+          "delivered_goodput_excl_failed_gbps": 46.09,
+          "mean_nmse": 0.88124,
+          "p99_nmse": 0.96072,
+          "flow_fail_pct": 93.75,
+          "flow_fail_ci95_upper_pct": 95.28,
+          "measured_q0_drop_pct": 90.768,
+          "measured_q1_drop_pct": 95.093,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 2008.4,
+          "fct_p99_us": 2009.5,
+          "fct_p99_ci95_us": [
+            2009.5,
+            2009.5
+          ],
+          "goodput_gbps": 133.66,
+          "delivered_goodput_excl_failed_gbps": 133.66,
+          "mean_nmse": 0.013019,
+          "p99_nmse": 0.013466,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.31,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 94.956,
+          "victim_rpc_p99_us": 25.7,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 335.0,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.2
+          ],
+          "goodput_gbps": 733.85,
+          "delivered_goodput_excl_failed_gbps": 45.87,
+          "mean_nmse": 0.88181,
+          "p99_nmse": 0.96072,
+          "flow_fail_pct": 93.75,
+          "flow_fail_ci95_upper_pct": 95.28,
+          "measured_q0_drop_pct": 91.812,
+          "measured_q1_drop_pct": 91.812,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepA_PureIncast_F32_p0",
+      "params": {
+        "F_incast": 32,
+        "p_link": 0.0,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 6028.2,
+          "fct_p99_us": 6416.1,
+          "fct_p99_ci95_us": [
+            6289.5,
+            6541.5
+          ],
+          "goodput_gbps": 88.86,
+          "delivered_goodput_excl_failed_gbps": 88.86,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 625.4,
+          "victim_rpc_p99_slowdown_x": 25.02,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 602.9
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 6028.2,
+          "fct_p99_us": 6416.1,
+          "fct_p99_ci95_us": [
+            6284.1,
+            6541.5
+          ],
+          "goodput_gbps": 88.86,
+          "delivered_goodput_excl_failed_gbps": 88.86,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 602.9
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 7748.9,
+          "fct_p99_us": 8098.9,
+          "fct_p99_ci95_us": [
+            7923.9,
+            8098.9
+          ],
+          "goodput_gbps": 69.07,
+          "delivered_goodput_excl_failed_gbps": 69.07,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 26.1,
+          "victim_rpc_p99_slowdown_x": 1.04,
+          "retx_inflation_x": 1.701
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 14216.0,
+          "fct_p99_us": 14216.0,
+          "fct_p99_ci95_us": [
+            14216.0,
+            14216.0
+          ],
+          "goodput_gbps": 37.77,
+          "delivered_goodput_excl_failed_gbps": 37.77,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 26.5,
+          "victim_rpc_p99_slowdown_x": 1.06,
+          "retx_inflation_x": 3.138
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 352.7,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.6,
+            494.6
+          ],
+          "goodput_gbps": 1459.8,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.95394,
+          "p99_nmse": 0.99602,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 95.904,
+          "measured_q1_drop_pct": 95.904,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 5606.3,
+          "fct_p99_us": 5608.2,
+          "fct_p99_ci95_us": [
+            5608.2,
+            5608.2
+          ],
+          "goodput_gbps": 95.76,
+          "delivered_goodput_excl_failed_gbps": 95.76,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.16,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 0.0,
+          "victim_rpc_p99_us": 27.1,
+          "victim_rpc_p99_slowdown_x": 1.08
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 154.7,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 3266.62,
+          "delivered_goodput_excl_failed_gbps": 102.08,
+          "mean_nmse": 0.93943,
+          "p99_nmse": 0.9922,
+          "flow_fail_pct": 96.88,
+          "flow_fail_ci95_upper_pct": 97.65,
+          "measured_q0_drop_pct": 93.883,
+          "measured_q1_drop_pct": 97.62,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 1828.9,
+          "fct_p99_us": 1830.8,
+          "fct_p99_ci95_us": [
+            1830.8,
+            1830.9
+          ],
+          "goodput_gbps": 293.55,
+          "delivered_goodput_excl_failed_gbps": 293.55,
+          "mean_nmse": 0.013394,
+          "p99_nmse": 0.013766,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.16,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 97.285,
+          "victim_rpc_p99_us": 27.3,
+          "victim_rpc_p99_slowdown_x": 1.09
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 332.5,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 1543.91,
+          "delivered_goodput_excl_failed_gbps": 48.25,
+          "mean_nmse": 0.94065,
+          "p99_nmse": 0.9922,
+          "flow_fail_pct": 96.88,
+          "flow_fail_ci95_upper_pct": 97.65,
+          "measured_q0_drop_pct": 95.379,
+          "measured_q1_drop_pct": 97.546,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 3725.9,
+          "fct_p99_us": 3727.8,
+          "fct_p99_ci95_us": [
+            3727.7,
+            3727.8
+          ],
+          "goodput_gbps": 144.09,
+          "delivered_goodput_excl_failed_gbps": 144.09,
+          "mean_nmse": 0.0134,
+          "p99_nmse": 0.013766,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.16,
+          "measured_q0_drop_pct": 0.0,
+          "measured_q1_drop_pct": 97.507,
+          "victim_rpc_p99_us": 27.1,
+          "victim_rpc_p99_slowdown_x": 1.09
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 332.6,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.2
+          ],
+          "goodput_gbps": 1542.4,
+          "delivered_goodput_excl_failed_gbps": 48.2,
+          "mean_nmse": 0.94095,
+          "p99_nmse": 0.9922,
+          "flow_fail_pct": 96.88,
+          "flow_fail_ci95_upper_pct": 97.65,
+          "measured_q0_drop_pct": 95.903,
+          "measured_q1_drop_pct": 95.903,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_PureBurst_F8_p1",
+      "params": {
+        "F_incast": 8,
+        "p_link": 0.01,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 1490.3,
+          "fct_p99_us": 1655.0,
+          "fct_p99_ci95_us": [
+            1585.8,
+            1668.2
+          ],
+          "goodput_gbps": 89.4,
+          "delivered_goodput_excl_failed_gbps": 89.4,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 1490.3,
+          "fct_p99_us": 1655.0,
+          "fct_p99_ci95_us": [
+            1591.3,
+            1668.2
+          ],
+          "goodput_gbps": 89.4,
+          "delivered_goodput_excl_failed_gbps": 89.4,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 1578.7,
+          "fct_p99_us": 1675.5,
+          "fct_p99_ci95_us": [
+            1603.7,
+            1778.7
+          ],
+          "goodput_gbps": 84.75,
+          "delivered_goodput_excl_failed_gbps": 84.75,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.01
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 1810.4,
+          "fct_p99_us": 2090.4,
+          "fct_p99_ci95_us": [
+            2090.4,
+            2090.4
+          ],
+          "goodput_gbps": 75.64,
+          "delivered_goodput_excl_failed_gbps": 75.64,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.009
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 359.0,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 330.12,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.81749,
+          "p99_nmse": 0.94474,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 83.79,
+          "measured_q1_drop_pct": 83.79,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 1634.8,
+          "fct_p99_us": 1635.7,
+          "fct_p99_ci95_us": [
+            1635.7,
+            1635.8
+          ],
+          "goodput_gbps": 82.1,
+          "delivered_goodput_excl_failed_gbps": 82.1,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 0.973,
+          "measured_q1_drop_pct": 0.973,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 161.0,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 701.64,
+          "delivered_goodput_excl_failed_gbps": 42.39,
+          "mean_nmse": 0.76107,
+          "p99_nmse": 0.88782,
+          "flow_fail_pct": 93.96,
+          "flow_fail_ci95_upper_pct": 96.09,
+          "measured_q0_drop_pct": 75.894,
+          "measured_q1_drop_pct": 90.557,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 544.6,
+          "fct_p99_us": 545.6,
+          "fct_p99_ci95_us": [
+            545.6,
+            545.6
+          ],
+          "goodput_gbps": 246.45,
+          "delivered_goodput_excl_failed_gbps": 5.13,
+          "mean_nmse": 0.022823,
+          "p99_nmse": 0.044154,
+          "flow_fail_pct": 97.92,
+          "flow_fail_ci95_upper_pct": 99.19,
+          "measured_q0_drop_pct": 1.078,
+          "measured_q1_drop_pct": 88.401,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 338.9,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 344.37,
+          "delivered_goodput_excl_failed_gbps": 43.05,
+          "mean_nmse": 0.76371,
+          "p99_nmse": 0.89569,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 81.719,
+          "measured_q1_drop_pct": 90.271,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 1152.6,
+          "fct_p99_us": 1153.6,
+          "fct_p99_ci95_us": [
+            1153.6,
+            1153.6
+          ],
+          "goodput_gbps": 116.45,
+          "delivered_goodput_excl_failed_gbps": 116.45,
+          "mean_nmse": 0.012183,
+          "p99_nmse": 0.012828,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 0.979,
+          "measured_q1_drop_pct": 89.244,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 338.9,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.2
+          ],
+          "goodput_gbps": 348.11,
+          "delivered_goodput_excl_failed_gbps": 43.51,
+          "mean_nmse": 0.76454,
+          "p99_nmse": 0.89252,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 83.787,
+          "measured_q1_drop_pct": 83.787,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_PureBurst_F8_p5",
+      "params": {
+        "F_incast": 8,
+        "p_link": 0.05,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 1776.6,
+          "fct_p99_us": 2126.7,
+          "fct_p99_ci95_us": [
+            1958.9,
+            2133.6
+          ],
+          "goodput_gbps": 74.99,
+          "delivered_goodput_excl_failed_gbps": 74.99,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 1776.6,
+          "fct_p99_us": 2126.7,
+          "fct_p99_ci95_us": [
+            1965.0,
+            2133.6
+          ],
+          "goodput_gbps": 74.99,
+          "delivered_goodput_excl_failed_gbps": 74.99,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 1603.7,
+          "fct_p99_us": 1778.7,
+          "fct_p99_ci95_us": [
+            1653.7,
+            1778.7
+          ],
+          "goodput_gbps": 82.74,
+          "delivered_goodput_excl_failed_gbps": 82.74,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.055
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 2090.4,
+          "fct_p99_us": 3256.2,
+          "fct_p99_ci95_us": [
+            2482.4,
+            3580.0
+          ],
+          "goodput_gbps": 59.47,
+          "delivered_goodput_excl_failed_gbps": 59.47,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.06
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 359.0,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.6,
+            494.6
+          ],
+          "goodput_gbps": 328.35,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.82473,
+          "p99_nmse": 0.94878,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 84.434,
+          "measured_q1_drop_pct": 84.434,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 1634.8,
+          "fct_p99_us": 1635.7,
+          "fct_p99_ci95_us": [
+            1635.7,
+            1635.8
+          ],
+          "goodput_gbps": 82.11,
+          "delivered_goodput_excl_failed_gbps": 82.11,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 5.083,
+          "measured_q1_drop_pct": 5.083,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 161.0,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 704.3,
+          "delivered_goodput_excl_failed_gbps": 1.47,
+          "mean_nmse": 0.77063,
+          "p99_nmse": 0.89569,
+          "flow_fail_pct": 99.79,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 76.851,
+          "measured_q1_drop_pct": 91.063,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 544.7,
+          "fct_p99_us": 545.6,
+          "fct_p99_ci95_us": [
+            545.6,
+            545.7
+          ],
+          "goodput_gbps": 246.48,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.066339,
+          "p99_nmse": 0.10315,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 5.476,
+          "measured_q1_drop_pct": 88.915,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 338.9,
+          "fct_p99_us": 463.6,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.6
+          ],
+          "goodput_gbps": 342.79,
+          "delivered_goodput_excl_failed_gbps": 42.85,
+          "mean_nmse": 0.76715,
+          "p99_nmse": 0.90411,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 82.444,
+          "measured_q1_drop_pct": 90.631,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 1152.7,
+          "fct_p99_us": 1153.6,
+          "fct_p99_ci95_us": [
+            1153.6,
+            1153.6
+          ],
+          "goodput_gbps": 116.46,
+          "delivered_goodput_excl_failed_gbps": 116.46,
+          "mean_nmse": 0.012249,
+          "p99_nmse": 0.012865,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 4.955,
+          "measured_q1_drop_pct": 89.694,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 338.9,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.3
+          ],
+          "goodput_gbps": 344.93,
+          "delivered_goodput_excl_failed_gbps": 43.12,
+          "mean_nmse": 0.76925,
+          "p99_nmse": 0.90039,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 84.491,
+          "measured_q1_drop_pct": 84.491,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_PureBurst_F8_p10",
+      "params": {
+        "F_incast": 8,
+        "p_link": 0.1,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 2142.3,
+          "fct_p99_us": 2459.2,
+          "fct_p99_ci95_us": [
+            2386.8,
+            2464.7
+          ],
+          "goodput_gbps": 62.7,
+          "delivered_goodput_excl_failed_gbps": 62.7,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 2142.3,
+          "fct_p99_us": 2459.2,
+          "fct_p99_ci95_us": [
+            2392.9,
+            2464.7
+          ],
+          "goodput_gbps": 62.7,
+          "delivered_goodput_excl_failed_gbps": 62.7,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 1653.7,
+          "fct_p99_us": 1828.7,
+          "fct_p99_ci95_us": [
+            1803.7,
+            1828.7
+          ],
+          "goodput_gbps": 80.77,
+          "delivered_goodput_excl_failed_gbps": 80.77,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.129
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 3031.2,
+          "fct_p99_us": 4128.8,
+          "fct_p99_ci95_us": [
+            3580.0,
+            4128.8
+          ],
+          "goodput_gbps": 46.82,
+          "delivered_goodput_excl_failed_gbps": 46.82,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.123
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 358.9,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.6,
+            494.6
+          ],
+          "goodput_gbps": 331.13,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.83357,
+          "p99_nmse": 0.95553,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 85.27,
+          "measured_q1_drop_pct": 85.27,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 1634.7,
+          "fct_p99_us": 1635.7,
+          "fct_p99_ci95_us": [
+            1635.6,
+            1635.7
+          ],
+          "goodput_gbps": 82.11,
+          "delivered_goodput_excl_failed_gbps": 82.11,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 10.078,
+          "measured_q1_drop_pct": 10.078,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 160.9,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 711.08,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.78241,
+          "p99_nmse": 0.90563,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 78.036,
+          "measured_q1_drop_pct": 91.406,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 544.6,
+          "fct_p99_us": 545.6,
+          "fct_p99_ci95_us": [
+            545.6,
+            545.6
+          ],
+          "goodput_gbps": 246.5,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.10927,
+          "p99_nmse": 0.14924,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 9.815,
+          "measured_q1_drop_pct": 89.437,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 338.8,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 346.75,
+          "delivered_goodput_excl_failed_gbps": 43.34,
+          "mean_nmse": 0.77522,
+          "p99_nmse": 0.91405,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 83.516,
+          "measured_q1_drop_pct": 91.035,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 1152.7,
+          "fct_p99_us": 1153.7,
+          "fct_p99_ci95_us": [
+            1153.6,
+            1153.7
+          ],
+          "goodput_gbps": 116.45,
+          "delivered_goodput_excl_failed_gbps": 116.45,
+          "mean_nmse": 0.012321,
+          "p99_nmse": 0.01294,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 9.992,
+          "measured_q1_drop_pct": 90.175,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 338.9,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.3
+          ],
+          "goodput_gbps": 346.7,
+          "delivered_goodput_excl_failed_gbps": 43.34,
+          "mean_nmse": 0.7729,
+          "p99_nmse": 0.90563,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 85.276,
+          "measured_q1_drop_pct": 85.276,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_PureBurst_F8_p20",
+      "params": {
+        "F_incast": 8,
+        "p_link": 0.2,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 2738.9,
+          "fct_p99_us": 3214.0,
+          "fct_p99_ci95_us": [
+            3127.5,
+            3251.2
+          ],
+          "goodput_gbps": 48.6,
+          "delivered_goodput_excl_failed_gbps": 48.6,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 2738.9,
+          "fct_p99_us": 3214.0,
+          "fct_p99_ci95_us": [
+            3130.5,
+            3251.2
+          ],
+          "goodput_gbps": 48.6,
+          "delivered_goodput_excl_failed_gbps": 48.6,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 1703.7,
+          "fct_p99_us": 2006.2,
+          "fct_p99_ci95_us": [
+            1878.7,
+            2153.7
+          ],
+          "goodput_gbps": 77.41,
+          "delivered_goodput_excl_failed_gbps": 77.41,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.29
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 4128.8,
+          "fct_p99_us": 6324.0,
+          "fct_p99_ci95_us": [
+            5767.1,
+            6324.0
+          ],
+          "goodput_gbps": 30.05,
+          "delivered_goodput_excl_failed_gbps": 30.05,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.307
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 358.8,
+          "fct_p99_us": 494.5,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 332.19,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.85197,
+          "p99_nmse": 0.96093,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 86.916,
+          "measured_q1_drop_pct": 86.916,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 1634.6,
+          "fct_p99_us": 1635.7,
+          "fct_p99_ci95_us": [
+            1635.7,
+            1635.7
+          ],
+          "goodput_gbps": 82.12,
+          "delivered_goodput_excl_failed_gbps": 82.12,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 19.869,
+          "measured_q1_drop_pct": 19.869,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 160.9,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 706.73,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.80747,
+          "p99_nmse": 0.91875,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 80.553,
+          "measured_q1_drop_pct": 92.413,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 544.4,
+          "fct_p99_us": 545.6,
+          "fct_p99_ci95_us": [
+            545.5,
+            545.6
+          ],
+          "goodput_gbps": 246.7,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.20699,
+          "p99_nmse": 0.27277,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 19.696,
+          "measured_q1_drop_pct": 90.554,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 338.8,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 344.67,
+          "delivered_goodput_excl_failed_gbps": 43.08,
+          "mean_nmse": 0.7856,
+          "p99_nmse": 0.92192,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 85.27,
+          "measured_q1_drop_pct": 92.113,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 1152.6,
+          "fct_p99_us": 1153.7,
+          "fct_p99_ci95_us": [
+            1153.6,
+            1153.7
+          ],
+          "goodput_gbps": 116.48,
+          "delivered_goodput_excl_failed_gbps": 116.48,
+          "mean_nmse": 0.012476,
+          "p99_nmse": 0.01309,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 20.014,
+          "measured_q1_drop_pct": 91.236,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 338.7,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.3
+          ],
+          "goodput_gbps": 350.13,
+          "delivered_goodput_excl_failed_gbps": 43.77,
+          "mean_nmse": 0.78678,
+          "p99_nmse": 0.9251,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 86.889,
+          "measured_q1_drop_pct": 86.889,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepB_PureBurst_F8_p35",
+      "params": {
+        "F_incast": 8,
+        "p_link": 0.35,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 3853.7,
+          "fct_p99_us": 4380.0,
+          "fct_p99_ci95_us": [
+            4311.8,
+            4386.4
+          ],
+          "goodput_gbps": 34.8,
+          "delivered_goodput_excl_failed_gbps": 34.8,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.1,
+          "victim_rpc_p99_slowdown_x": 1.0,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 3853.7,
+          "fct_p99_us": 4380.0,
+          "fct_p99_ci95_us": [
+            4312.2,
+            4386.4
+          ],
+          "goodput_gbps": 34.8,
+          "delivered_goodput_excl_failed_gbps": 34.8,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 0.0
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 1803.7,
+          "fct_p99_us": 1875.5,
+          "fct_p99_ci95_us": [
+            1803.7,
+            1978.7
+          ],
+          "goodput_gbps": 74.31,
+          "delivered_goodput_excl_failed_gbps": 74.31,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.4,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.821
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 7421.6,
+          "fct_p99_us": 7421.6,
+          "fct_p99_ci95_us": [
+            7421.6,
+            7421.6
+          ],
+          "goodput_gbps": 18.15,
+          "delivered_goodput_excl_failed_gbps": 18.15,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.5,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.947
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 358.8,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 333.77,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.88199,
+          "p99_nmse": 0.97038,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 89.444,
+          "measured_q1_drop_pct": 89.444,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 1634.4,
+          "fct_p99_us": 1635.7,
+          "fct_p99_ci95_us": [
+            1635.7,
+            1635.8
+          ],
+          "goodput_gbps": 82.14,
+          "delivered_goodput_excl_failed_gbps": 1.03,
+          "mean_nmse": 0.14697,
+          "p99_nmse": 0.30406,
+          "flow_fail_pct": 98.75,
+          "flow_fail_ci95_upper_pct": 99.74,
+          "measured_q0_drop_pct": 35.09,
+          "measured_q1_drop_pct": 35.09,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 160.8,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 715.73,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.84304,
+          "p99_nmse": 0.94498,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 84.132,
+          "measured_q1_drop_pct": 93.937,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 544.3,
+          "fct_p99_us": 545.6,
+          "fct_p99_ci95_us": [
+            545.6,
+            545.7
+          ],
+          "goodput_gbps": 246.67,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.3586,
+          "p99_nmse": 0.43565,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 35.031,
+          "measured_q1_drop_pct": 92.4,
+          "victim_rpc_p99_us": 25.7,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 338.8,
+          "fct_p99_us": 463.6,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 346.09,
+          "delivered_goodput_excl_failed_gbps": 43.26,
+          "mean_nmse": 0.80281,
+          "p99_nmse": 0.94498,
+          "flow_fail_pct": 87.5,
+          "flow_fail_ci95_upper_pct": 90.46,
+          "measured_q0_drop_pct": 87.924,
+          "measured_q1_drop_pct": 93.599,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 1152.4,
+          "fct_p99_us": 1153.6,
+          "fct_p99_ci95_us": [
+            1153.5,
+            1153.6
+          ],
+          "goodput_gbps": 116.5,
+          "delivered_goodput_excl_failed_gbps": 116.5,
+          "mean_nmse": 0.01273,
+          "p99_nmse": 0.013248,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.62,
+          "measured_q0_drop_pct": 34.954,
+          "measured_q1_drop_pct": 92.971,
+          "victim_rpc_p99_us": 25.7,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 338.7,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.2
+          ],
+          "goodput_gbps": 348.81,
+          "delivered_goodput_excl_failed_gbps": 39.24,
+          "mean_nmse": 0.80631,
+          "p99_nmse": 0.9476,
+          "flow_fail_pct": 88.75,
+          "flow_fail_ci95_upper_pct": 91.58,
+          "measured_q0_drop_pct": 89.465,
+          "measured_q1_drop_pct": 89.465,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepC_Combined_F16_p10",
+      "params": {
+        "F_incast": 16,
+        "p_link": 0.1,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 3680.4,
+          "fct_p99_us": 4074.2,
+          "fct_p99_ci95_us": [
+            3984.8,
+            4136.9
+          ],
+          "goodput_gbps": 72.42,
+          "delivered_goodput_excl_failed_gbps": 72.42,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 288.6,
+          "victim_rpc_p99_slowdown_x": 11.54,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 272.2
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 3680.4,
+          "fct_p99_us": 4074.2,
+          "fct_p99_ci95_us": [
+            3994.9,
+            4136.9
+          ],
+          "goodput_gbps": 72.42,
+          "delivered_goodput_excl_failed_gbps": 72.42,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 272.2
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 3384.0,
+          "fct_p99_us": 3584.0,
+          "fct_p99_ci95_us": [
+            3495.5,
+            3584.0
+          ],
+          "goodput_gbps": 78.9,
+          "delivered_goodput_excl_failed_gbps": 78.9,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.6,
+          "victim_rpc_p99_slowdown_x": 1.02,
+          "retx_inflation_x": 1.117
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 9346.7,
+          "fct_p99_us": 9346.7,
+          "fct_p99_ci95_us": [
+            9346.7,
+            9346.7
+          ],
+          "goodput_gbps": 28.72,
+          "delivered_goodput_excl_failed_gbps": 28.72,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.8,
+          "victim_rpc_p99_slowdown_x": 1.03,
+          "retx_inflation_x": 2.325
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 355.0,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 700.8,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.91726,
+          "p99_nmse": 0.98387,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 92.637,
+          "measured_q1_drop_pct": 92.637,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 2958.3,
+          "fct_p99_us": 2959.5,
+          "fct_p99_ci95_us": [
+            2959.5,
+            2959.5
+          ],
+          "goodput_gbps": 90.74,
+          "delivered_goodput_excl_failed_gbps": 90.74,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.31,
+          "measured_q0_drop_pct": 10.138,
+          "measured_q1_drop_pct": 10.138,
+          "victim_rpc_p99_us": 25.7,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 157.1,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 1541.55,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.89119,
+          "p99_nmse": 0.96334,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 89.012,
+          "measured_q1_drop_pct": 95.701,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 970.8,
+          "fct_p99_us": 972.1,
+          "fct_p99_ci95_us": [
+            972.0,
+            972.1
+          ],
+          "goodput_gbps": 276.57,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.11138,
+          "p99_nmse": 0.15235,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 9.958,
+          "measured_q1_drop_pct": 95.079,
+          "victim_rpc_p99_us": 25.8,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 335.0,
+          "fct_p99_us": 463.7,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 735.17,
+          "delivered_goodput_excl_failed_gbps": 45.95,
+          "mean_nmse": 0.88671,
+          "p99_nmse": 0.96597,
+          "flow_fail_pct": 93.75,
+          "flow_fail_ci95_upper_pct": 95.28,
+          "measured_q0_drop_pct": 91.693,
+          "measured_q1_drop_pct": 95.631,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 2008.2,
+          "fct_p99_us": 2009.5,
+          "fct_p99_ci95_us": [
+            2009.5,
+            2009.6
+          ],
+          "goodput_gbps": 133.69,
+          "delivered_goodput_excl_failed_gbps": 133.69,
+          "mean_nmse": 0.013095,
+          "p99_nmse": 0.013541,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.31,
+          "measured_q0_drop_pct": 10.178,
+          "measured_q1_drop_pct": 95.464,
+          "victim_rpc_p99_us": 25.8,
+          "victim_rpc_p99_slowdown_x": 1.03
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 334.9,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.3
+          ],
+          "goodput_gbps": 742.61,
+          "delivered_goodput_excl_failed_gbps": 46.41,
+          "mean_nmse": 0.88718,
+          "p99_nmse": 0.96597,
+          "flow_fail_pct": 93.75,
+          "flow_fail_ci95_upper_pct": 95.28,
+          "measured_q0_drop_pct": 92.581,
+          "measured_q1_drop_pct": 92.581,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    },
+    {
+      "label": "SweepC_Combined_F32_p10",
+      "params": {
+        "F_incast": 32,
+        "p_link": 0.1,
+        "L_burst": 8.0,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0,
+        "tor_buffer_KiB": 512,
+        "n_trials": 60
+      },
+      "schemes": {
+        "RoCEv2_PFC_SharedTC": {
+          "fct_p50_us": 6799.0,
+          "fct_p99_us": 7305.8,
+          "fct_p99_ci95_us": [
+            7175.2,
+            7326.8
+          ],
+          "goodput_gbps": 78.74,
+          "delivered_goodput_excl_failed_gbps": 78.74,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 713.0,
+          "victim_rpc_p99_slowdown_x": 28.52,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 665.9
+        },
+        "RoCEv2_PFC_IsolatedTC": {
+          "fct_p50_us": 6799.0,
+          "fct_p99_us": 7305.8,
+          "fct_p99_ci95_us": [
+            7179.7,
+            7326.8
+          ],
+          "goodput_gbps": 78.74,
+          "delivered_goodput_excl_failed_gbps": 78.74,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 25.3,
+          "victim_rpc_p99_slowdown_x": 1.01,
+          "retx_inflation_x": 1.0,
+          "pfc_pause_p99_us": 665.9
+        },
+        "IRN_SelectiveARQ": {
+          "fct_p50_us": 7748.9,
+          "fct_p99_us": 7748.9,
+          "fct_p99_ci95_us": [
+            7748.9,
+            7748.9
+          ],
+          "goodput_gbps": 69.28,
+          "delivered_goodput_excl_failed_gbps": 69.28,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 26.1,
+          "victim_rpc_p99_slowdown_x": 1.04,
+          "retx_inflation_x": 2.13
+        },
+        "DCTCP_SACK_RTO": {
+          "fct_p50_us": 14216.0,
+          "fct_p99_us": 14216.0,
+          "fct_p99_ci95_us": [
+            14216.0,
+            14216.0
+          ],
+          "goodput_gbps": 37.77,
+          "delivered_goodput_excl_failed_gbps": 37.77,
+          "mean_nmse": 0.0,
+          "p99_nmse": 0.0,
+          "flow_fail_pct": 0.0,
+          "victim_rpc_p99_us": 26.5,
+          "victim_rpc_p99_slowdown_x": 1.06,
+          "retx_inflation_x": 3.168
+        },
+        "UniformRS_Radix16_Unpaced_Part": {
+          "fct_p50_us": 352.5,
+          "fct_p99_us": 494.6,
+          "fct_p99_ci95_us": [
+            494.5,
+            494.6
+          ],
+          "goodput_gbps": 1458.69,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.95854,
+          "p99_nmse": 0.99602,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 96.317,
+          "measured_q1_drop_pct": 96.317,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "UniformRS_Radix16_Paced_Part": {
+          "fct_p50_us": 5606.2,
+          "fct_p99_us": 5608.2,
+          "fct_p99_ci95_us": [
+            5608.2,
+            5608.2
+          ],
+          "goodput_gbps": 95.77,
+          "delivered_goodput_excl_failed_gbps": 95.77,
+          "mean_nmse": 6.6e-05,
+          "p99_nmse": 6.6e-05,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.16,
+          "measured_q0_drop_pct": 10.066,
+          "measured_q1_drop_pct": 10.066,
+          "victim_rpc_p99_us": 27.0,
+          "victim_rpc_p99_slowdown_x": 1.08
+        },
+        "BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 154.4,
+          "fct_p99_us": 235.2,
+          "fct_p99_ci95_us": [
+            235.2,
+            235.3
+          ],
+          "goodput_gbps": 3282.87,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.94488,
+          "p99_nmse": 0.9922,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 94.43,
+          "measured_q1_drop_pct": 97.879,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "BPNet_DualQ_Paced": {
+          "fct_p50_us": 1828.7,
+          "fct_p99_us": 1830.8,
+          "fct_p99_ci95_us": [
+            1830.8,
+            1830.8
+          ],
+          "goodput_gbps": 293.61,
+          "delivered_goodput_excl_failed_gbps": 0.0,
+          "mean_nmse": 0.11519,
+          "p99_nmse": 0.152,
+          "flow_fail_pct": 100.0,
+          "flow_fail_ci95_upper_pct": 100.0,
+          "measured_q0_drop_pct": 10.314,
+          "measured_q1_drop_pct": 97.549,
+          "victim_rpc_p99_us": 27.3,
+          "victim_rpc_p99_slowdown_x": 1.09
+        },
+        "PET_BPNet_DualQ_Unpaced": {
+          "fct_p50_us": 332.3,
+          "fct_p99_us": 463.6,
+          "fct_p99_ci95_us": [
+            463.6,
+            463.7
+          ],
+          "goodput_gbps": 1542.41,
+          "delivered_goodput_excl_failed_gbps": 48.2,
+          "mean_nmse": 0.94365,
+          "p99_nmse": 0.99482,
+          "flow_fail_pct": 96.88,
+          "flow_fail_ci95_upper_pct": 97.65,
+          "measured_q0_drop_pct": 95.852,
+          "measured_q1_drop_pct": 97.784,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        },
+        "PET_BPNet_DualQ_Paced": {
+          "fct_p50_us": 3725.6,
+          "fct_p99_us": 3727.7,
+          "fct_p99_ci95_us": [
+            3727.7,
+            3727.8
+          ],
+          "goodput_gbps": 144.12,
+          "delivered_goodput_excl_failed_gbps": 144.12,
+          "mean_nmse": 0.013438,
+          "p99_nmse": 0.013766,
+          "flow_fail_pct": 0.0,
+          "flow_fail_ci95_upper_pct": 0.16,
+          "measured_q0_drop_pct": 9.996,
+          "measured_q1_drop_pct": 97.768,
+          "victim_rpc_p99_us": 27.2,
+          "victim_rpc_p99_slowdown_x": 1.09
+        },
+        "PET_BPNet_SharedQ_Abl": {
+          "fct_p50_us": 332.4,
+          "fct_p99_us": 474.2,
+          "fct_p99_ci95_us": [
+            474.2,
+            474.2
+          ],
+          "goodput_gbps": 1545.39,
+          "delivered_goodput_excl_failed_gbps": 48.29,
+          "mean_nmse": 0.94362,
+          "p99_nmse": 0.99482,
+          "flow_fail_pct": 96.88,
+          "flow_fail_ci95_upper_pct": 97.65,
+          "measured_q0_drop_pct": 96.296,
+          "measured_q1_drop_pct": 96.296,
+          "victim_rpc_p99_us": 225.0,
+          "victim_rpc_p99_slowdown_x": 9.0
+        }
+      }
+    }
+  ],
+  "elapsed_s": 54.65
+}

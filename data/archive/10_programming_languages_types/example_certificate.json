@@ -1,0 +1,371 @@
+{
+  "valid_certificate": {
+    "program_name": "Worked-MLP-Q32",
+    "mode": "WORST_CASE",
+    "status": "CERTIFIED",
+    "budget_env_exact": "1/50",
+    "budget_env_f64": 0.02,
+    "certified": true,
+    "end_to_end_env_err_exact": "67221428247/4325368381504",
+    "end_to_end_env_err_exact_f64": 0.015541203041676194,
+    "end_to_end_env_err_outward": 0.015541203041676228,
+    "end_to_end_abs_err_exact": "67221428247/67583880961",
+    "end_to_end_abs_err_exact_f64": 0.9946369946672764,
+    "end_to_end_abs_err_outward": 0.9946369946672783,
+    "slice_assignment": {
+      "x": 2,
+      "w1": 3,
+      "rq": 2,
+      "w2": 3
+    },
+    "total_int4_slice_macs": 393216,
+    "total_weight_bits": 786432,
+    "max_accumulator_bits": 45,
+    "all_outward_ge_exact": true,
+    "all_rep_invariants_ok": true,
+    "all_accumulators_int64_safe": true,
+    "all_q32_certified": true,
+    "diagnostics": [],
+    "certificate_sha256": "272bf833ff36756d1c008840de9f227c4f2891df5dd5d5f567ae7855d1e93a67",
+    "nodes": {
+      "x": {
+        "name": "x",
+        "op": "INPUT",
+        "type": {
+          "shape": [
+            1,
+            128
+          ],
+          "rep_state": "STORED",
+          "slices": 2,
+          "bits_per_elem": 8,
+          "encoding": "TC",
+          "scale_disc": "E5M3_DYADIC",
+          "exp_range": [
+            -1,
+            2
+          ],
+          "lsb_exp": -8,
+          "lsb_exp_max": -5,
+          "mag_bound_exact": "4",
+          "mag_bound_dn": 4.0,
+          "mag_bound_up": 4.0,
+          "abs_err_exact": "9/508",
+          "abs_err_exact_f64": 0.017716535433070866,
+          "abs_err_outward": 0.01771653543307088,
+          "env_err_exact_f64": 0.0044291338582677165,
+          "env_err_outward": 0.004429133858267721,
+          "acc_bits": 8,
+          "raw_acc_bits": 8,
+          "mantissa_bits": 4
+        },
+        "accumulator_cert": null,
+        "q32_cert": null,
+        "tau_star_lo": null,
+        "tau_star_hi": null,
+        "outward_sound": true
+      },
+      "w1": {
+        "name": "w1",
+        "op": "WEIGHT",
+        "type": {
+          "shape": [
+            256,
+            128
+          ],
+          "rep_state": "STORED",
+          "slices": 3,
+          "bits_per_elem": 12,
+          "encoding": "TC",
+          "scale_disc": "E5M3_DYADIC",
+          "exp_range": [
+            -5,
+            2
+          ],
+          "lsb_exp": -16,
+          "lsb_exp_max": -9,
+          "mag_bound_exact": "1/4",
+          "mag_bound_dn": 0.25,
+          "mag_bound_up": 0.25,
+          "abs_err_exact": "9/131008",
+          "abs_err_exact_f64": 6.86980947728383e-05,
+          "abs_err_outward": 6.869809477283835e-05,
+          "env_err_exact_f64": 0.0002747923790913532,
+          "env_err_outward": 0.00027479237909135346,
+          "acc_bits": 12,
+          "raw_acc_bits": 12,
+          "mantissa_bits": 4
+        },
+        "accumulator_cert": null,
+        "q32_cert": null,
+        "tau_star_lo": null,
+        "tau_star_hi": null,
+        "outward_sound": true
+      },
+      "h1": {
+        "name": "h1",
+        "op": "MATMUL",
+        "type": {
+          "shape": [
+            1,
+            256
+          ],
+          "rep_state": "ACCUM",
+          "slices": null,
+          "bits_per_elem": 44,
+          "encoding": "TC",
+          "scale_disc": "EXACT_DYADIC",
+          "exp_range": [
+            -6,
+            12
+          ],
+          "lsb_exp": -24,
+          "lsb_exp_max": -24,
+          "mag_bound_exact": "16",
+          "mag_bound_dn": 15.999999999999998,
+          "mag_bound_up": 16.000000000000004,
+          "abs_err_exact": "55215/519938",
+          "abs_err_exact_f64": 0.10619535406144578,
+          "abs_err_outward": 0.10619535406144592,
+          "env_err_exact_f64": 0.0066372096288403615,
+          "env_err_outward": 0.006637209628840372,
+          "acc_bits": 44,
+          "raw_acc_bits": 27,
+          "mantissa_bits": 0
+        },
+        "accumulator_cert": {
+          "k_dim": 128,
+          "slices_x": 2,
+          "slices_w": 3,
+          "encoding": "TC",
+          "max_product_monolithic": 262144,
+          "max_sum_monolithic": 33554432,
+          "min_width_monolithic": 27,
+          "closed_form_tc_width": 27,
+          "max_sum_nibble_order_env": 42154112,
+          "suff_width_nibble_order": 27,
+          "exact_sum_nibble_order": 34044032,
+          "exact_width_nibble_order": 27,
+          "max_diagonal_sum_env": 44160,
+          "suff_width_diagonal": 17,
+          "fits_int32_monolithic": true,
+          "fits_int64_monolithic": true,
+          "fits_int64_nibble_order": true,
+          "fits_int64_diagonal": true,
+          "tightness_witness_val": 33554432
+        },
+        "q32_cert": {
+          "delta": 8,
+          "min_exp_sum_required": -6,
+          "observed_min_exp_sum": -6,
+          "integrality_ok": true,
+          "l1_peak_sum": 7730941132800,
+          "int64_limit": 9223372036854775807,
+          "l1_no_overflow_ok": true,
+          "q32_payload_bits": 44,
+          "certified": true,
+          "headroom_bits": 20.18621880878296,
+          "diagnostics": []
+        },
+        "tau_star_lo": 0.014161602499151766,
+        "tau_star_hi": 0.014161602499151766,
+        "outward_sound": true
+      },
+      "a1": {
+        "name": "a1",
+        "op": "ACTIVATION",
+        "type": {
+          "shape": [
+            1,
+            256
+          ],
+          "rep_state": "ACCUM",
+          "slices": null,
+          "bits_per_elem": 44,
+          "encoding": "TC",
+          "scale_disc": "EXACT_DYADIC",
+          "exp_range": [
+            -6,
+            12
+          ],
+          "lsb_exp": -24,
+          "lsb_exp_max": -24,
+          "mag_bound_exact": "16",
+          "mag_bound_dn": 15.999999999999998,
+          "mag_bound_up": 16.000000000000004,
+          "abs_err_exact": "55215/519938",
+          "abs_err_exact_f64": 0.10619535406144578,
+          "abs_err_outward": 0.10619535406144594,
+          "env_err_exact_f64": 0.0066372096288403615,
+          "env_err_outward": 0.006637209628840373,
+          "acc_bits": 44,
+          "raw_acc_bits": 44,
+          "mantissa_bits": 0
+        },
+        "accumulator_cert": null,
+        "q32_cert": null,
+        "tau_star_lo": null,
+        "tau_star_hi": null,
+        "outward_sound": true
+      },
+      "rq": {
+        "name": "rq",
+        "op": "REQUANTIZE",
+        "type": {
+          "shape": [
+            1,
+            256
+          ],
+          "rep_state": "STORED",
+          "slices": 2,
+          "bits_per_elem": 8,
+          "encoding": "TC",
+          "scale_disc": "E5M3_DYADIC",
+          "exp_range": [
+            -1,
+            2
+          ],
+          "lsb_exp": -8,
+          "lsb_exp_max": -5,
+          "mag_bound_exact": "16",
+          "mag_bound_dn": 15.999999999999998,
+          "mag_bound_up": 16.000000000000004,
+          "abs_err_exact": "187564887/1056514016",
+          "abs_err_exact_f64": 0.17753184923199353,
+          "abs_err_outward": 0.1775318492319938,
+          "env_err_exact_f64": 0.011095740576999595,
+          "env_err_outward": 0.011095740576999616,
+          "acc_bits": 8,
+          "raw_acc_bits": 8,
+          "mantissa_bits": 4
+        },
+        "accumulator_cert": null,
+        "q32_cert": null,
+        "tau_star_lo": null,
+        "tau_star_hi": null,
+        "outward_sound": true
+      },
+      "w2": {
+        "name": "w2",
+        "op": "WEIGHT",
+        "type": {
+          "shape": [
+            128,
+            256
+          ],
+          "rep_state": "STORED",
+          "slices": 3,
+          "bits_per_elem": 12,
+          "encoding": "TC",
+          "scale_disc": "E5M3_DYADIC",
+          "exp_range": [
+            -5,
+            2
+          ],
+          "lsb_exp": -16,
+          "lsb_exp_max": -9,
+          "mag_bound_exact": "1/4",
+          "mag_bound_dn": 0.25,
+          "mag_bound_up": 0.25,
+          "abs_err_exact": "9/131008",
+          "abs_err_exact_f64": 6.86980947728383e-05,
+          "abs_err_outward": 6.869809477283835e-05,
+          "env_err_exact_f64": 0.0002747923790913532,
+          "env_err_outward": 0.00027479237909135346,
+          "acc_bits": 12,
+          "raw_acc_bits": 12,
+          "mantissa_bits": 4
+        },
+        "accumulator_cert": null,
+        "q32_cert": null,
+        "tau_star_lo": null,
+        "tau_star_hi": null,
+        "outward_sound": true
+      },
+      "y": {
+        "name": "y",
+        "op": "MATMUL",
+        "type": {
+          "shape": [
+            1,
+            128
+          ],
+          "rep_state": "ACCUM",
+          "slices": null,
+          "bits_per_elem": 45,
+          "encoding": "TC",
+          "scale_disc": "EXACT_DYADIC",
+          "exp_range": [
+            -6,
+            13
+          ],
+          "lsb_exp": -24,
+          "lsb_exp_max": -24,
+          "mag_bound_exact": "64",
+          "mag_bound_dn": 63.999999999999986,
+          "mag_bound_up": 64.00000000000003,
+          "abs_err_exact": "67221428247/67583880961",
+          "abs_err_exact_f64": 0.9946369946672764,
+          "abs_err_outward": 0.9946369946672783,
+          "env_err_exact_f64": 0.015541203041676194,
+          "env_err_outward": 0.015541203041676228,
+          "acc_bits": 45,
+          "raw_acc_bits": 28,
+          "mantissa_bits": 0
+        },
+        "accumulator_cert": {
+          "k_dim": 256,
+          "slices_x": 2,
+          "slices_w": 3,
+          "encoding": "TC",
+          "max_product_monolithic": 262144,
+          "max_sum_monolithic": 67108864,
+          "min_width_monolithic": 28,
+          "closed_form_tc_width": 28,
+          "max_sum_nibble_order_env": 84308224,
+          "suff_width_nibble_order": 28,
+          "exact_sum_nibble_order": 68088064,
+          "exact_width_nibble_order": 28,
+          "max_diagonal_sum_env": 88320,
+          "suff_width_diagonal": 18,
+          "fits_int32_monolithic": true,
+          "fits_int64_monolithic": true,
+          "fits_int64_nibble_order": true,
+          "fits_int64_diagonal": true,
+          "tightness_witness_val": 67108864
+        },
+        "q32_cert": {
+          "delta": 8,
+          "min_exp_sum_required": -6,
+          "observed_min_exp_sum": -6,
+          "integrality_ok": true,
+          "l1_peak_sum": 15461882265600,
+          "int64_limit": 9223372036854775807,
+          "l1_no_overflow_ok": true,
+          "q32_payload_bits": 45,
+          "certified": true,
+          "headroom_bits": 19.18621880878296,
+          "diagnostics": []
+        },
+        "tau_star_lo": 0.015139389885573574,
+        "tau_star_hi": 0.015139389885573574,
+        "outward_sound": true
+      }
+    }
+  },
+  "outward_ulp_gap_f64": 20,
+  "concrete_w2_1_5000_abs_err": 0.2556013671875,
+  "concrete_w2_1_5000_bound": 0.9946369946672764,
+  "verify_valid": [
+    true,
+    "CERTIFICATE_VERIFIED"
+  ],
+  "verify_tampered": [
+    false,
+    "Semantic certification mismatch: recomputed=False, claimed=True (('End-to-end envelope-normalized error 6.647295e-01 exceeds budget 2.000000e-02',))"
+  ],
+  "verify_semantic_forgery": [
+    false,
+    "Semantic certification mismatch: recomputed=False, claimed=True (('End-to-end envelope-normalized error 1.554120e-02 exceeds budget 1.000000e-03',))"
+  ]
+}

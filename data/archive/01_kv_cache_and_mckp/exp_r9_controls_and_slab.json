@@ -1,0 +1,211 @@
+{
+  "experiment": "ICML-R9 Allocator Timing + Weight Baselines + FP64 Lossless-Value Control + Real GPU Packed-Slab Memory",
+  "elapsed_s": 579.63,
+  "mckp_allocator_timing": [
+    {
+      "M": 16,
+      "E_max_int": 96,
+      "hull_median_ms": 0.0223,
+      "hull_p95_ms": 0.0324,
+      "exact_dp_median_ms": 0.102
+    },
+    {
+      "M": 32,
+      "E_max_int": 192,
+      "hull_median_ms": 0.0231,
+      "hull_p95_ms": 0.0333,
+      "exact_dp_median_ms": 0.223
+    },
+    {
+      "M": 64,
+      "E_max_int": 384,
+      "hull_median_ms": 0.0256,
+      "hull_p95_ms": 0.0352,
+      "exact_dp_median_ms": 0.45
+    },
+    {
+      "M": 128,
+      "E_max_int": 768,
+      "hull_median_ms": 0.0297,
+      "hull_p95_ms": 0.0394,
+      "exact_dp_median_ms": 1.061
+    },
+    {
+      "M": 256,
+      "E_max_int": 1536,
+      "hull_median_ms": 0.0405,
+      "hull_p95_ms": 0.0514,
+      "exact_dp_median_ms": 2.671
+    },
+    {
+      "M": 2048,
+      "E_max_int": 12288,
+      "hull_median_ms": 0.427,
+      "hull_p95_ms": 0.4551,
+      "exact_dp_median_ms": null
+    },
+    {
+      "M": 4096,
+      "E_max_int": 24576,
+      "hull_median_ms": 1.1429,
+      "hull_p95_ms": 1.1814,
+      "exact_dp_median_ms": null
+    },
+    {
+      "M": 9728,
+      "E_max_int": 58368,
+      "hull_median_ms": 2.8975,
+      "hull_p95_ms": 3.005,
+      "exact_dp_median_ms": null
+    },
+    {
+      "M": 14336,
+      "E_max_int": 86016,
+      "hull_median_ms": 3.8479,
+      "hull_p95_ms": 4.0433,
+      "exact_dp_median_ms": null
+    }
+  ],
+  "physical_packed_slab_gpu": {
+    "shape": "32L x 2(KV) x H_kv=8 x L=8192 x D=128",
+    "bf16_allocated_mib": 1024.0,
+    "packed_s4_allocated_mib": 1058.0,
+    "packed_s4_peak_mib": 1058.0,
+    "packed_s1_allocated_mib": 318.0,
+    "physical_reduction_vs_bf16": 3.22,
+    "physical_reduction_s4_to_s1": 3.327,
+    "demote_32L_total_ms": 43.342,
+    "decode_1L_bf16_median_ms": 0.3235,
+    "decode_1L_eager_s1_unpack_median_ms": 0.732,
+    "decode_ratio_eager_unpack_vs_bf16": 2.263
+  },
+  "qwen3_4b_base": {
+    "model": "Qwen3-4B-Instruct-2507",
+    "weight_baselines": {
+      "bf16": {
+        "ppl": 4.0835,
+        "ppl_seq_std": 0.9172,
+        "kl": 0.0,
+        "kl_seq_std": 0.0
+      },
+      "uniform_int4_row": {
+        "ppl": 4.5066,
+        "ppl_seq_std": 0.9512,
+        "kl": 0.12648,
+        "kl_seq_std": 0.02548
+      },
+      "mag_prune50_int4_row": {
+        "ppl": 4849806.0451,
+        "ppl_seq_std": 5551008.9516,
+        "kl": 14.53957,
+        "kl_seq_std": 1.05596
+      },
+      "uniform_int2_row": {
+        "ppl": 4496.2695,
+        "ppl_seq_std": 13290.0519,
+        "kl": 7.39975,
+        "kl_seq_std": 1.13615
+      }
+    },
+    "fp64_lossless_v_control": {
+      "L512": {
+        "bf16_ppl": 8.6189,
+        "fp64_lossless_v_ppl": 8.6211,
+        "fp64_exec_kl_mean": 0.000878,
+        "fp64_exec_kl_std": 9.4e-05
+      },
+      "L2048": {
+        "bf16_ppl": 7.2362,
+        "fp64_lossless_v_ppl": 7.2385,
+        "fp64_exec_kl_mean": 0.000868,
+        "fp64_exec_kl_std": 3.5e-05
+      }
+    }
+  },
+  "qwen3_4b_inst": {
+    "model": "Qwen3-4B-Instruct-2507",
+    "weight_baselines": {
+      "bf16": {
+        "ppl": 4.0835,
+        "ppl_seq_std": 0.9172,
+        "kl": 0.0,
+        "kl_seq_std": 0.0
+      },
+      "uniform_int4_row": {
+        "ppl": 4.5066,
+        "ppl_seq_std": 0.9512,
+        "kl": 0.12648,
+        "kl_seq_std": 0.02548
+      },
+      "mag_prune50_int4_row": {
+        "ppl": 4849806.0451,
+        "ppl_seq_std": 5551008.9516,
+        "kl": 14.53957,
+        "kl_seq_std": 1.05596
+      },
+      "uniform_int2_row": {
+        "ppl": 4496.2695,
+        "ppl_seq_std": 13290.0519,
+        "kl": 7.39975,
+        "kl_seq_std": 1.13615
+      }
+    },
+    "fp64_lossless_v_control": {
+      "L512": {
+        "bf16_ppl": 8.6189,
+        "fp64_lossless_v_ppl": 8.6211,
+        "fp64_exec_kl_mean": 0.000878,
+        "fp64_exec_kl_std": 9.4e-05
+      },
+      "L2048": {
+        "bf16_ppl": 7.2362,
+        "fp64_lossless_v_ppl": 7.2385,
+        "fp64_exec_kl_mean": 0.000868,
+        "fp64_exec_kl_std": 3.5e-05
+      }
+    }
+  },
+  "llama31_8b_inst": {
+    "model": "Llama-3.1-8B-Instruct",
+    "weight_baselines": {
+      "bf16": {
+        "ppl": 4.3444,
+        "ppl_seq_std": 0.7976,
+        "kl": 0.0,
+        "kl_seq_std": 0.0
+      },
+      "uniform_int4_row": {
+        "ppl": 5.3762,
+        "ppl_seq_std": 1.0546,
+        "kl": 0.31572,
+        "kl_seq_std": 0.04178
+      },
+      "mag_prune50_int4_row": {
+        "ppl": 975454.805,
+        "ppl_seq_std": 2292927.059,
+        "kl": 12.48361,
+        "kl_seq_std": 1.22796
+      },
+      "uniform_int2_row": {
+        "ppl": 131918.1717,
+        "ppl_seq_std": 215479.0398,
+        "kl": 10.49539,
+        "kl_seq_std": 0.89981
+      }
+    },
+    "fp64_lossless_v_control": {
+      "L512": {
+        "bf16_ppl": 7.7512,
+        "fp64_lossless_v_ppl": 7.7546,
+        "fp64_exec_kl_mean": 0.000723,
+        "fp64_exec_kl_std": 5.2e-05
+      },
+      "L2048": {
+        "bf16_ppl": 6.5673,
+        "fp64_lossless_v_ppl": 6.5602,
+        "fp64_exec_kl_mean": 0.000691,
+        "fp64_exec_kl_std": 1.4e-05
+      }
+    }
+  }
+}

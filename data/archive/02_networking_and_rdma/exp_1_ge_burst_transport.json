@@ -1,0 +1,1005 @@
+{
+  "experiment": "SIGCOMM-Exp1: Theorem U6-Burst Correlated Erasure + Fat-Tree Incast Microburst Equal-Wire-Byte Benchmark",
+  "device": "NVIDIA H20",
+  "wire_format_and_equal_byte_accounting": {
+    "block_size_elems": 128,
+    "dual_queue_wire_header_bytes": 16,
+    "header_fields": [
+      "flow_id: uint32 (4B)",
+      "tensor_id: uint32 (4B)",
+      "stripe_seq: uint32 (4B)",
+      "plane_id: uint8 (1B; 0=Q0_MSB_DSCP_EF, 1..S=Q1_Elastic_BE)",
+      "mds_k: uint8 (1B)",
+      "mds_n: uint8 (1B)",
+      "flags_dscp_scale: uint8 (1B; bit0=carries_fp16_scales, bit1=fountain_topup)"
+    ],
+    "queue_isolation": {
+      "Q0_control_and_plane0": "DSCP EF (46) strict-priority / ECN-marked lossless queue; carries BP-Net header + FP16 group scales + Plane 0 (K0=50/100 MDS)",
+      "Q1_elastic_low_planes": "DSCP BE (0) zero-retransmit droppable queue; carries Plane 1..S (uncoded in BP-Net Dual-Queue or K1=90/100 in PET-BP-Net)"
+    },
+    "bits_per_elem_exact_accounting": {
+      "RoCEv2_PFC_BF16": 16.0,
+      "DCTCP_ARQ_BF16": 16.0,
+      "UDP_Uniform_RS_INT8_EqWire": 12.6953,
+      "UDP_Uniform_RS_BF16_25pctParity": 20.0,
+      "BPNet_DualQueue_Uncoded": 8.125,
+      "PET_BPNet_CauchyMDS": 12.6944,
+      "PET_BPNet_saving_vs_BF16_pct": 20.66
+    },
+    "framing_inflation_1500B_mtu": {
+      "RoCEv2_58B_hdr": 1.0402,
+      "BPNet_UDP_58B_hdr": 1.0402
+    },
+    "framing_inflation_4096B_roce_mtu": {
+      "RoCEv2_58B_hdr": 1.0144,
+      "BPNet_UDP_58B_hdr": 1.0144
+    }
+  },
+  "theorem_u6_burst_verification": {
+    "tensor_source": "Qwen3-4B::model.layers.0.mlp.gate_proj.weight",
+    "S_planes": 4,
+    "plane_energies_actual": [
+      9.957,
+      2.3024,
+      0.01066,
+      3.919e-05
+    ],
+    "bound_violations_count": 0,
+    "correlated_ge_burst_checks": [
+      {
+        "p_avg": 0.01,
+        "L_burst": 1.0,
+        "erasure_corr_p0_p1": -0.0092,
+        "exact_Tr_Sigma_G": 0.1052635,
+        "mc_vector_mse": 0.05762313,
+        "u6_burst_upper_bound": 0.2011725,
+        "tightness_ratio": 0.5232,
+        "iid_orth_naive_est": 0.1052605,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.05,
+        "L_burst": 1.0,
+        "erasure_corr_p0_p1": 0.0121,
+        "exact_Tr_Sigma_G": 0.6155454,
+        "mc_vector_mse": 0.5745102,
+        "u6_burst_upper_bound": 1.183228,
+        "tightness_ratio": 0.5202,
+        "iid_orth_naive_est": 0.6277796,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.1,
+        "L_burst": 1.0,
+        "erasure_corr_p0_p1": 0.0016,
+        "exact_Tr_Sigma_G": 1.182669,
+        "mc_vector_mse": 1.196405,
+        "u6_burst_upper_bound": 2.262675,
+        "tightness_ratio": 0.5227,
+        "iid_orth_naive_est": 1.218178,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.2,
+        "L_burst": 1.0,
+        "erasure_corr_p0_p1": 0.0039,
+        "exact_Tr_Sigma_G": 2.345841,
+        "mc_vector_mse": 2.345788,
+        "u6_burst_upper_bound": 4.670702,
+        "tightness_ratio": 0.5022,
+        "iid_orth_naive_est": 2.500693,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.01,
+        "L_burst": 4.0,
+        "erasure_corr_p0_p1": 0.7189,
+        "exact_Tr_Sigma_G": 0.08536742,
+        "mc_vector_mse": 0.07172719,
+        "u6_burst_upper_bound": 0.1930819,
+        "tightness_ratio": 0.4421,
+        "iid_orth_naive_est": 0.1066778,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.05,
+        "L_burst": 4.0,
+        "erasure_corr_p0_p1": 0.7408,
+        "exact_Tr_Sigma_G": 0.5047396,
+        "mc_vector_mse": 0.489464,
+        "u6_burst_upper_bound": 1.206089,
+        "tightness_ratio": 0.4185,
+        "iid_orth_naive_est": 0.6488471,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.1,
+        "L_burst": 4.0,
+        "erasure_corr_p0_p1": 0.7207,
+        "exact_Tr_Sigma_G": 0.9561928,
+        "mc_vector_mse": 0.9300797,
+        "u6_burst_upper_bound": 2.309374,
+        "tightness_ratio": 0.414,
+        "iid_orth_naive_est": 1.232473,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.2,
+        "L_burst": 4.0,
+        "erasure_corr_p0_p1": 0.6719,
+        "exact_Tr_Sigma_G": 1.9336,
+        "mc_vector_mse": 1.87526,
+        "u6_burst_upper_bound": 4.630724,
+        "tightness_ratio": 0.4176,
+        "iid_orth_naive_est": 2.477082,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.01,
+        "L_burst": 8.0,
+        "erasure_corr_p0_p1": 0.8079,
+        "exact_Tr_Sigma_G": 0.09556243,
+        "mc_vector_mse": 0.09238027,
+        "u6_burst_upper_bound": 0.2334885,
+        "tightness_ratio": 0.4093,
+        "iid_orth_naive_est": 0.1254797,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.05,
+        "L_burst": 8.0,
+        "erasure_corr_p0_p1": 0.871,
+        "exact_Tr_Sigma_G": 0.4772866,
+        "mc_vector_mse": 0.5085051,
+        "u6_burst_upper_bound": 1.196266,
+        "tightness_ratio": 0.399,
+        "iid_orth_naive_est": 0.6434131,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.1,
+        "L_burst": 8.0,
+        "erasure_corr_p0_p1": 0.8574,
+        "exact_Tr_Sigma_G": 0.9187943,
+        "mc_vector_mse": 0.9971678,
+        "u6_burst_upper_bound": 2.300677,
+        "tightness_ratio": 0.3994,
+        "iid_orth_naive_est": 1.236401,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.2,
+        "L_burst": 8.0,
+        "erasure_corr_p0_p1": 0.8464,
+        "exact_Tr_Sigma_G": 1.802679,
+        "mc_vector_mse": 1.684634,
+        "u6_burst_upper_bound": 4.55531,
+        "tightness_ratio": 0.3957,
+        "iid_orth_naive_est": 2.438781,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.01,
+        "L_burst": 16.0,
+        "erasure_corr_p0_p1": 0.9439,
+        "exact_Tr_Sigma_G": 0.07955369,
+        "mc_vector_mse": 0.1059926,
+        "u6_burst_upper_bound": 0.2062302,
+        "tightness_ratio": 0.3858,
+        "iid_orth_naive_est": 0.1104392,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.05,
+        "L_burst": 16.0,
+        "erasure_corr_p0_p1": 0.9319,
+        "exact_Tr_Sigma_G": 0.3846718,
+        "mc_vector_mse": 0.4354574,
+        "u6_burst_upper_bound": 0.989586,
+        "tightness_ratio": 0.3887,
+        "iid_orth_naive_est": 0.5313589,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.1,
+        "L_burst": 16.0,
+        "erasure_corr_p0_p1": 0.9259,
+        "exact_Tr_Sigma_G": 0.8666676,
+        "mc_vector_mse": 0.8463641,
+        "u6_burst_upper_bound": 2.239401,
+        "tightness_ratio": 0.387,
+        "iid_orth_naive_est": 1.199494,
+        "bound_satisfied": true
+      },
+      {
+        "p_avg": 0.2,
+        "L_burst": 16.0,
+        "erasure_corr_p0_p1": 0.9174,
+        "exact_Tr_Sigma_G": 1.850994,
+        "mc_vector_mse": 1.878057,
+        "u6_burst_upper_bound": 4.764966,
+        "tightness_ratio": 0.3885,
+        "iid_orth_naive_est": 2.558108,
+        "bound_satisfied": true
+      }
+    ],
+    "waterfilling_comparison": [
+      {
+        "profile": "real_llm_tensor_planes",
+        "plane_energies": [
+          9.957,
+          2.3024,
+          0.01066,
+          3.919e-05
+        ],
+        "r_uniform": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "r_surrogate_u6_2": [
+          3.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "r_energy_aware_u6_burst": [
+          2.2641,
+          1.7359,
+          0.0,
+          0.0
+        ],
+        "mse_uniform": 0.07668831,
+        "mse_surrogate_u6_2": 0.01570304,
+        "mse_energy_aware_u6_burst": 0.004810588,
+        "gain_exact_vs_uniform_x": 15.942,
+        "gain_exact_vs_surrogate_x": 3.264
+      },
+      {
+        "profile": "outlier_heavy_activation_10x_p0",
+        "plane_energies": [
+          99.57,
+          2.3024,
+          0.01066,
+          3.919e-05
+        ],
+        "r_uniform": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "r_surrogate_u6_2": [
+          3.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "r_energy_aware_u6_burst": [
+          2.6793,
+          1.3207,
+          0.0,
+          0.0
+        ],
+        "mse_uniform": 0.6367713,
+        "mse_surrogate_u6_2": 0.01789086,
+        "mse_energy_aware_u6_burst": 0.01289888,
+        "gain_exact_vs_uniform_x": 49.366,
+        "gain_exact_vs_surrogate_x": 1.387
+      },
+      {
+        "profile": "heavy_residual_p1_4x",
+        "plane_energies": [
+          9.957,
+          9.2096,
+          0.042641,
+          3.919e-05
+        ],
+        "r_uniform": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "r_surrogate_u6_2": [
+          3.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "r_energy_aware_u6_burst": [
+          1.9983,
+          1.9702,
+          0.0315,
+          0.0
+        ],
+        "mse_uniform": 0.1200582,
+        "mse_surrogate_u6_2": 0.06207112,
+        "mse_energy_aware_u6_burst": 0.01172664,
+        "gain_exact_vs_uniform_x": 10.238,
+        "gain_exact_vs_surrogate_x": 5.293
+      }
+    ]
+  },
+  "gpu_codec_microbenchmark": {
+    "262144": {
+      "n_elements": 262144,
+      "pack_med_us": 164.5,
+      "pack_p99_us": 203.1,
+      "unpack_med_us": 189.0,
+      "unpack_p99_us": 226.5,
+      "wide_i64_4rank_sum_med_us": 37.2,
+      "mds_sys_encode_med_us": 4940.3,
+      "mds_sys_decode_10pct_loss_med_us": 4179.6,
+      "mds_decode_bit_errors": 0,
+      "bpnet_dualqueue_total_codec_us": 390.7,
+      "pet_bpnet_total_codec_10pct_us": 9473.4,
+      "wire_100gbps_bf16_us": 41.9,
+      "wire_100gbps_bpnet_dq_us": 21.3,
+      "wire_100gbps_pet_mds_us": 33.3,
+      "bpnet_dq_net_e2e_speedup_100g_x": 0.102
+    },
+    "1048576": {
+      "n_elements": 1048576,
+      "pack_med_us": 163.3,
+      "pack_p99_us": 180.7,
+      "unpack_med_us": 117.3,
+      "unpack_p99_us": 152.7,
+      "wide_i64_4rank_sum_med_us": 29.1,
+      "mds_sys_encode_med_us": 4498.4,
+      "mds_sys_decode_10pct_loss_med_us": 4363.3,
+      "mds_decode_bit_errors": 0,
+      "bpnet_dualqueue_total_codec_us": 309.7,
+      "pet_bpnet_total_codec_10pct_us": 9142.3,
+      "wire_100gbps_bf16_us": 167.8,
+      "wire_100gbps_bpnet_dq_us": 85.2,
+      "wire_100gbps_pet_mds_us": 133.1,
+      "bpnet_dq_net_e2e_speedup_100g_x": 0.425
+    },
+    "4194304": {
+      "n_elements": 4194304,
+      "pack_med_us": 184.3,
+      "pack_p99_us": 479.0,
+      "unpack_med_us": 131.9,
+      "unpack_p99_us": 155.9,
+      "wide_i64_4rank_sum_med_us": 95.0,
+      "mds_sys_encode_med_us": 10531.7,
+      "mds_sys_decode_10pct_loss_med_us": 10267.3,
+      "mds_decode_bit_errors": 0,
+      "bpnet_dualqueue_total_codec_us": 411.2,
+      "pet_bpnet_total_codec_10pct_us": 21115.2,
+      "wire_100gbps_bf16_us": 671.1,
+      "wire_100gbps_bpnet_dq_us": 340.8,
+      "wire_100gbps_pet_mds_us": 532.4,
+      "bpnet_dq_net_e2e_speedup_100g_x": 0.892
+    }
+  },
+  "fattree_incast_microburst_sweep": [
+    {
+      "scenario": {
+        "incast_fan_in_F": 4,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.01,
+        "ge_burst_len": 1.0,
+        "effective_burst_drop_p": 0.01,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 204.0,
+        "fct_p99_us": 217.0,
+        "fct_p999_us": 217.1,
+        "effective_goodput_gbps": 82.23,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "pfc_pause_p99_us": 0.0
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 235.2,
+        "fct_p99_us": 535.2,
+        "fct_p999_us": 535.2,
+        "effective_goodput_gbps": 68.4,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.01,
+        "victim_rpc_p99_us": 25.4,
+        "victim_rpc_p99_slowdown_x": 1.01
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 11059.1,
+        "fct_p99_us": 11063.6,
+        "fct_p999_us": 11063.7,
+        "effective_goodput_gbps": 1.52,
+        "mean_tensor_nmse": 2e-05,
+        "p99_tensor_nmse": 2e-05,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 505.0,
+        "fct_p99_us": 508.0,
+        "fct_p999_us": 508.0,
+        "effective_goodput_gbps": 33.22,
+        "mean_tensor_nmse": 9.6115e-05,
+        "p99_tensor_nmse": 0.000254,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 9637.8,
+        "fct_p99_us": 9642.5,
+        "fct_p999_us": 9642.7,
+        "effective_goodput_gbps": 1.74,
+        "mean_tensor_nmse": 2e-05,
+        "p99_tensor_nmse": 2e-05,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 100.0
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 8,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.05,
+        "ge_burst_len": 4.0,
+        "effective_burst_drop_p": 0.05,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 390.6,
+        "fct_p99_us": 459.3,
+        "fct_p999_us": 479.8,
+        "effective_goodput_gbps": 85.4,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 97.7,
+        "victim_rpc_p99_slowdown_x": 3.91,
+        "pfc_pause_p99_us": 63.5
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 916.4,
+        "fct_p99_us": 1366.4,
+        "fct_p999_us": 2041.4,
+        "effective_goodput_gbps": 39.97,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.054,
+        "victim_rpc_p99_us": 25.6,
+        "victim_rpc_p99_slowdown_x": 1.02
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 11198.2,
+        "fct_p99_us": 11207.7,
+        "fct_p999_us": 11207.9,
+        "effective_goodput_gbps": 3.0,
+        "mean_tensor_nmse": 2e-05,
+        "p99_tensor_nmse": 2e-05,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 594.7,
+        "fct_p99_us": 600.3,
+        "fct_p999_us": 600.4,
+        "effective_goodput_gbps": 56.44,
+        "mean_tensor_nmse": 0.00040655,
+        "p99_tensor_nmse": 0.001151,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 9777.6,
+        "fct_p99_us": 9786.7,
+        "fct_p999_us": 9786.9,
+        "effective_goodput_gbps": 3.43,
+        "mean_tensor_nmse": 0.0005855,
+        "p99_tensor_nmse": 0.00392,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 73.33
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 8,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.05,
+        "ge_burst_len": 8.0,
+        "effective_burst_drop_p": 0.05,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 387.9,
+        "fct_p99_us": 463.7,
+        "fct_p999_us": 511.5,
+        "effective_goodput_gbps": 85.73,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 93.4,
+        "victim_rpc_p99_slowdown_x": 3.74,
+        "pfc_pause_p99_us": 82.6
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 916.4,
+        "fct_p99_us": 2041.4,
+        "fct_p999_us": 2447.4,
+        "effective_goodput_gbps": 39.16,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.055,
+        "victim_rpc_p99_us": 25.6,
+        "victim_rpc_p99_slowdown_x": 1.02
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 11197.8,
+        "fct_p99_us": 11207.8,
+        "fct_p999_us": 11207.9,
+        "effective_goodput_gbps": 3.0,
+        "mean_tensor_nmse": 0.00752,
+        "p99_tensor_nmse": 0.50002,
+        "catastrophic_cliff_fail_pct": 1.5,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 594.2,
+        "fct_p99_us": 600.3,
+        "fct_p999_us": 600.4,
+        "effective_goodput_gbps": 56.47,
+        "mean_tensor_nmse": 0.00039141,
+        "p99_tensor_nmse": 0.0017364,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 9777.6,
+        "fct_p99_us": 9786.7,
+        "fct_p999_us": 9786.9,
+        "effective_goodput_gbps": 3.43,
+        "mean_tensor_nmse": 0.00071225,
+        "p99_tensor_nmse": 0.00392,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 68.5
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 16,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.05,
+        "ge_burst_len": 8.0,
+        "effective_burst_drop_p": 0.3673,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 869.0,
+        "fct_p99_us": 1083.4,
+        "fct_p999_us": 1200.7,
+        "effective_goodput_gbps": 76.46,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 398.7,
+        "victim_rpc_p99_slowdown_x": 15.95,
+        "pfc_pause_p99_us": 346.0
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 10616.6,
+        "fct_p99_us": 10616.6,
+        "fct_p999_us": 10616.6,
+        "effective_goodput_gbps": 6.6,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 2.089,
+        "victim_rpc_p99_us": 26.1,
+        "victim_rpc_p99_slowdown_x": 1.04
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 11477.8,
+        "fct_p99_us": 11496.2,
+        "fct_p999_us": 11496.4,
+        "effective_goodput_gbps": 5.85,
+        "mean_tensor_nmse": 0.50002,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 74.67,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 771.9,
+        "fct_p99_us": 784.8,
+        "fct_p999_us": 785.1,
+        "effective_goodput_gbps": 86.91,
+        "mean_tensor_nmse": 0.0028946,
+        "p99_tensor_nmse": 0.003491,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 10054.9,
+        "fct_p99_us": 10075.2,
+        "fct_p999_us": 10075.5,
+        "effective_goodput_gbps": 6.67,
+        "mean_tensor_nmse": 0.17481,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 32.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 0.33
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 16,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.1,
+        "ge_burst_len": 8.0,
+        "effective_burst_drop_p": 0.4006,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 890.7,
+        "fct_p99_us": 1116.5,
+        "fct_p999_us": 1214.9,
+        "effective_goodput_gbps": 74.79,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 448.4,
+        "victim_rpc_p99_slowdown_x": 17.94,
+        "pfc_pause_p99_us": 364.7
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 10616.6,
+        "fct_p99_us": 10616.6,
+        "fct_p999_us": 10616.6,
+        "effective_goodput_gbps": 6.34,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 2.409,
+        "victim_rpc_p99_us": 26.1,
+        "victim_rpc_p99_slowdown_x": 1.04
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 11475.9,
+        "fct_p99_us": 11496.1,
+        "fct_p999_us": 11496.4,
+        "effective_goodput_gbps": 5.85,
+        "mean_tensor_nmse": 0.60252,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 84.33,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 772.3,
+        "fct_p99_us": 784.8,
+        "fct_p999_us": 785.0,
+        "effective_goodput_gbps": 86.85,
+        "mean_tensor_nmse": 0.0031348,
+        "p99_tensor_nmse": 0.003647,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 10057.0,
+        "fct_p99_us": 10075.1,
+        "fct_p999_us": 10075.5,
+        "effective_goodput_gbps": 6.67,
+        "mean_tensor_nmse": 0.21554,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 38.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 0.0
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 16,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.1,
+        "ge_burst_len": 16.0,
+        "effective_burst_drop_p": 0.4006,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 899.5,
+        "fct_p99_us": 1114.0,
+        "fct_p999_us": 1190.9,
+        "effective_goodput_gbps": 73.97,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 410.2,
+        "victim_rpc_p99_slowdown_x": 16.41,
+        "pfc_pause_p99_us": 356.1
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 10616.6,
+        "fct_p99_us": 10616.6,
+        "fct_p999_us": 10616.6,
+        "effective_goodput_gbps": 6.32,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 3.868,
+        "victim_rpc_p99_us": 26.1,
+        "victim_rpc_p99_slowdown_x": 1.04
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 11476.3,
+        "fct_p99_us": 11495.9,
+        "fct_p999_us": 11496.3,
+        "effective_goodput_gbps": 5.85,
+        "mean_tensor_nmse": 0.56502,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 80.33,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 772.7,
+        "fct_p99_us": 784.8,
+        "fct_p999_us": 785.1,
+        "effective_goodput_gbps": 86.88,
+        "mean_tensor_nmse": 0.0031257,
+        "p99_tensor_nmse": 0.003803,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 10056.7,
+        "fct_p99_us": 10075.1,
+        "fct_p999_us": 10075.3,
+        "effective_goodput_gbps": 6.67,
+        "mean_tensor_nmse": 0.29669,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 48.5,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 0.5
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 32,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.1,
+        "ge_burst_len": 8.0,
+        "effective_burst_drop_p": 0.45,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 1917.7,
+        "fct_p99_us": 2323.1,
+        "fct_p999_us": 2351.4,
+        "effective_goodput_gbps": 69.71,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 905.3,
+        "victim_rpc_p99_slowdown_x": 36.21,
+        "pfc_pause_p99_us": 836.3
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 11818.7,
+        "fct_p99_us": 11818.7,
+        "fct_p999_us": 11818.7,
+        "effective_goodput_gbps": 11.36,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 3.17,
+        "victim_rpc_p99_us": 27.0,
+        "victim_rpc_p99_slowdown_x": 1.08
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 12033.8,
+        "fct_p99_us": 12072.7,
+        "fct_p999_us": 12073.3,
+        "effective_goodput_gbps": 11.15,
+        "mean_tensor_nmse": 0.71585,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 91.67,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 1130.8,
+        "fct_p99_us": 1153.7,
+        "fct_p999_us": 1154.5,
+        "effective_goodput_gbps": 118.76,
+        "mean_tensor_nmse": 0.0034928,
+        "p99_tensor_nmse": 0.003725,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 10614.9,
+        "fct_p99_us": 10652.0,
+        "fct_p999_us": 10652.5,
+        "effective_goodput_gbps": 12.65,
+        "mean_tensor_nmse": 0.32847,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 54.17,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 0.0
+      }
+    },
+    {
+      "scenario": {
+        "incast_fan_in_F": 32,
+        "tensor_elems_per_flow": 262144,
+        "ge_p_avg": 0.2,
+        "ge_burst_len": 8.0,
+        "effective_burst_drop_p": 0.45,
+        "link_gbps": 100.0,
+        "base_rtt_us": 25.0
+      },
+      "RoCEv2_PFC_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 2052.9,
+        "fct_p99_us": 2456.6,
+        "fct_p999_us": 2505.6,
+        "effective_goodput_gbps": 65.25,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 1114.6,
+        "victim_rpc_p99_slowdown_x": 44.58,
+        "pfc_pause_p99_us": 975.5
+      },
+      "DCTCP_ARQ_BF16": {
+        "wire_bits_per_elem": 16.0,
+        "fct_p50_us": 11818.7,
+        "fct_p99_us": 11818.7,
+        "fct_p999_us": 11818.7,
+        "effective_goodput_gbps": 11.36,
+        "mean_tensor_nmse": 0.0,
+        "p99_tensor_nmse": 0.0,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 3.178,
+        "victim_rpc_p99_us": 27.0,
+        "victim_rpc_p99_slowdown_x": 1.08
+      },
+      "UDP_Uniform_RS_INT8_EqWire": {
+        "wire_bits_per_elem": 12.6953,
+        "fct_p50_us": 12037.5,
+        "fct_p99_us": 12072.5,
+        "fct_p999_us": 12073.2,
+        "effective_goodput_gbps": 11.15,
+        "mean_tensor_nmse": 0.73669,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 94.33,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "BPNet_DualQueue_Uncoded": {
+        "wire_bits_per_elem": 8.125,
+        "fct_p50_us": 1127.5,
+        "fct_p99_us": 1153.8,
+        "fct_p999_us": 1154.2,
+        "effective_goodput_gbps": 118.94,
+        "mean_tensor_nmse": 0.0034749,
+        "p99_tensor_nmse": 0.003725,
+        "catastrophic_cliff_fail_pct": 0.0,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0
+      },
+      "PET_BPNet_CauchyMDS": {
+        "wire_bits_per_elem": 12.6944,
+        "fct_p50_us": 10612.8,
+        "fct_p99_us": 10651.5,
+        "fct_p999_us": 10652.3,
+        "effective_goodput_gbps": 12.65,
+        "mean_tensor_nmse": 0.33594,
+        "p99_tensor_nmse": 1.0,
+        "catastrophic_cliff_fail_pct": 56.33,
+        "retx_traffic_inflation_x": 1.0,
+        "victim_rpc_p99_us": 25.1,
+        "victim_rpc_p99_slowdown_x": 1.0,
+        "plane1_full_exact_pct": 0.0
+      }
+    }
+  ],
+  "elapsed_s": 4.98
+}
