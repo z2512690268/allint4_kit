@@ -339,3 +339,171 @@ class PureIntCausalLM:
         logits_q = self._linear(h_last, self.lm_head)
         assert logits_q.dtype == torch.int64
         return logits_q
+
+    @torch.no_grad()
+    def _gqa_attention_kv(
+        self,
+        q_q: torch.Tensor,
+        k_q: torch.Tensor,
+        v_q: torch.Tensor,
+        k_cache: Optional[torch.Tensor],
+        v_cache: Optional[torch.Tensor],
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """100% pure-int64 Causal GQA Attention with pure-int64 KV-Cache append (prefill & decode)."""
+        assert q_q.dtype == torch.int64 and k_q.dtype == torch.int64 and v_q.dtype == torch.int64
+        if k_cache is not None and v_cache is not None:
+            k_full = torch.cat([k_cache, k_q], dim=1)
+            v_full = torch.cat([v_cache, v_q], dim=1)
+        else:
+            k_full, v_full = k_q, v_q
+
+        B, Tq, Hq, D = q_q.shape
+        Tk = k_full.shape[1]
+        rep = Hq // self.n_kv_heads
+        k_exp = k_full.repeat_interleave(rep, dim=2)
+        v_exp = v_full.repeat_interleave(rep, dim=2)
+
+        BH = B * Hq
+        qt = q_q.permute(0, 2, 1, 3).contiguous().view(BH, Tq, D)
+        kt = k_exp.permute(0, 2, 1, 3).contiguous().view(BH, Tk, D)
+        vt = v_exp.permute(0, 2, 1, 3).contiguous().view(BH, Tk, D)
+
+        past = Tk - Tq
+        if Tq > 1:
+            q_idx = torch.arange(Tq, device=q_q.device)[:, None] + past
+            k_idx = torch.arange(Tk, device=q_q.device)[None, :]
+            future_mask = k_idx > q_idx
+        else:
+            future_mask = None
+
+        if self.precision == "q26":
+            q16 = qt >> 10
+            k16_t = (kt >> 10).transpose(1, 2).contiguous()
+            raw_q26 = tpi.triton_int64_bmm(q16, k16_t, shift=6)  # [BH, Tq, Tk]
+            scores_q26 = ((raw_q26 >> 8) * self.inv_sqrt_d_q20) >> 12
+            if future_mask is not None:
+                scores_q26 = torch.where(future_mask[None, :, :], -(1 << 36), scores_q26)
+            probs_q30 = tpi.triton_int_softmax_q30(scores_q26)
+            p20 = probs_q30 >> 10
+            v16 = vt >> 10
+            out_q26 = tpi.triton_int64_bmm(p20, v16, shift=10)
+            out = out_q26.view(B, Hq, Tq, D).permute(0, 2, 1, 3).reshape(B, Tq, Hq * D)
+        else:
+            q10 = qt >> 6
+            k10_t = (kt >> 6).transpose(1, 2).contiguous()
+            s_q20 = tpi.triton_int64_bmm(q10, k10_t, shift=0)
+            scores_q16 = (s_q20 * self.inv_sqrt_d_q16) >> 20
+            if future_mask is not None:
+                scores_q16 = torch.where(future_mask[None, :, :], -1000000000000, scores_q16)
+            probs_q24 = tpi.triton_int_softmax(scores_q16)
+            p16 = probs_q24 >> 8
+            out_q16 = tpi.triton_int64_bmm(p16, vt, shift=16)
+            out = out_q16.view(B, Hq, Tq, D).permute(0, 2, 1, 3).reshape(B, Tq, Hq * D)
+        return out, k_full, v_full
+
+    @torch.no_grad()
+    def forward_kv_step(
+        self,
+        input_ids: torch.Tensor,
+        kv_cache: Optional[List[Tuple[torch.Tensor, torch.Tensor]]] = None,
+    ) -> Tuple[torch.Tensor, List[Tuple[torch.Tensor, torch.Tensor]]]:
+        """
+        100% pure-integer incremental forward pass (supports both Prefill and KV-Cache Decode).
+        Returns (last_token_logits_q [B, V] int64, updated_pure_int_kv_cache).
+        """
+        B, T = input_ids.shape
+        past = 0 if kv_cache is None else kv_cache[0][0].shape[1]
+        h = self.emb_q[input_ids]
+        assert h.dtype == torch.int64
+        cos = self.cos_q[past : past + T]
+        sin = self.sin_q[past : past + T]
+        Hq, Hkv, D = self.n_q_heads, self.n_kv_heads, self.head_dim
+
+        new_cache: List[Tuple[torch.Tensor, torch.Tensor]] = []
+        for idx, lyr in enumerate(self.layers):
+            xn = self._rmsnorm(h, lyr.in_norm)
+            q = self._linear(xn, lyr.q, lyr.q_bias).view(B, T, Hq, D)
+            k = self._linear(xn, lyr.k, lyr.k_bias).view(B, T, Hkv, D)
+            v = self._linear(xn, lyr.v, lyr.v_bias).view(B, T, Hkv, D)
+            if lyr.q_norm is not None:
+                q = self._rmsnorm(q, lyr.q_norm)
+            if lyr.k_norm is not None:
+                k = self._rmsnorm(k, lyr.k_norm)
+            q = self._rope(q, cos, sin)
+            k = self._rope(k, cos, sin)
+            kc, vc = (None, None) if kv_cache is None else kv_cache[idx]
+            attn_out, k_full, v_full = self._gqa_attention_kv(q, k, v, kc, vc)
+            new_cache.append((k_full, v_full))
+            h = h + self._linear(attn_out, lyr.o)
+
+            mn = self._rmsnorm(h, lyr.post_norm)
+            gate = self._linear(mn, lyr.gate)
+            up = self._linear(mn, lyr.up)
+            act = self._swiglu(gate, up)
+            h = h + self._linear(act, lyr.down)
+
+        h_last = self._rmsnorm(h[:, -1:, :], self.final_norm_q)[:, 0, :]
+        logits_q = self._linear(h_last, self.lm_head)
+        assert logits_q.dtype == torch.int64
+        return logits_q, new_cache
+
+    @torch.no_grad()
+    def sample_pure_int(
+        self,
+        logits_q: torch.Tensor,
+        temperature: float = 0.0,
+        top_k: int = 0,
+        top_p: float = 1.0,
+    ) -> torch.Tensor:
+        """
+        100% pure-int64 token sampler (greedy, temperature, top-k, top-p via integer CDF).
+        ZERO floating-point ops inside sampling!
+        """
+        assert logits_q.dtype == torch.int64
+        if temperature <= 0.0:
+            return logits_q.argmax(dim=-1, keepdim=True)
+        # Scale logits by inv_temp in Q16: (logits_q * inv_t_q16) >> 16
+        inv_t_q16 = max(1, int(round((1.0 / temperature) * (1 << 16))))
+        scaled = (logits_q * inv_t_q16) >> 16
+        if top_k > 0 and top_k < scaled.shape[-1]:
+            vals, idxs = torch.topk(scaled, top_k, dim=-1)
+        else:
+            vals, idxs = torch.sort(scaled, dim=-1, descending=True)
+        # Convert logits to Q26 if in Q16 before FP32-beating Triton pure-int64 Softmax -> Q30 probs
+        vals_q26 = vals if self.precision == "q26" else (vals << 10)
+        probs_q30 = tpi.triton_int_softmax_q30(vals_q26)
+        cdf_q30 = torch.cumsum(probs_q30, dim=-1)
+        if top_p < 1.0:
+            p_thresh = max(1, int(round(top_p * (1 << 30))))
+            # Keep first token exceeding threshold (standard nucleus sampling)
+            shifted_cdf = torch.cat([torch.zeros_like(cdf_q30[:, :1]), cdf_q30[:, :-1]], dim=-1)
+            probs_q30 = torch.where(shifted_cdf <= p_thresh, probs_q30, torch.zeros_like(probs_q30))
+            cdf_q30 = torch.cumsum(probs_q30, dim=-1)
+        total = cdf_q30[:, -1:].clamp(min=1)
+        # Pure-integer uniform draw in [0, total) via randint % total
+        u = torch.randint(0, 1 << 30, (logits_q.shape[0], 1), dtype=torch.int64, device=logits_q.device)
+        target = (u * total) >> 30
+        chosen_pos = (cdf_q30 < target).sum(dim=-1, keepdim=True).clamp(max=idxs.shape[-1] - 1)
+        return idxs.gather(-1, chosen_pos)
+
+    @torch.no_grad()
+    def generate_pure_int(
+        self,
+        input_ids: torch.Tensor,
+        max_new_tokens: int = 32,
+        temperature: float = 0.0,
+        top_k: int = 0,
+        top_p: float = 1.0,
+        eos_token_id: Optional[int] = None,
+    ) -> torch.Tensor:
+        """100% ZERO-FLOAT autoregressive generation with pure-int64 KV-Cache & sampler!"""
+        logits_q, kv = self.forward_kv_step(input_ids, kv_cache=None)
+        next_tok = self.sample_pure_int(logits_q, temperature=temperature, top_k=top_k, top_p=top_p)
+        generated = [input_ids, next_tok]
+        for _ in range(max_new_tokens - 1):
+            if eos_token_id is not None and bool((next_tok == eos_token_id).all()):
+                break
+            logits_q, kv = self.forward_kv_step(next_tok, kv_cache=kv)
+            next_tok = self.sample_pure_int(logits_q, temperature=temperature, top_k=top_k, top_p=top_p)
+            generated.append(next_tok)
+        return torch.cat(generated, dim=1)

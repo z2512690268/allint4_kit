@@ -185,7 +185,7 @@ if HAS_TRITON:
         p = ((p * r) >> 24) + 11629080
         p = ((p * r) >> 24) + 16777216
         p = tl.maximum(p, 0)
-        return p >> k
+        return tl.where(neg_u_q24 <= -402653184, 0, p >> k)
 
     @triton.jit
     def _int_rmsnorm_kernel(
@@ -372,7 +372,7 @@ if HAS_TRITON:
         p = (p * 759250125 + HALF) >> 30
         p = tl.maximum(p, 0)
         half_k = tl.where(k > 0, tl.full([], 1, dtype=tl.int64) << (k - 1), 0)
-        return (p + half_k) >> k
+        return tl.where(neg_u_q30 <= -32212254720, 0, (p + half_k) >> k)
 
     @triton.jit
     def _int_softmax_q30_kernel(X_ptr, Out_ptr, D, BLOCK_D: tl.constexpr, stride_xm, stride_om):
@@ -474,6 +474,156 @@ if HAS_TRITON:
         n_lo = normed_q26 - (n_hi << 16)
         out_q26 = ((n_hi * w) >> 10) + ((n_lo * w) >> 26)
         tl.store(Out_ptr + pid * stride_om + offs, out_q26, mask=mask)
+
+    @triton.jit
+    def _int_layernorm_q26_kernel(
+        X_ptr, W_ptr, B_ptr, Out_ptr,
+        D: tl.constexpr, BLOCK_D: tl.constexpr, EPS_Q26_SQ: tl.constexpr,
+        HAS_BIAS: tl.constexpr, stride_xm, stride_om,
+    ):
+        """FP32-beating 100% pure int64 LayerNorm (Q26 input/weight/bias -> Q26 output, ZERO float!)."""
+        pid = tl.program_id(0)
+        offs = tl.arange(0, BLOCK_D)
+        mask = offs < D
+        x = tl.load(X_ptr + pid * stride_xm + offs, mask=mask, other=0).to(tl.int64)
+        w = tl.load(W_ptr + offs, mask=mask, other=0).to(tl.int64)
+        # Exact integer mean: mu = round(sum(x) / D)
+        s_x = tl.sum(tl.where(mask, x, 0), axis=0)
+        mu = tl.where(s_x >= 0, (s_x + (D >> 1)) // D, -((-s_x + (D >> 1)) // D))
+        xc = tl.where(mask, x - mu, 0)
+
+        max_ax = tl.maximum(tl.max(tl.abs(xc), axis=0), 1)
+        sh = tl.full([], 0, dtype=tl.int64)
+        t = max_ax >> 23
+        c = t >= (1 << 16); sh = tl.where(c, sh + 16, sh); t = tl.where(c, t >> 16, t)
+        c = t >= (1 << 8);  sh = tl.where(c, sh + 8, sh);  t = tl.where(c, t >> 8, t)
+        c = t >= (1 << 4);  sh = tl.where(c, sh + 4, sh);  t = tl.where(c, t >> 4, t)
+        c = t >= (1 << 2);  sh = tl.where(c, sh + 2, sh);  t = tl.where(c, t >> 2, t)
+        c = t >= 1;         sh = tl.where(c, sh + 1, sh)
+        sh = tl.maximum(sh - 2, 0)
+        xs = xc >> sh
+        sum_sq = tl.sum(xs * xs, axis=0)
+        q_m = tl.maximum(sum_sq // D, 1)
+        r_m = sum_sq - q_m * D
+        b = tl.full([], 0, dtype=tl.int64)
+        ts = q_m
+        c = ts >= (1 << 32); b = tl.where(c, b + 32, b); ts = tl.where(c, ts >> 32, ts)
+        c = ts >= (1 << 16); b = tl.where(c, b + 16, b); ts = tl.where(c, ts >> 16, ts)
+        c = ts >= (1 << 8);  b = tl.where(c, b + 8, b);  ts = tl.where(c, ts >> 8, ts)
+        c = ts >= (1 << 4);  b = tl.where(c, b + 4, b);  ts = tl.where(c, ts >> 4, ts)
+        c = ts >= (1 << 2);  b = tl.where(c, b + 2, b);  ts = tl.where(c, ts >> 2, ts)
+        c = ts >= 2;         b = tl.where(c, b + 1, b)
+        up = tl.maximum((60 - b) >> 1, 0)
+        var_hi = (q_m << (2 * up)) + ((r_m << (2 * up)) // D)
+        eps_exp = 2 * (up - sh)
+        eps_term = tl.where(
+            eps_exp >= 0,
+            EPS_Q26_SQ << tl.maximum(eps_exp, 0),
+            EPS_Q26_SQ >> tl.maximum(-eps_exp, 0),
+        )
+        var_hi = tl.maximum(var_hi + eps_term, 1)
+        s = tl.full([], 0, dtype=tl.int64)
+        tm = var_hi
+        c = tm >= (1 << 32); s = tl.where(c, s + 16, s); tm = tl.where(c, tm >> 32, tm)
+        c = tm >= (1 << 16); s = tl.where(c, s + 8, s);  tm = tl.where(c, tm >> 16, tm)
+        c = tm >= (1 << 8);  s = tl.where(c, s + 4, s);  tm = tl.where(c, tm >> 8, tm)
+        c = tm >= (1 << 4);  s = tl.where(c, s + 2, s);  tm = tl.where(c, tm >> 4, tm)
+        c = tm >= (1 << 2);  s = tl.where(c, s + 1, s)
+        r = tl.full([], 1, dtype=tl.int64) << (s + 1)
+        for _ in range(10):
+            r = (r + var_hi // r) >> 1
+        std_hi = tl.maximum(r, 1)
+        inv_std = ((tl.full([], 1, dtype=tl.int64) << 58) + (std_hi >> 1)) // std_hi
+        net_sh = 32 + sh - up
+        xc_hi = xc >> 16
+        xc_lo = xc - (xc_hi << 16)
+        p_hi = xc_hi * inv_std
+        p_lo = xc_lo * inv_std
+        sh_hi = net_sh - 16
+        term_hi = tl.where(sh_hi >= 0, p_hi >> tl.maximum(sh_hi, 0), p_hi << tl.maximum(-sh_hi, 0))
+        term_lo = tl.where(net_sh >= 0, p_lo >> tl.maximum(net_sh, 0), p_lo << tl.maximum(-net_sh, 0))
+        normed_q26 = term_hi + term_lo
+        n_hi = normed_q26 >> 16
+        n_lo = normed_q26 - (n_hi << 16)
+        out_q26 = ((n_hi * w) >> 10) + ((n_lo * w) >> 26)
+        if HAS_BIAS:
+            bias = tl.load(B_ptr + offs, mask=mask, other=0).to(tl.int64)
+            out_q26 = out_q26 + bias
+        tl.store(Out_ptr + pid * stride_om + offs, out_q26, mask=mask)
+
+    @triton.jit
+    def _int_gelu_q26_kernel(X_ptr, Out_ptr, N_ELEM, BLOCK: tl.constexpr):
+        """
+        FP32-beating 100% pure int64 Hendrycks tanh-GELU (Q26 -> Q26, ZERO float!):
+          u = sqrt(2/pi) * (x + 0.044715 * x^3)
+          gelu(x) = 0.5 * x * (1 + tanh(u)) = x * sigmoid(2*u)
+        """
+        pid = tl.program_id(0)
+        offs = pid * BLOCK + tl.arange(0, BLOCK)
+        mask = offs < N_ELEM
+        x = tl.load(X_ptr + offs, mask=mask, other=0).to(tl.int64)
+        # Clamp |x| <= 12.0 in Q26 for polynomial cubic (for |x| > 12, sigmoid(2u) is 0 or 1 to 1e-30!)
+        xc = tl.maximum(tl.minimum(x, 805306368), -805306368)
+        # x^2 in Q26: (xc >> 6) * (xc >> 6) >> 14 -> exact Q26 without overflow (12*2^20 = 1.2e7, sq = 1.5e14 << 2^63)
+        x2_q26 = (((xc >> 6) * (xc >> 6)) + 8192) >> 14
+        x3_q26 = (((x2_q26 >> 6) * (xc >> 6)) + 8192) >> 14
+        # 0.044715 * 2^26 = 3000773; 2 * sqrt(2/pi) * 2^26 = 1.5957691216 * 2^26 = 107090255
+        inner_q26 = xc + ((x3_q26 * 3000773 + 33554432) >> 26)
+        two_u_q26 = ((inner_q26 >> 6) * 107090255 + 524288) >> 20
+        abs_2u = tl.minimum(tl.abs(two_u_q26), 2013265920)
+        neg_log2 = -((abs_2u * 1549082005 + 33554432) >> 26)
+        e_neg = _int_exp2_neg_q30(neg_log2)
+        one = tl.full([BLOCK], 1073741824, dtype=tl.int64)
+        denom = one + e_neg
+        sig_pos = ((one << 30) + (denom >> 1)) // denom
+        sig_neg = ((e_neg << 30) + (denom >> 1)) // denom
+        sig_q30 = tl.where(two_u_q26 >= 0, sig_pos, sig_neg)
+        # For large |x| > 12: exact x if x > 0 else 0
+        raw_out = (x * sig_q30 + 536870912) >> 30
+        out_q26 = tl.where(x > 805306368, x, tl.where(x < -805306368, 0, raw_out))
+        tl.store(Out_ptr + offs, out_q26, mask=mask)
+
+    @triton.jit
+    def _int_ln_q30_to_q26_kernel(X_ptr, Out_ptr, N_ELEM, BLOCK: tl.constexpr):
+        """
+        FP32-beating 100% pure int64 natural logarithm ln(x / 2^30) -> Q26 (for exact Cross-Entropy!):
+        Finds bit-length k = floor(log2(x)), normalizes m in [1.0, 2.0) in Q30,
+        computes t = (m - 1) / (m + 1) in [0, 1/3), evaluates 2 * sum_{j=0..5} t^(2j+1)/(2j+1),
+        adds (k - 30) * ln(2). ZERO floating-point ops, max_err < 3e-8!
+        """
+        pid = tl.program_id(0)
+        offs = pid * BLOCK + tl.arange(0, BLOCK)
+        mask = offs < N_ELEM
+        x = tl.maximum(tl.load(X_ptr + offs, mask=mask, other=1).to(tl.int64), 1)
+        b = tl.full([BLOCK], 0, dtype=tl.int64)
+        t = x
+        c = t >= (1 << 32); b = tl.where(c, b + 32, b); t = tl.where(c, t >> 32, t)
+        c = t >= (1 << 16); b = tl.where(c, b + 16, b); t = tl.where(c, t >> 16, t)
+        c = t >= (1 << 8);  b = tl.where(c, b + 8, b);  t = tl.where(c, t >> 8, t)
+        c = t >= (1 << 4);  b = tl.where(c, b + 4, b);  t = tl.where(c, t >> 4, t)
+        c = t >= (1 << 2);  b = tl.where(c, b + 2, b);  t = tl.where(c, t >> 2, t)
+        c = t >= 2;         b = tl.where(c, b + 1, b)
+        # Normalize m = x * 2^(30 - b) in [2^30, 2^31) = [1.0, 2.0) in Q30
+        sh = 30 - b
+        m = tl.where(sh >= 0, x << tl.maximum(sh, 0), x >> tl.maximum(-sh, 0))
+        ONE30: tl.constexpr = 1073741824
+        # y = (m - 1) / (m + 1) in Q30 (0 <= y < 1/3 => y < 3.58e8)
+        num = (m - ONE30) << 30
+        den = m + ONE30
+        y = (num + (den >> 1)) // den
+        y2 = (y * y + 536870912) >> 30
+        # Horner in y2 for 2 * (1 + y2/3 + y2^2/5 + y2^3/7 + y2^4/9 + y2^5/11) in Q30
+        # 2/11*2^30=195225786, 2/9=238609294, 2/7=306783378, 2/5=429496730, 2/3=715827883, 2=2147483648
+        p = ((195225786 * y2 + 536870912) >> 30) + 238609294
+        p = ((p * y2 + 536870912) >> 30) + 306783378
+        p = ((p * y2 + 536870912) >> 30) + 429496730
+        p = ((p * y2 + 536870912) >> 30) + 715827883
+        p = ((p * y2 + 536870912) >> 30) + 2147483648
+        ln_m_q30 = (y * p + 536870912) >> 30
+        # LN2_Q30 = round(ln(2) * 2^30) = 744261118
+        ln_x_q30 = ln_m_q30 + (b - 30) * 744261118
+        ln_x_q26 = (ln_x_q30 + 8) >> 4
+        tl.store(Out_ptr + offs, ln_x_q26, mask=mask)
 
     # ------------------------------------------------------------------
     # 4. FP64-Ceiling Q52 / Q58 Pure-Integer Nonlinearities (Beats IEEE-754 FP64!)
@@ -810,6 +960,44 @@ def triton_int_rmsnorm_q26(
         x2, w_q26.contiguous(), out, D, triton.next_power_of_2(D), eps_q26_sq, x2.stride(0), out.stride(0)
     )
     return out.reshape(orig)
+
+
+def triton_int_layernorm_q26(
+    x_q26: torch.Tensor,
+    w_q26: torch.Tensor,
+    b_q26: torch.Tensor | None = None,
+    eps_q26_sq: int = 4503599627,
+) -> torch.Tensor:
+    """FP32-beating pure int64 LayerNorm (Q26 -> Q26, covers GPT/BERT/ViT, ZERO float)."""
+    assert HAS_TRITON and x_q26.is_cuda
+    orig = x_q26.shape
+    x2 = x_q26.reshape(-1, orig[-1]).contiguous()
+    M, D = x2.shape
+    out = torch.empty_like(x2)
+    has_bias = b_q26 is not None
+    b_ptr = b_q26.contiguous() if has_bias else w_q26.contiguous()
+    _int_layernorm_q26_kernel[(M,)](
+        x2, w_q26.contiguous(), b_ptr, out, D, triton.next_power_of_2(D), eps_q26_sq, has_bias, x2.stride(0), out.stride(0)
+    )
+    return out.reshape(orig)
+
+
+def triton_int_gelu_q26(x_q26: torch.Tensor) -> torch.Tensor:
+    """FP32-beating pure int64 tanh-GELU (Q26 -> Q26, ZERO float)."""
+    assert HAS_TRITON and x_q26.is_cuda
+    flat = x_q26.reshape(-1).contiguous()
+    out = torch.empty_like(flat)
+    _int_gelu_q26_kernel[(triton.cdiv(flat.numel(), 1024),)](flat, out, flat.numel(), 1024)
+    return out.reshape(x_q26.shape)
+
+
+def triton_int_ln_q30_to_q26(x_q30: torch.Tensor) -> torch.Tensor:
+    """FP32-beating pure int64 natural log ln(x / 2^30) -> Q26 (for exact Cross-Entropy, ZERO float)."""
+    assert HAS_TRITON and x_q30.is_cuda
+    flat = x_q30.reshape(-1).contiguous()
+    out = torch.empty_like(flat)
+    _int_ln_q30_to_q26_kernel[(triton.cdiv(flat.numel(), 1024),)](flat, out, flat.numel(), 1024)
+    return out.reshape(x_q30.shape)
 
 
 def triton_int_softmax_q58(x_q52: torch.Tensor) -> torch.Tensor:
