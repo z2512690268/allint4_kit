@@ -74,3 +74,25 @@
 | **AMD ROCm（`MI300X`）** | `__builtin_amdgcn_sdot8` / `mfma_i32_16x16x32_i8` | Wave64 `__shfl_xor` 蝶形 | HIP VMM + RCCL `int64` | 约 150 行 HIP 适配 |
 | **华为昇腾（`910B/C`）** | Ascend C `MMAD` INT4/INT8 Cube + `Fixpipe` | Vector 核 `VADD/VSUB` 128-lane UB | HCCL `int64` + UB `Q32` | 约 200 行 Ascend C 适配 |
 | **自研 ASIC / FPGA（零浮点芯片）** | `rtl_ucmc_npu/ucmc_int4_systolic_pe.v`（`dot4` 等位宽） | `ucmc_h128_butterfly.v`（0 乘法器、`2.25 GHz`） | `rtl_bitplane_dma/`（`584.7 MHz`、`1.66%`/`1.71%` SRAM） | **已内置 18 个 Verilog 模块** |
+
+---
+
+## 四、100% 零浮点纯整数栈实测速度与硬件物理边界（诚实对照）
+
+本仓库已提供 100% 零浮点 GPU Triton 参考栈（[triton_pure_int.py](../allint4/core/triton_pure_int.py)、[pure_int_llm.py](../allint4/inference/pure_int_llm.py)、[pure_int_train.py](../allint4/core/pure_int_train.py)、[orthfisher_e8m0_adamw.py](../allint4/core/orthfisher_e8m0_adamw.py)）。**移植前必须认清“商用浮点 GPU 标量模拟速度”与“原生 INT4 矩阵单元速度”的本质区别：**
+
+### 4.1 商用浮点 GPU（NVIDIA H20，无原生 `INT4×INT4` / `int64` Tensor Core）实测对照
+
+| 实测项（H20 单卡同卡对照） | 原生 PyTorch / cuBLAS | 100% 纯 `int64` Triton 参考核 | 实测倍率 | 瓶颈归因 |
+| :--- | :---: | :---: | :---: | :--- |
+| **`4096×4096` Linear（`M=1` Decode）** | `0.019 ms`（FP16） | `0.077 ms`（`Q32 S=2`） | 慢 **`4.12×`** | 标量 `int64` ALU 累加，未调用 Tensor Core |
+| **`4096×4096` Linear（`M=32` Prefill）** | `0.063 ms`（FP16） | `0.864 ms`（`Q32 S=2`） | 慢 **`13.81×`** | 同上（改用 `INT8` Tensor Core 算组内点积 + `int64` 组间累加可拉回 `~1×`） |
+| **三大非线性合计（RMSNorm+Softmax+SiLU）** | `0.056 ms`（FP16） / `0.066 ms`（FP64） | `0.144 ms`（`Q26` >FP32） / `0.220 ms`（`Q52` >FP64） | 慢 **`2.57×` / `3.33×`** | 精度反超硬件 FP32/FP64；非线性仅占 LLM 总耗时 `< 2%`，系统级开销 `< 5%` |
+| **36 层 8.2B 全词表 20-tok KV Decode** | 正常 eager 约 `35–60 tok/s` | **`10.0 tok/s`**（`2.01 s`，`KV == Prefill 0 ULP`） | 慢约 **`3.5×–6×`** | 线性层标量 `int64` 累加主导 |
+| **40 步 2 层 Transformer 端到端零浮点训练** | `3.94 ms/step`（FP32 AdamW） | `97.95 ms/step`（`0` 浮点张量，Loss `0.00498` 胜 FP32 `0.00631`） | 慢 **`24.89×`** | Python 细粒度调度 + 未融合 `16×16` 外积核 + 每步全量 `S=2` 重打包 |
+
+### 4.2 移植到原生 `INT4×INT4` 矩阵硬件时的速度判据（3 条硬边界）
+
+1. **推理带宽区（Decode + 低/中比例混合注水 $\rho$）明确快于原生**：在具备原生 `INT4×INT4` 矩阵单元的硬件上，单切片 `gK` 实测相对 BF16 提速 **`2.6×–8.6×`**、相对 FP16 提速 **`1.4×–2.7×`**、相对 INT8 提速 **`1.4×–2.1×`**；配合 Fisher 混合注水与 `2M` 单次读权可兼得精度与提速。
+2. **重算力稠密 `T2`（$S=2$）的 $O(S^2)$ 算力天花板与 Winograd $2S-1$ 下界**：当进入大 batch Prefill 或全层稠密 `T2` 训练（算力受限区）时，由 Winograd 双线性秩下界定理，任意 $S=2$ 乘法至少需要 $2S-1=3$ 次基础乘法（Karatsuba 在 $S=2$ 同样是 3 次，且中间项 $W_0+W_1 \in [-16,14]$ 为 5-bit 会溢出原生 4-bit 通道；亚平方 Karatsuba 仅在 $S \ge 8$ 超算场景才带来 `2.29×–4.21×` 净提速）。因此稠密 `T2` 要在大 $M$ 跑赢原生 FP16/INT8，硬件的 `INT4 / FP16` 峰值算力比必须 **`> 3×`**；在比值低于 `3×` 的商用卡上，必须依靠 Fisher 混合注水（低 $\rho$）或 7nm 均质零浮点 `rtl_ucmc_npu`（省去 FPU 换取 `7.86×` 面积密度）。
+3. **分组缩放与确定性 Epilogue 移植警示**：① 切勿直接调用未融合的慢路径 `g128` 厂商库接口（部分芯片上 `g128` 慢于 `gK` 达 `14×`），必须在片上 SM/LM 内融合 `128` 维累加与 `E8M0` 移位；② 若需保持 `Q32 0 ULP` 确定性，矩阵乘 Epilogue 严禁转成浮点乘 scale；③ 整数 `exp2` 在因果 mask 截断边界必须显式归 `0`（避免四舍五入进位成 `1` 引发未来 token 泄露）。

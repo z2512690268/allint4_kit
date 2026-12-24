@@ -74,3 +74,25 @@ Every domain in `allint4_kit` (LLM weights, KV cache, checkpoints, vector databa
 | **AMD ROCm (`MI300X`)** | `__builtin_amdgcn_sdot8` / `mfma_i32_16x16x32_i8` | Wave64 `__shfl_xor` butterfly | HIP VMM + RCCL `int64` | ~150 LoC HIP port |
 | **Huawei Ascend (`910B/C`)** | Ascend C `MMAD` INT4/INT8 cube + `Fixpipe` | Vector core `VADD/VSUB` 128-lane UB | HCCL `int64` + UB `Q32` | ~200 LoC Ascend C port |
 | **Custom ASIC / FPGA (Zero-FPU)** | `rtl_ucmc_npu/ucmc_int4_systolic_pe.v` (`dot4` iso-16b) | `ucmc_h128_butterfly.v` (`0` mults, `2.25 GHz`) | `rtl_bitplane_dma/` (`584.7 MHz`, `1.66%` / `1.71%` SRAM) | **18 Verilog-2001 Modules Included** |
+
+---
+
+## 4. Measured Speed vs. Native Baselines & Hard Physical Boundaries
+
+Our 100% zero-float Triton reference stack ([triton_pure_int.py](../allint4/core/triton_pure_int.py), [pure_int_llm.py](../allint4/inference/pure_int_llm.py), [pure_int_train.py](../allint4/core/pure_int_train.py), [orthfisher_e8m0_adamw.py](../allint4/core/orthfisher_e8m0_adamw.py)) establishes an honest baseline distinguishing **commercial floating-point GPU emulation** from **native `INT4×INT4` matrix silicon**:
+
+### 4.1 Commercial FP GPU (NVIDIA H20, No Native `INT4×INT4` / `int64` Tensor Cores)
+
+| Benchmark (Single NVIDIA H20 GPU) | Native PyTorch / cuBLAS | 100% Pure-`int64` Triton Stack | Ratio | Primary Cause |
+| :--- | :---: | :---: | :---: | :--- |
+| **`4096×4096` Linear (`M=1` Decode)** | `0.019 ms` (FP16) | `0.077 ms` (`Q32 S=2`) | **`4.12×` slower** | Scalar `int64` ALU accumulation (no Tensor Core) |
+| **`4096×4096` Linear (`M=32` Prefill)** | `0.063 ms` (FP16) | `0.864 ms` (`Q32 S=2`) | **`13.81×` slower** | Same (using `INT8` TC intra-group + `int64` inter-group closes gap to `~1×`) |
+| **3 Nonlinearities (RMSNorm+Softmax+SiLU)** | `0.056 ms` (FP16) / `0.066 ms` (FP64) | `0.144 ms` (`Q26` >FP32) / `0.220 ms` (`Q52` >FP64) | **`2.57×` / `3.33×` slower** | Beats hardware FP32/FP64; `< 2%` of LLM runtime (`< 5%` end-to-end tax) |
+| **36-Layer 8.2B Full-Vocab KV Decode (20 toks)** | Typical eager `~35–60 tok/s` | **`10.0 tok/s`** (`2.01 s`, `KV == Prefill 0 ULP`) | **`~3.5×–6×` slower** | Dominated by scalar `int64` linear GEMM |
+| **40-Step 2-Layer Zero-Float Training** | `3.94 ms/step` (FP32 AdamW) | `97.95 ms/step` (`0` float tensors, Loss `0.00498` < FP32 `0.00631`) | **`24.89×` slower** | Fine-grained Python launch overhead + unfused `16×16` backward kernel |
+
+### 4.2 Native `INT4×INT4` Silicon Speed Boundaries & Winograd $2S-1$ Lower Bound
+
+1. **Bandwidth-Bound Decode & Mixed Water-Filling Beat Native:** On hardware with native `INT4×INT4` matrix units, single-slice `gK` achieves **`2.6×–8.6×`** over BF16, **`1.4×–2.7×`** over FP16, and **`1.4×–2.1×`** over INT8; combining Fisher water-filling ($\rho \le 0.4$) with `2M`-batched single-weight-fetch preserves accuracy and speedup.
+2. **Compute-Bound Dense `T2` ($S=2$) & Why Sub-Quadratic Karatsuba Cannot Rescue $S=2$:** By Winograd's bilinear rank theorem, any exact $S=2$ multiplication requires at least $2S - 1 = 3$ base multiplications (Karatsuba at $S=2$ still takes 3 products, AND its middle term $W_0 + W_1 \in [-16, 14]$ is 5-bit, overflowing 4-bit lanes; sub-quadratic Karatsuba yields net `2.29×–4.21×` speedups only at $S \ge 8$ HPC). Thus dense $S=2$ at large $M$ beats FP16 only when hardware `INT4 / FP16` peak TOPS ratio exceeds **`3×`**—otherwise use mixed water-filling or homogeneous zero-FPU `INT4` arrays (`rtl_ucmc_npu`, `7.86×` area density).
+3. **Critical Porting Guards:** (i) Never call unfused slow-path vendor `g128` INT4 libraries (up to `14×` slower than `gK` on measured silicon)—fuse group-128 `E8M0` shifts in on-chip SRAM; (ii) keep `Q32` epilogues strictly integer (`int32 → shift → int64`) for `0 ULP` determinism; (iii) zero-clamp integer `exp2` at the causal mask floor so round-to-nearest cannot leak `e=1` from masked future tokens.
