@@ -27,14 +27,34 @@ from pure_int_lib import (  # noqa: E402
     stdlib_q_dot,
     stdlib_q_unit_normalize,
 )
+from zero_exp_attention import stdlib_zero_exp_weights  # noqa: E402
 
 
 class TestPureIntLibAndIntRLSMemory(unittest.TestCase):
     def test_zero_float_ast_audit(self) -> None:
-        """Both pure_int_lib.py and int_rls_memory.py must contain literally 0 float violations."""
-        for fname in ("pure_int_lib.py", "int_rls_memory.py"):
+        """pure_int_lib.py, int_rls_memory.py, and zero_exp_attention.py must contain 0 float violations."""
+        for fname in ("pure_int_lib.py", "int_rls_memory.py", "zero_exp_attention.py"):
             violations = audit_zero_float_source(_CORE / fname)
             self.assertEqual(violations, [], f"Float violations found in {fname}: {violations}")
+
+    def test_zero_exp_quad_inner_finite_support_and_sum(self) -> None:
+        """Zero-calibration Quadratic-Inner Power-ReLU produces exact 0 outside [-p, 0] and sums to ~1."""
+        for q_sh in (16, 26, 32, 48):
+            sp = FixedPointSpec(q_shift=q_sh)
+            # Scores: [0, -1, -2, -8, -16, -24] in Q{q_sh}
+            scores = [0, -sp.one_q, -(2 << q_sh), -(8 << q_sh), -(16 << q_sh), -(24 << q_sh)]
+            for p_val in (4, 8, 16):
+                w = stdlib_zero_exp_weights(scores, p=p_val, mode="quad_inner", spec=sp)
+                # Strict monotonicity on active prefix and exact 0 at or below -p!
+                self.assertGreater(w[0], w[1])
+                self.assertGreater(w[1], w[2])
+                if p_val <= 8:
+                    self.assertEqual(w[3], 0)
+                if p_val <= 16:
+                    self.assertEqual(w[4], 0)
+                self.assertEqual(w[5], 0)
+                # Normalized sum within a few ULPs of one_q
+                self.assertLessEqual(abs(sum(w) - sp.one_q), len(scores))
 
     def test_dynamic_precision_specs_q16_to_q48(self) -> None:
         """Dynamic FixedPointSpec scales precision cleanly from Q16 -> Q26 -> Q32 -> Q48."""
