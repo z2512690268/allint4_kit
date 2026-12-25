@@ -619,3 +619,48 @@ class IntRLSOmegaMemoryTorch:
                 v_q7 = bitplane_unpack_s2_q7(vp0, vp1).squeeze(0)
                 out[h] = v_q7 << sh
         return out
+
+
+# =============================================================================
+# 4. Pre-RoPE / Inverse-RoPE Pure-INT64 Subspace Novelty Gate (For Pretrained RoPE LLMs)
+# =============================================================================
+
+def score_prerope_subspace_novelty_int64(
+    k_prerope_q: Any,
+    spec: Union[FixedPointSpec, int, None] = None,
+    lambda_q: Optional[int] = None,
+) -> Any:
+    """
+    100% Pure-INT64 `IntRLS-Omega` subspace novelty sensor `gamma_t = k_raw_t^T Q_{t-1} k_raw_t`
+    for pretrained RoPE+Softmax Transformers (after exact inverse-RoPE R(-t) / pre-RoPE tap).
+
+    Input:
+      `k_prerope_q`: `int64` tensor `[B_heads, T, D]` in dynamic `Q{q_shift}` (pre-RoPE keys,
+                     e.g. ingested via `pure_int_lib.ieee754_bits_to_q_int64`).
+    Returns:
+      `gammas`: `int64` tensor `[B_heads, T]` in `Q{q_shift}` measuring orthogonal subspace novelty
+                outside the cumulative haystack subspace (higher = rarer semantic token -> route to L2).
+    """
+    if torch is None:
+        raise RuntimeError("PyTorch is required for score_prerope_subspace_novelty_int64.")
+    if k_prerope_q.dtype != torch.int64:
+        raise TypeError(f"Expected int64 pre-RoPE keys, got {k_prerope_q.dtype}")
+    from pure_int_lib import q_unit_normalize  # local import keeps stdlib path light
+
+    sp = resolve_spec(spec)
+    lam_val = int(lambda_q) if lambda_q is not None else sp.ratio_q(*DEFAULT_LAMBDA_RATIO)
+    BH, T_len, D = k_prerope_q.shape
+    k_u = q_unit_normalize(k_prerope_q, spec=sp)
+    Q_mat = torch.zeros((BH, D, D), dtype=torch.int64, device=k_prerope_q.device)
+    idx = torch.arange(D, device=k_prerope_q.device)
+    Q_mat[:, idx, idx] = sp.one_q
+    gammas = torch.empty((BH, T_len), dtype=torch.int64, device=k_prerope_q.device)
+    for t in range(T_len):
+        kt = k_u[:, t, :]
+        u = q_matvec(Q_mat, kt, spec=sp)
+        ga = q_dot(kt, u, spec=sp)
+        gammas[:, t] = ga
+        den = (lam_val + ga).clamp(min=1)
+        gn = q_div_vec(u, den, spec=sp)
+        Q_mat = q_outer_update(Q_mat, u, gn, sub=True, spec=sp)
+    return gammas
