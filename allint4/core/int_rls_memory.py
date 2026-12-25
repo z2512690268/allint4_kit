@@ -40,6 +40,7 @@ from pure_int_lib import (  # noqa: E402
     stdlib_q_dot,
     stdlib_q_matvec,
     stdlib_q_outer_update,
+    stdlib_q_unit_normalize,
 )
 
 try:
@@ -58,11 +59,14 @@ except ImportError:  # pragma: no cover
     _HAS_TRITON = False
 
 # Pure-integer dimensionless ratio defaults (automatically scaled to ANY FixedPointSpec!)
-DEFAULT_LAMBDA_RATIO: Tuple[int, int] = (1, 20)     # 1/20 = 0.05
-DEFAULT_GAMMA_MIN_RATIO: Tuple[int, int] = (1, 4)   # 1/4  = 0.25
+DEFAULT_LAMBDA_RATIO: Tuple[int, int] = (1, 20)     # 1/20 = 0.05 (v1 legacy default)
+DEFAULT_GAMMA_MIN_RATIO: Tuple[int, int] = (1, 4)   # 1/4  = 0.25 (v1 legacy default)
+DEFAULT_V2_LAMBDA_RATIO: Tuple[int, int] = (1, 1024)  # 2^-10 (~0.000977): eliminates v1 16.7% ridge shrinkage bias
+DEFAULT_V2_GAMMA_MIN_RATIO: Tuple[int, int] = (2, 25) # 0.08: tighter exact bifurcation threshold for centered LLM keys
 DEFAULT_Z_THRESH_SQ: int = 16                       # z = 4.0 -> z^2 = 16
 DEFAULT_MIN_GAP_Q14: int = 1638                     # 0.10 in Q14
 DEFAULT_SMALL_L2_THRESH_Q14: int = 12288            # 0.75 in Q14 (for m2 < 6)
+DEFAULT_V2_L2_MATCH_THRESH_Q14: int = 14746         # 0.90 in Q14 (prevents L2 stealing centered L1 keys)
 DEFAULT_Z_MIN_L2: int = 6                           # minimum L2 count before empirical LOO variance
 
 
@@ -85,6 +89,10 @@ class IntRLSOmegaMemoryStdlib:
         small_l2_thresh_q14: int = DEFAULT_SMALL_L2_THRESH_Q14,
         forget_shift: Optional[int] = None,
         l2_max_entries: Optional[int] = None,
+        causal_center: bool = False,
+        residual_drop_num: int = 0,
+        residual_drop_den: int = 1,
+        v2_preset: bool = False,
     ) -> None:
         if d <= 0 or (d % 2 != 0):
             raise ValueError(f"Head dimension d must be a positive even integer, got {d}")
@@ -92,8 +100,18 @@ class IntRLSOmegaMemoryStdlib:
             raise ValueError(f"forget_shift must be >= 1 or None, got {forget_shift}")
         if l2_max_entries is not None and l2_max_entries < 1:
             raise ValueError(f"l2_max_entries must be >= 1 or None, got {l2_max_entries}")
+        if residual_drop_num < 0 or residual_drop_den < 1:
+            raise ValueError("residual_drop_num must be >= 0 and residual_drop_den >= 1")
         self.d = d
         self.spec = resolve_spec(spec)
+        if v2_preset:
+            causal_center = True
+            if lambda_q is None:
+                lambda_q = max(1, self.spec.ratio_q(*DEFAULT_V2_LAMBDA_RATIO))
+            if gamma_min_q is None:
+                gamma_min_q = self.spec.ratio_q(*DEFAULT_V2_GAMMA_MIN_RATIO)
+            if small_l2_thresh_q14 == DEFAULT_SMALL_L2_THRESH_Q14:
+                small_l2_thresh_q14 = DEFAULT_V2_L2_MATCH_THRESH_Q14
         self.lambda_q = (
             int(lambda_q) if lambda_q is not None else self.spec.ratio_q(*DEFAULT_LAMBDA_RATIO)
         )
@@ -106,6 +124,10 @@ class IntRLSOmegaMemoryStdlib:
         self.small_l2_thresh_q14 = int(small_l2_thresh_q14)
         self.forget_shift = int(forget_shift) if forget_shift is not None else None
         self.l2_max_entries = int(l2_max_entries) if l2_max_entries is not None else None
+        self.causal_center = bool(causal_center)
+        self.residual_drop_num = int(residual_drop_num)
+        self.residual_drop_den = int(residual_drop_den)
+        self.v2_preset = bool(v2_preset)
         self.reset()
 
     def reset(self) -> None:
@@ -114,12 +136,16 @@ class IntRLSOmegaMemoryStdlib:
         self.S_q: List[List[int]] = [[0] * d for _ in range(d)]
         self.Q_q: List[List[int]] = [[one_q if r == c else 0 for c in range(d)] for r in range(d)]
         self.l1_count: int = 0
+        self.seen_count: int = 0
+        self.mu_k_sum: List[int] = [0] * d
+        self.mu_v_sum: List[int] = [0] * d
         self.l2_k_p0: List[bytearray] = []
         self.l2_k_p1: List[Optional[bytearray]] = []
         self.l2_v_p0: List[bytearray] = []
         self.l2_v_p1: List[Optional[bytearray]] = []
         self.l2_plane1_dropped: bool = False
         self.l2_eviction_count: int = 0
+        self.skip_predictable_count: int = 0
 
     def drop_l2_plane1(self) -> None:
         """O(1) zero-repack memory reclamation: drop L2 Plane 1 (2x L2 memory reduction)."""
@@ -140,9 +166,27 @@ class IntRLSOmegaMemoryStdlib:
         if gate == 0:
             return "skip", 0
         sp = self.spec
+        k_use: Sequence[int] = k_q
+        v_use: Sequence[int] = v_q
+        if self.causal_center:
+            self.seen_count += 1
+            n_seen = self.seen_count
+            for i in range(self.d):
+                self.mu_k_sum[i] += k_q[i]
+                self.mu_v_sum[i] += v_q[i]
+            if n_seen > 1:
+                kc = [k_q[i] - (self.mu_k_sum[i] // n_seen) for i in range(self.d)]
+                vc = [v_q[i] - (self.mu_v_sum[i] // n_seen) for i in range(self.d)]
+                k_use = stdlib_q_unit_normalize(kc, spec=sp)
+                v_use = vc
+            else:
+                k_use = stdlib_q_unit_normalize(k_q, spec=sp)
+                v_use = list(v_q)
+
         if self.forget_shift is not None:
             # Pure-integer exponential forgetting: S <- (1 - 2^-f) S, Q <- (1 - 2^-f) Q + 2^-f I
             # Strictly preserves 0 <= Q <= I and prevents L1 freeze once rank reaches d.
+            # Note: In L1+L2 bifurcation mode, keep forget_shift=None so gamma_t drops cleanly below gamma_min.
             f_sh = self.forget_shift
             one_q = sp.one_q
             for r in range(self.d):
@@ -152,15 +196,23 @@ class IntRLSOmegaMemoryStdlib:
                     sr[c] -= sr[c] >> f_sh
                     target_i = one_q if r == c else 0
                     qr[c] += (target_i - qr[c]) >> f_sh
-        u_q = stdlib_q_matvec(self.Q_q, k_q, spec=sp)
-        gamma_q = stdlib_q_dot(k_q, u_q, spec=sp)
+
+        pred_q = stdlib_q_matvec(self.S_q, k_use, spec=sp)
+        err_q = [v_use[i] - pred_q[i] for i in range(self.d)]
+        if self.residual_drop_num > 0 and self.l1_count > 0:
+            err_sq = stdlib_q_dot(err_q, err_q, spec=sp)
+            v_sq = stdlib_q_dot(v_use, v_use, spec=sp)
+            if v_sq > 0 and (err_sq * self.residual_drop_den < v_sq * self.residual_drop_num):
+                self.skip_predictable_count += 1
+                return "skip_predictable", 0
+
+        u_q = stdlib_q_matvec(self.Q_q, k_use, spec=sp)
+        gamma_q = stdlib_q_dot(k_use, u_q, spec=sp)
 
         can_admit = (gamma_q >= self.gamma_min_q) and (
             (self.forget_shift is not None) or (self.l1_count < self.d)
         )
         if can_admit:
-            pred_q = stdlib_q_matvec(self.S_q, k_q, spec=sp)
-            err_q = [v_q[i] - pred_q[i] for i in range(self.d)]
             den_q = self.lambda_q + gamma_q
             if den_q < 1:
                 den_q = 1
@@ -177,8 +229,8 @@ class IntRLSOmegaMemoryStdlib:
                 self.l2_v_p0.pop(0)
                 self.l2_v_p1.pop(0)
                 self.l2_eviction_count += 1
-            kp0, kp1 = stdlib_bitplane_pack_s2_q7(k_q, spec=sp)
-            vp0, vp1 = stdlib_bitplane_pack_s2_q7(v_q, spec=sp)
+            kp0, kp1 = stdlib_bitplane_pack_s2_q7(k_use, spec=sp)
+            vp0, vp1 = stdlib_bitplane_pack_s2_q7(v_use, spec=sp)
             self.l2_k_p0.append(kp0)
             self.l2_k_p1.append(None if self.l2_plane1_dropped else kp1)
             self.l2_v_p0.append(vp0)
@@ -187,13 +239,23 @@ class IntRLSOmegaMemoryStdlib:
 
     def read(self, q_q: Sequence[int]) -> Tuple[List[int], str]:
         sp = self.spec
+        q_use: Sequence[int] = q_q
+        mv_back: Optional[List[int]] = None
+        if self.causal_center and self.seen_count > 1:
+            n_seen = self.seen_count
+            qc = [q_q[i] - (self.mu_k_sum[i] // n_seen) for i in range(self.d)]
+            q_use = stdlib_q_unit_normalize(qc, spec=sp)
+            mv_back = [self.mu_v_sum[i] // n_seen for i in range(self.d)]
+        elif self.causal_center:
+            q_use = stdlib_q_unit_normalize(q_q, spec=sp)
+
         m2 = len(self.l2_k_p0)
         if self.enable_l2 and m2 > 0:
             sh = sp.to_l2_shift
             hf = sp.to_l2_half
             q_q7 = [
                 max(-128, min(127, ((x + hf) >> sh) if sh > 0 else x))
-                for x in q_q
+                for x in q_use
             ]
             scores: List[int] = []
             for kp0, kp1 in zip(self.l2_k_p0, self.l2_k_p1):
@@ -208,7 +270,11 @@ class IntRLSOmegaMemoryStdlib:
                     best_idx = i
 
             hit_l2 = False
-            if m2 >= DEFAULT_Z_MIN_L2:
+            if self.v2_preset:
+                # In v2 centered mode, require exact high cosine match (>= 0.90) to prevent stealing L1 queries
+                if s_max >= self.small_l2_thresh_q14:
+                    hit_l2 = True
+            elif m2 >= DEFAULT_Z_MIN_L2:
                 n = m2 - 1
                 sum_r = sum(scores) - s_max
                 sum_r2 = sum(s * s for s in scores) - s_max * s_max
@@ -228,9 +294,15 @@ class IntRLSOmegaMemoryStdlib:
 
             if hit_l2:
                 v_q7 = stdlib_bitplane_unpack_s2_q7(self.l2_v_p0[best_idx], self.l2_v_p1[best_idx])
-                return [x << sh for x in v_q7], "L2"
+                out_v = [x << sh for x in v_q7]
+                if mv_back is not None:
+                    out_v = [out_v[i] + mv_back[i] for i in range(self.d)]
+                return out_v, "L2"
 
-        return stdlib_q_matvec(self.S_q, q_q, spec=sp), "L1"
+        out_l1 = stdlib_q_matvec(self.S_q, q_use, spec=sp)
+        if mv_back is not None:
+            out_l1 = [out_l1[i] + mv_back[i] for i in range(self.d)]
+        return out_l1, "L1"
 
 
 # =============================================================================

@@ -145,6 +145,43 @@ class TestSelfAuditFixes(unittest.TestCase):
         self.assertTrue((REPO / "benchmarks" / "h20_p2_e8_mmlu.py").exists())
         self.assertNotIn("无损换壳", art24.splitlines()[0])
 
+    def test_07_intrls_v2_anisotropic_llm_keys_and_zero_float(self) -> None:
+        """IntRLS-Omega v2 (causal K/V centering + 2^-10 ridge) handles strongly anisotropic LLM keys."""
+        from allint4.core.int_rls_memory import IntRLSOmegaMemoryStdlib
+        from allint4.core.pure_int_lib import FixedPointSpec, audit_zero_float_source, stdlib_q_unit_normalize
+
+        sp = FixedPointSpec(26)
+        d = 16
+        one = sp.one_q
+        base_k = [one // 4] * d
+        base_v = [one // 4] * d
+        keys, vals = [], []
+        for idx in range(12):
+            k = list(base_k)
+            k[idx] += one // 2
+            k[(idx + 1) % d] -= one // 3
+            v = list(base_v)
+            v[idx] += one // 2
+            keys.append(stdlib_q_unit_normalize(k, spec=sp))
+            vals.append(v)
+
+        mem_v1 = IntRLSOmegaMemoryStdlib(d=d, spec=sp, enable_l2=False)
+        mem_v2 = IntRLSOmegaMemoryStdlib(d=d, spec=sp, enable_l2=True, v2_preset=True)
+        for k, v in zip(keys, vals):
+            mem_v1.write(k, v)
+            mem_v2.write(k, v)
+
+        self.assertGreater(mem_v2.l1_count, mem_v1.l1_count)
+        self.assertGreaterEqual(mem_v2.l1_count, 10)
+        hits = 0
+        for fi, k in enumerate(keys):
+            v_hat, _ = mem_v2.read(k)
+            best = max(range(len(vals)), key=lambda j: sum(v_hat[c] * vals[j][c] for c in range(d)))
+            if best == fi:
+                hits += 1
+        self.assertEqual(hits, len(keys))
+        self.assertEqual(audit_zero_float_source(REPO / "allint4" / "core" / "int_rls_memory.py"), [])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
