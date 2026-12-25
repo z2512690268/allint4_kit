@@ -1,6 +1,10 @@
 // ============================================================================
+// [FP16/FP32 Reference Control — Exp 2B]
 // Native C++/CUDA Batched Multi-Expert Fused MoE Kernels (Bit-Plane & FP16)
 // (`hardware/kernels/batched_moe_bitplane_cuda.cu`)
+// NOTE: This file is the FP16/FP32-accumulator control kernel used in Exp 2B.
+// For the 100% ZERO-FLOAT (PTX FP=0, SASS FP/SFU=0) pure-integer 48-layer
+// CUDA-Graph MoE engine, see `qwen3_moe_pure_int_cudagraph.cu`.
 //
 // Eliminates Python per-expert dispatch overhead completely:
 //   - 1 C++ entry call per MoE layer launches ONLY 2 CUDA kernels for ALL
