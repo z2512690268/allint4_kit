@@ -3,29 +3,28 @@
 Training-Free MoE Columnar Bit-Plane L3 Offload + Term-2 Router-Guided Progressive Fetch
 (`allint4/inference/moe_bitplane_l3.py`).
 
-Unifies three AllINT4 primitives for sparse-routed MoE models (e.g. Qwen3-Coder-30B-A3B:
-30.53B total / 1.54B always-active backbone / 3.35B active per token):
-  1. Axiom II Columnar Radix-16 Bit-Plane L3 Bank (Pinned Host RAM):
-       Stores all cold experts once in columnar `P0 (4b) + P1 (4b) + E8M0 (G=128)` layout
-       (2.00x smaller than BF16/FP16; exact parameter-free balanced-radix bounds Q_max(2)=119,
-       Q_min(2)=-136, ZERO empirical constants!).
-  2. Term-2 Router-Weight-Guided Progressive PCIe Fetch:
-       Per token, expert k's Fisher KL sensitivity scales as g_k^2. High-weight experts fetch
-       Plane 0 + Plane 1 (S=2, 8-bit); low-weight tail experts fetch ONLY Plane 0 (S=1, 4-bit —
-       half the PCIe DMA bytes, zero copy, zero duplicate storage!).
-  3. Dynamic Per-Layer LRU Hot-Expert GPU Cache + Fused Triton Bit-Plane Unpack Kernel:
-       Keeps only `K_hot` active experts per layer in GPU VRAM (e.g., K_hot=16 -> 4.81 GiB S=2,
-       69.2% LRU hit rate on Qwen3-Coder-30B-A3B; K_hot=32 -> 8.19 GiB S=2, 84.4% LRU hit rate!).
+Components for sparse-routed MoE models (e.g. Qwen3-Coder-30B-A3B: 30.53B total, 3.35B active):
+  1. Columnar bit-plane cold-expert bank: `P0 (4b) + P1 (4b) + E8M0 (G=128)` per expert matrix
+       (2.00x smaller than FP16/BF16). NOTE: this module uses a *signed balanced* second plane
+       q1 in [-8, 7] (S=2 range [-136, 119]); this differs from the unsigned refinement plane
+       q1 in [0, 15] of Axiom II in Paper 1. Both codes are bijective but they are distinct.
+  2. Router-weight-guided precision: experts in a token's top-k_hi routing ranks use S=2, the rest
+       use Plane 0 only (S=1). Mixed-precision expert loading by gating score is prior art
+       (HOBBIT, arXiv:2411.01433; EdgeMoE, arXiv:2308.14352).
+  3. Per-layer LRU cache *simulator* (hit rates quoted elsewhere come from trace simulation, not a
+       running engine) and a fused Triton unpack kernel (0-ULP vs the PyTorch path; not yet
+       integrated end-to-end; end-to-end bit-plane decode was measured slower than exact offload).
 
-Also provides zero-dependency pure-Python reference implementations of:
-  - `spherical_pythagorean_step` / `integrate_spherical_pythagorean_flow`:
-      Exact all-order depth error composition on the RMSNorm unit sphere S^{d-1}:
-        cos(theta_l) = cos(theta_prop) * cos(theta_local)
-        <=> Psi_l = Psi_prop + 0.5 * ln(1 + v_perp / (1 - gamma)^2)
-      (verified to 0.8%–1.4% across all 32–36 layers of Llama-3.1-8B & Qwen3-8B under strong T1!).
-  - `exact_cgf_kl`:
-      Exact non-perturbative KL cumulant generating function identity:
-        KL(P_0 || softmax(z_0 + dz)) === ln E_{P_0}[exp(dz)] - E_{P_0}[dz].
+This module is a FLOAT path (FP16 outputs, fp32 power-of-two scale, float encoder). It is not part
+of the zero-float core.
+
+Also provides reference implementations of two exact identities (bookkeeping, not predictive laws):
+  - `spherical_pythagorean_step`: spherical law of cosines for one block, with alpha, gamma, v_perp
+      and rho measured on the perturbed trajectory. Domain: chord^2 E in [0, 2) (cos(theta) > 0)
+      and gamma < 1. Note: in pre-norm Transformers the residual stream is not normalized, so a
+      radial change is not harmless to later layers.
+  - `exact_cgf_kl`: KL(P0 || softmax(z0 + dz)) = ln E_P0[exp(dz)] - E_P0[dz] (standard
+      log-partition identity; dissipated-work form: Kawai, Parrondo, Van den Broeck, PRL 2007).
 """
 
 from __future__ import annotations
