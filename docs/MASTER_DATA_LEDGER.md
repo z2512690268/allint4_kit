@@ -1,6 +1,6 @@
-# AllINT4 全栈统一数据总账（Master Data Ledger · V2 终极闭环版）
+# AllINT4 全栈统一数据总账（Master Data Ledger · V2 全栈闭环版）
 
-> [⬅️ 返回仓库首页](../README.md) · [🗺️ V2 全栈闭环总架构](roadmap/V2_CLOSED_LOOP_ARCHITECTURE.md) · [🏛️ V1 创世初版路线图](roadmap/V1_INITIAL_RELEASE.md) · [📖 26 篇全栈科普全集](articles/README.md) · [📄 arXiv:2612.34098](https://arxiv.org/abs/2612.34098)
+> [⬅️ 返回仓库首页](../README.md) · [🗺️ V2 全栈闭环总架构](roadmap/V2_CLOSED_LOOP_ARCHITECTURE.md) · [🏛️ V1 初版路线图](roadmap/V1_INITIAL_RELEASE.md) · [📖 26 篇全栈科普全集](articles/README.md) · [📄 arXiv:2612.34098](https://arxiv.org/abs/2612.34098)
 
 本总账将 **`allint4_kit` 全项目从底层数学公理到千亿真机生产部署、跨界 10 大计算机系统、芯片 RTL 综合与诚实负结果** 的全部已验证实测数据整合于同一文档，并严格使用三层验证标识杜绝任何混淆：
 * **🟢 真实硅片实测**：NVIDIA H20 / 某国产 AI 芯片（单卡至 64 卡）/ x86 AVX & ARM NEON 真实物理芯片日志与哈希校验。

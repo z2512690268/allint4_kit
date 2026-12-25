@@ -1,12 +1,12 @@
-# AllINT4 路线图 · V2（全栈终极闭环架构 · 第一性原理重构版）
+# AllINT4 路线图 · V2（全栈闭环架构 · 第一性原理重构版）
 
-> [⬅️ 返回双版本路线图入口](README.md) · [🏛️ 对比 V1 创世初版](V1_INITIAL_RELEASE.md) · [📊 全栈统一数据总账](../MASTER_DATA_LEDGER.md) · [📖 27 篇全栈科普全集](../articles/README.md) · [📄 论文 v3.0](../paper/AllINT4_Grand_Unified_Monograph_v3.pdf) · [arXiv:2612.34098v3](https://arxiv.org/abs/2612.34098) · [Zenodo v3.0](https://doi.org/10.5281/zenodo.25569629)
+> [⬅️ 返回双版本路线图入口](README.md) · [🏛️ 对比 V1 初版](V1_INITIAL_RELEASE.md) · [📊 全栈统一数据总账](../MASTER_DATA_LEDGER.md) · [📖 27 篇全栈科普全集](../articles/README.md) · [📄 论文 v3.0](../paper/AllINT4_Grand_Unified_Monograph_v3.pdf) · [arXiv:2612.34098v3](https://arxiv.org/abs/2612.34098) · [Zenodo v3.0](https://doi.org/10.5281/zenodo.25569629)
 
 ---
 
 ## 一、V2 的核心重构哲学：不再给旧世界打补丁，而是用单一公理闭合整个计算栈
 
-回顾 [V1 创世初版](V1_INITIAL_RELEASE.md)，当时我们把推理、训练、超算、Demo 分别放进了四块拼图里；可一路推演并踩穿几十个真实硬件与数学反例后，我们看清了一个更震撼的事实：
+回顾 [V1 初版](V1_INITIAL_RELEASE.md)，当时我们把推理、训练、超算、Demo 分别放进了四块拼图里；可一路推演并踩穿几十个真实硬件与数学反例后，我们看清了一个更底层的共性事实：
 
 > **所有早期看起来“稀奇古怪、各写各的”复杂补丁公式，全是因为旧计算栈建立在「行主序 IEEE-754 浮点」这块错误地基上。**
 > **一旦把最底层的数字表示旋转 90°——换成「列式平衡 Radix-16 `INT4` 比特平面 + 纯整数 `E8M0` 指数 + 零乘法 $`H_{128}`$ 正交旋转 + `Q32 int64` 确定性累加」——从芯片晶体管、操作系统、网络传输、向量检索、3D/VR、零知识证明、超算 `FP64/FP128` 到千亿大模型训练与推理，全部坍缩成同一座严丝合缝的 6 层闭环大厦！**

@@ -476,7 +476,7 @@
         <button class="chip" onclick="jumpEvo(25)">⚡ Ep 101 规则翻转</button>
         <button class="chip" onclick="jumpEvo(50)">🧩 Ep 201 硬核谜题</button>
         <button class="chip" onclick="jumpEvo(65)">🌙 Ep 260 睡眠蒸馏</button>
-        <button class="chip" onclick="jumpEvo(75)">✨ Ep 301 终极大考</button>
+        <button class="chip" onclick="jumpEvo(75)">✨ Ep 301 综合评测</button>
         <span style="margin-left:auto;display:flex;align-items:center;gap:10px">
           <input type="range" id="evoScrubber" min="0" max="99" value="0" oninput="scrubEvo(this.value)" style="width:140px" />
           <span id="evoEpLbl" class="mono" style="font-size:13px;color:var(--gold);font-weight:700">Ep 1 / 400</span>
@@ -506,7 +506,7 @@
       <div class="card-head">
         <div>
           <h2>🔭 超越 Softmax：注意力光圈 α &amp; 连续位平面重整化 KV</h2>
-          <p>Exp-U9b 揭示真实 <span class="mono">Qwen3-4B</span> 自发将 <strong>97.92%</strong> 查询劈成 1-bit Bang-Bang 双峰；Exp-U10 横扫 10 家族，<strong>ConvexMix (7.857)</strong> 反杀 Softmax (7.902)</p>
+          <p>Exp-U9b 揭示真实 <span class="mono">Qwen3-4B</span> 自发将 <strong>97.92%</strong> 查询劈成 1-bit Bang-Bang 双峰；Exp-U10 对比 10 类注意力家族，<strong>ConvexMix (7.857)</strong> 反杀 Softmax (7.902)</p>
         </div>
         <span class="badge badge-gold">H20 真机 · 定理 U9</span>
       </div>
@@ -695,7 +695,7 @@ python3 benchmarks/smoke_test.py                                          # &lt;
 python3 benchmarks/surprise_and_kkt/exp_intuition_4species.py             # 四类智能演化
 python3 benchmarks/bpnet/exp_u8_coupling_bitplane_decoupling.py           # Q160&gt;FP128 &amp; 0.44b Value-KV
 python3 benchmarks/bpnet/exp_u9_attention_renorm.py                       # 超越 Softmax &amp; 1b KV 重整化
-python3 benchmarks/bpnet/exp_u10_grand_attention_sweep.py                 # 十大注意力家族大横扫</pre>
+python3 benchmarks/bpnet/exp_u10_grand_attention_sweep.py                 # 十大注意力家族对比基准</pre>
     </div>
 
     <div class="card">
