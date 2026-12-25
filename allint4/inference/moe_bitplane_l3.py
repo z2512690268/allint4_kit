@@ -316,6 +316,53 @@ if _HAS_TRITON:
         tl.store(Out_ptr + out_base + offs_p[None, :] * 2, v_lo, mask=mask_n[:, None])
         tl.store(Out_ptr + out_base + offs_p[None, :] * 2 + 1, v_hi, mask=mask_n[:, None])
 
+    @triton.jit
+    def _triton_bitplane_gemv_kernel(
+        X_ptr,       # [K] fp16/bf16/fp32 input vector (single token)
+        P0_ptr,      # [N, K // 2] uint8
+        P1_ptr,      # [N, K // 2] uint8 (ignored when USE_S2 == 0)
+        Ew_ptr,      # [N, K // 128] int8
+        Y_ptr,       # [N] fp16/bf16/fp32 output vector
+        N, K,
+        USE_S2: tl.constexpr,
+        BLOCK_N: tl.constexpr,
+        NUM_GROUPS: tl.constexpr,   # K // 128
+        BLOCK_PAIRS: tl.constexpr,  # 64 byte pairs = 128 elements
+    ):
+        """
+        Fused Register-Dequant Bit-Plane GEMV: y = W_bitplane @ x (zero FP16 weight writeback!).
+        Each program computes BLOCK_N output channels across all K // 128 E8M0 groups.
+        """
+        pid_nb = tl.program_id(0)
+        offs_n = pid_nb * BLOCK_N + tl.arange(0, BLOCK_N)
+        mask_n = offs_n < N
+        offs_p = tl.arange(0, BLOCK_PAIRS)  # 0..63
+        acc = tl.zeros((BLOCK_N,), dtype=tl.float32)
+
+        for g in tl.static_range(0, NUM_GROUPS):
+            x_base = g * (BLOCK_PAIRS * 2)
+            x_lo = tl.load(X_ptr + x_base + offs_p * 2).to(tl.float32)
+            x_hi = tl.load(X_ptr + x_base + offs_p * 2 + 1).to(tl.float32)
+
+            b_ptrs = offs_n[:, None] * (K // 2) + g * BLOCK_PAIRS + offs_p[None, :]
+            b0 = tl.load(P0_ptr + b_ptrs, mask=mask_n[:, None], other=0).to(tl.int32)
+            lo0 = ((b0 & 15) - 8).to(tl.float32)
+            hi0 = ((b0 >> 4) - 8).to(tl.float32)
+
+            ew = tl.load(Ew_ptr + offs_n * NUM_GROUPS + g, mask=mask_n, other=0).to(tl.int32)
+            scale = ((ew + 127) << 23).to(tl.float32, bitcast=True)
+
+            if USE_S2 == 1:
+                b1 = tl.load(P1_ptr + b_ptrs, mask=mask_n[:, None], other=0).to(tl.int32)
+                lo1 = ((b1 & 15) - 8).to(tl.float32)
+                hi1 = ((b1 >> 4) - 8).to(tl.float32)
+                dot_g = tl.sum((lo0 + lo1 * 0.0625) * x_lo[None, :] + (hi0 + hi1 * 0.0625) * x_hi[None, :], axis=1)
+            else:
+                dot_g = tl.sum(lo0 * x_lo[None, :] + hi0 * x_hi[None, :], axis=1)
+            acc += dot_g * scale
+
+        tl.store(Y_ptr + offs_n, acc, mask=mask_n)
+
 
 def encode_radix16_s2_e8m0(
     W: "torch.Tensor",
@@ -396,3 +443,47 @@ def triton_unpack_radix16_bitplane(
     val = w0.view(N, K // GROUP_SIZE, GROUP_SIZE) + w1.view(N, K // GROUP_SIZE, GROUP_SIZE) * 0.0625
     out.copy_((val * scale).reshape(N, K).to(out_dtype))
     return out
+
+
+def triton_bitplane_gemv(
+    x: "torch.Tensor",
+    p0_pack: "torch.Tensor",
+    p1_pack: Optional["torch.Tensor"],
+    ew_i8: "torch.Tensor",
+    out: Optional["torch.Tensor"] = None,
+) -> "torch.Tensor":
+    """
+    Fused Register-Dequant Bit-Plane GEMV for decode (`x` shape `[1, K]` or `[K]`).
+    Unpacks P0 (+ optional P1) + E8M0 directly in registers without materializing an FP16 weight
+    matrix to HBM. Falls back to `triton_unpack_radix16_bitplane` + `F.linear` for M > 1 or CPU.
+    """
+    if torch is None:
+        raise RuntimeError("PyTorch is required for triton_bitplane_gemv.")
+    N, K2 = int(p0_pack.shape[0]), int(p0_pack.shape[1])
+    K = K2 * 2
+    squeeze_1d = (x.ndim == 1)
+    x2 = x.unsqueeze(0) if squeeze_1d else x
+    M = int(x2.shape[0])
+    if _HAS_TRITON and p0_pack.is_cuda and M == 1:
+        y = out if out is not None else torch.empty((1, N), dtype=x.dtype, device=x.device)
+        use_s2 = 1 if p1_pack is not None else 0
+        p1_arg = p1_pack if p1_pack is not None else p0_pack
+        block_n = 16
+        grid = ((N + block_n - 1) // block_n,)
+        _triton_bitplane_gemv_kernel[grid](
+            x2.reshape(-1),
+            p0_pack,
+            p1_arg,
+            ew_i8,
+            y.reshape(-1),
+            N,
+            K,
+            USE_S2=use_s2,
+            BLOCK_N=block_n,
+            NUM_GROUPS=K // GROUP_SIZE,
+            BLOCK_PAIRS=64,
+        )
+        return y.squeeze(0) if squeeze_1d else y
+    W = triton_unpack_radix16_bitplane(p0_pack, p1_pack, ew_i8, dtype=x.dtype)
+    y = torch.nn.functional.linear(x2, W)
+    return y.squeeze(0) if squeeze_1d else y
