@@ -27,7 +27,11 @@ from pure_int_lib import (  # noqa: E402
     stdlib_q_dot,
     stdlib_q_unit_normalize,
 )
-from zero_exp_attention import stdlib_zero_exp_weights  # noqa: E402
+from zero_exp_attention import (  # noqa: E402
+    closed_form_e8m0_degree,
+    stdlib_e8m0_online_attention,
+    stdlib_zero_exp_weights,
+)
 
 
 class TestPureIntLibAndIntRLSMemory(unittest.TestCase):
@@ -151,6 +155,33 @@ class TestPureIntLibAndIntRLSMemory(unittest.TestCase):
         v = stdlib_q_unit_normalize([sp.one_q, sp.one_q, sp.one_q, sp.one_q], spec=sp)
         n2 = stdlib_q_dot(v, v, spec=sp)
         self.assertLessEqual(abs(n2 - sp.one_q), 4)
+
+    def test_e8m0_online_attention_closed_form_and_chunk_invariance(self) -> None:
+        """1-Pass E8M0 Bit-Shift Online Attention: exact Lagrange m*(b) & 0-ULP chunk invariance."""
+        self.assertEqual(closed_form_e8m0_degree(11), 4)
+        self.assertEqual(closed_form_e8m0_degree(24), 7)
+        self.assertEqual(closed_form_e8m0_degree(42), 11)
+        self.assertEqual(closed_form_e8m0_degree(48), 12)
+        self.assertEqual(closed_form_e8m0_degree(52), 13)
+
+        rng = PureIntSplitMix64(20261225)
+        def _rs(bits: int) -> int:
+            u = rng.next_u64() & ((1 << bits) - 1)
+            return u - (1 << (bits - 1))
+
+        T, D = 96, 12
+        s_raw = [_rs(16) for _ in range(T)]
+        for q_sh in (16, 26, 32):
+            sp = FixedPointSpec(q_shift=q_sh)
+            s_q = [x * (1 << (q_sh - 13)) for x in s_raw]
+            v_q = [[_rs(q_sh) * 3 for _ in range(D)] for _ in range(T)]
+            o16 = stdlib_e8m0_online_attention(s_q, v_q, chunk_size=16, spec=sp)
+            o32 = stdlib_e8m0_online_attention(s_q, v_q, chunk_size=32, spec=sp)
+            o64 = stdlib_e8m0_online_attention(s_q, v_q, chunk_size=64, spec=sp)
+            ofull = stdlib_e8m0_online_attention(s_q, v_q, chunk_size=128, spec=sp)
+            self.assertEqual(o16, o32)
+            self.assertEqual(o32, o64)
+            self.assertEqual(o32, ofull)
 
 
 if __name__ == "__main__":

@@ -33,32 +33,49 @@ from allint4.core import triton_pure_int as tpi
 
 
 @torch.no_grad()
-def encode_radix16_s2_e8m0(W_ext: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+def encode_radix16_s_e8m0(W_ext: torch.Tensor, S: int = 2) -> Tuple[torch.Tensor, torch.Tensor]:
     """
-    Offline boundary encoder: convert external weight matrix [N, K] into exact
-    S=2 hole-free Radix-16 INT4 planes + E8M0 exponents:
-      W ~= sum_g 2^(e_w[n,g]) * (w0 + w1 / 16),  w0, w1 in [-8, 7].
-    Uses exact bottom-up carry so residual clipping is 0%.
+    Parameter-free offline boundary encoder: convert external weight matrix [N, K] into exact
+    S-slice hole-free balanced Radix-16 INT4 planes + E8M0 exponents:
+      W ~= sum_g 2^(e_w[n,g]) * sum_{s=0}^{S-1} w_s * 16^(-s),  w_s in [-8, 7].
+    Uses exact balanced-radix analytical bounds (ZERO empirical constants!):
+      Q_max(S) = 7 * (16^S - 1) // 15,  Q_min(S) = -8 * (16^S - 1) // 15.
     """
+    if S < 1 or S > 8:
+        raise ValueError(f"S must be in [1, 8], got {S}")
     N, K = W_ext.shape
     assert K % 128 == 0, f"K={K} must be divisible by 128"
-    W_blk = W_ext.detach().to(torch.float32).view(N, K // 128, 128)
+    W_blk = W_ext.detach().to(torch.float64).view(N, K // 128, 128)
     max_abs = W_blk.abs().amax(dim=-1, keepdim=True).clamp(min=1e-30)
-    e_w = torch.ceil(torch.log2(max_abs / 7.4)).clamp(-32, 16)
-    delta1 = torch.pow(2.0, e_w) / 16.0
-    q_tot = torch.round(W_blk / delta1).clamp(-128, 127).to(torch.int32)
-    w1 = ((q_tot + 8) & 15) - 8
-    w0 = (q_tot - w1) >> 4
-    need_up = (w0 > 7).any(dim=-1, keepdim=True)
+    q_max_bal = (7 * ((1 << (4 * S)) - 1)) // 15
+    q_min_bal = -(8 * ((1 << (4 * S)) - 1)) // 15
+    shift_bot = 4 * (S - 1)
+    # Exact analytical maximum representable magnitude: Q_max(S) / 16^(S-1) = (112/15)*(1 - 16^(-S))
+    max_rep = float(q_max_bal) / float(1 << shift_bot)
+    e_w = torch.ceil(torch.log2(max_abs / max_rep)).clamp(-40, 20)
+    delta_bot = torch.pow(2.0, e_w - shift_bot)
+    q_tot = torch.round(W_blk / delta_bot).to(torch.int64)
+    need_up = ((q_tot > q_max_bal) | (q_tot < q_min_bal)).any(dim=-1, keepdim=True)
     if need_up.any():
         e_w = torch.where(need_up, e_w + 1.0, e_w)
-        delta1 = torch.pow(2.0, e_w) / 16.0
-        q_tot = torch.round(W_blk / delta1).clamp(-128, 127).to(torch.int32)
-        w1 = ((q_tot + 8) & 15) - 8
-        w0 = ((q_tot - w1) >> 4).clamp(-8, 7)
-    w_planes = torch.stack([w0.reshape(N, K), w1.reshape(N, K)], dim=0).to(torch.int8).contiguous()
+        delta_bot = torch.pow(2.0, e_w - shift_bot)
+        q_tot = torch.round(W_blk / delta_bot).clamp(q_min_bal, q_max_bal).to(torch.int64)
+    # Exact bottom-up balanced Radix-16 carry extraction (0% residual clipping)
+    rem = q_tot
+    planes_rev: List[torch.Tensor] = []
+    for _ in range(S):
+        d = ((rem + 8) & 15) - 8
+        planes_rev.append(d.reshape(N, K).to(torch.int8))
+        rem = (rem - d) >> 4
+    w_planes = torch.stack(list(reversed(planes_rev)), dim=0).contiguous()
     e_w_i8 = e_w.squeeze(-1).to(torch.int8).contiguous()
     return w_planes, e_w_i8
+
+
+@torch.no_grad()
+def encode_radix16_s2_e8m0(W_ext: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    """Convenience S=2 wrapper for `encode_radix16_s_e8m0(W_ext, S=2)`."""
+    return encode_radix16_s_e8m0(W_ext, S=2)
 
 
 @dataclass

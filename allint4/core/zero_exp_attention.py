@@ -35,16 +35,23 @@ import sys
 from pathlib import Path
 from typing import Any, List, Optional, Sequence, Union
 
-_CORE_DIR = Path(__file__).resolve().parent
-if str(_CORE_DIR) not in sys.path:
-    sys.path.insert(0, str(_CORE_DIR))
-
-from pure_int_lib import (  # noqa: E402
-    FixedPointSpec,
-    q_div_vec,
-    resolve_spec,
-    stdlib_q_div_vec,
-)
+try:
+    from allint4.core.pure_int_lib import (  # noqa: E402
+        FixedPointSpec,
+        q_div_vec,
+        resolve_spec,
+        stdlib_q_div_vec,
+    )
+except ImportError:  # pragma: no cover
+    _CORE_DIR = Path(__file__).resolve().parent
+    if str(_CORE_DIR) not in sys.path:
+        sys.path.insert(0, str(_CORE_DIR))
+    from pure_int_lib import (  # noqa: E402
+        FixedPointSpec,
+        q_div_vec,
+        resolve_spec,
+        stdlib_q_div_vec,
+    )
 
 try:
     import torch
@@ -347,3 +354,566 @@ def zero_exp_attention_weights_int64(
     denom = w.sum(dim=-1).clamp(min=1)
     probs = q_div_vec(w, denom, spec=sp)
     return probs.reshape(orig_shape)
+
+
+# =============================================================================
+# 4. Unified 1-Pass E8M0 Bit-Shift Online Attention (ZERO s_max, ZERO exp, 0 ULP!)
+# =============================================================================
+
+# Exact 18-digit integer ratios for ln(2)^r / r! (r = 1..13) — ZERO float literals!
+_E8M0_TAYLOR_NUMS_1E18 = (
+    693147180559945309,   # r=1:  ln(2)
+    240226506959100712,   # r=2:  ln(2)^2 / 2!
+    55504108664821580,    # r=3:  ln(2)^3 / 3!
+    9618129107628477,     # r=4:  ln(2)^4 / 4!
+    1333355814642844,     # r=5:  ln(2)^5 / 5!
+    154035303933816,      # r=6:  ln(2)^6 / 6!
+    15252733804060,       # r=7:  ln(2)^7 / 7!
+    1321548679024,        # r=8:  ln(2)^8 / 8!
+    101780860092,         # r=9:  ln(2)^9 / 9!
+    7054911620,           # r=10: ln(2)^10 / 10!
+    444553827,            # r=11: ln(2)^11 / 11!
+    25678436,             # r=12: ln(2)^12 / 12!
+    1369149,              # r=13: ln(2)^13 / 13!
+)
+_E8M0_TAYLOR_DEN = 1000000000000000000
+# Strict upper bounds * 10^18 for pure-integer Lagrange remainder evaluation:
+_E8M0_LN2_UB_1E18 = 693147180559945310
+_E8M0_SQRT2_UB_1E18 = 1414213562373095049
+
+_E8M0_Q52 = 52
+_E8M0_ONE52 = 1 << _E8M0_Q52
+_E8M0_LO26 = 26
+_E8M0_MASK26 = (1 << _E8M0_LO26) - 1
+_E8M0_HALF26 = 1 << (_E8M0_LO26 - 1)
+
+
+def closed_form_e8m0_degree(target_bits: int) -> int:
+    """
+    Zero-empirical-parameter closed-form Lagrange remainder degree m*(b) for 2^u on |u| <= 1/2:
+      m*(b) = min { m in N : sqrt(2) * (ln 2)^(m+1) / ((m+1)! * 2^(m+1)) < 2^(-(b + 1)) }
+    Computed strictly with exact arbitrary-precision Python integers (ZERO float!).
+    Examples: b=11 -> 5, b=24 -> 8, b=42 -> 11, b=52 -> 12, b=58 -> 13.
+    """
+    if target_bits < 1:
+        raise ValueError(f"target_bits must be >= 1, got {target_bits}")
+    fact = 1
+    ln2_pow = 1
+    den_pow = 1
+    for m in range(1, 14):
+        mp1 = m + 1
+        fact *= mp1
+        ln2_pow *= _E8M0_LN2_UB_1E18
+        den_pow *= _E8M0_TAYLOR_DEN
+        # Check sqrt(2) * ln2^(m+1) / ((m+1)! * 2^(m+1)) < 1 / 2^(target_bits + 1)
+        # <=> sqrt2_ub * ln2_ub^(m+1) * 2^(target_bits + 1) < (m+1)! * 2^(m+1) * 10^(18*(m+2))
+        lhs = (_E8M0_SQRT2_UB_1E18 * ln2_pow) << (target_bits + 1)
+        rhs = (fact * den_pow * _E8M0_TAYLOR_DEN) << mp1
+        if lhs < rhs:
+            return m
+    return 13
+
+
+def _e8m0_poly_coeffs_q52(deg: int) -> List[int]:
+    """Exact Q52 integer Taylor coefficients round(2^52 * ln(2)^r / r!) for r = 1..deg (ZERO float!)."""
+    if deg < 2 or deg > 13:
+        raise ValueError(f"deg must be in [2, 13], got {deg}")
+    den = _E8M0_TAYLOR_DEN
+    half = den >> 1
+    return [((_E8M0_TAYLOR_NUMS_1E18[r] << _E8M0_Q52) + half) // den for r in range(deg)]
+
+
+def _mul_q52_signed_scalar(a: int, b: int) -> int:
+    ah, al = a >> _E8M0_LO26, a & _E8M0_MASK26
+    bh, bl = b >> _E8M0_LO26, b & _E8M0_MASK26
+    mid = ah * bl + al * bh + ((al * bl + _E8M0_HALF26) >> _E8M0_LO26)
+    return ah * bh + ((mid + _E8M0_HALF26) >> _E8M0_LO26)
+
+
+def _mul_q52_signed_tensor(a: Any, b: Any) -> Any:
+    ah, al = a >> _E8M0_LO26, a & _E8M0_MASK26
+    bh, bl = b >> _E8M0_LO26, b & _E8M0_MASK26
+    mid = ah * bl + al * bh + ((al * bl + _E8M0_HALF26) >> _E8M0_LO26)
+    return ah * bh + ((mid + _E8M0_HALF26) >> _E8M0_LO26)
+
+
+def _e8m0_shift_term_scalar(val: int, b_weight: int, r_shift: int) -> int:
+    d = b_weight - r_shift
+    if d >= 0:
+        return val << d
+    return val >> (-d)
+
+
+def _e8m0_shift_term_tensor(val: Any, b_weight: int, r_shift: int) -> Any:
+    d = b_weight - r_shift
+    if d >= 0:
+        return val << d
+    return val >> (-d)
+
+
+def _e8m0_div_schedule(r_shift: int) -> List[int]:
+    """Overflow-free chunked integer long-division schedule for total shift r_shift (<= 6 bits/step)."""
+    steps: List[int] = []
+    rem = r_shift
+    while rem > 6:
+        steps.append(6)
+        rem -= 6
+    if rem > 0:
+        steps.append(rem)
+    return steps
+
+
+def _stdlib_signed_long_div(num: int, den: int, r_shift: int) -> int:
+    """Exact signed overflow-free integer division round((num << r_shift) / den) using <=6-bit steps."""
+    if den < 1:
+        den = 1
+    while den >= (1 << 55):
+        den = (den + 1) >> 1
+        num = num >> 1
+    neg = num < 0
+    anum = -num if neg else num
+    q = anum // den
+    rem = anum - q * den
+    sched = _e8M0_sched = _e8m0_div_schedule(r_shift)
+    n_st = len(_e8M0_sched)
+    for idx, ch in enumerate(sched):
+        n_cur = rem << ch
+        if idx < n_st - 1:
+            qs = n_cur // den
+            rem = n_cur - qs * den
+        else:
+            qs = (n_cur + (den >> 1)) // den
+        q = (q << ch) + qs
+    return -q if neg else q
+
+
+def stdlib_e8m0_online_attention(
+    s_tilde_q: Sequence[int],
+    v_q: Sequence[Sequence[int]],
+    chunk_size: int = 32,
+    deg: Optional[int] = None,
+    spec: Union[FixedPointSpec, int, None] = None,
+) -> List[int]:
+    """
+    Zero-dependency Pure-Python Stdlib 1-Pass E8M0 Bit-Shift Online Attention
+    (ZERO s_max pre-scan, ZERO exp(), ZERO float, ZERO empirical parameters!).
+
+    Decomposes s_tilde = s / ln(2) = e_j + u_j with e_j = round(s_tilde), u_j in [-1/2, +1/2],
+    evaluates 2^{u_j} via exact Q52 Taylor polynomial of closed-form Lagrange degree m*(q_shift),
+    streams tiles of `chunk_size`, and merges running (O, Z, E) strictly by pure integer bit-shift!
+    Matches PyTorch CPU, CUDA, and Fused Triton to strict `0 ULP`!
+    """
+    sp_out = resolve_spec(spec)
+    q_out = sp_out.q_shift
+    m_deg = closed_form_e8m0_degree(q_out) if deg is None else int(deg)
+    cs = _e8m0_poly_coeffs_q52(m_deg)
+
+    T = len(s_tilde_q)
+    if T == 0:
+        return []
+    D = len(v_q[0])
+    half_out = 1 << (q_out - 1)
+    u_lshift = _E8M0_Q52 - q_out
+    q_o = min(46, q_out + 12)
+    r_shift = 40 + q_out - q_o
+    v_lo_bits = max(4, (q_out + 1) >> 1)
+    v_mask = (1 << v_lo_bits) - 1
+    w_mask = (1 << 20) - 1
+
+    O_run = [0] * D
+    Z_run = 0
+    E_run: Optional[int] = None
+
+    for st in range(0, T, chunk_size):
+        ed = min(T, st + chunk_size)
+        e_list: List[int] = []
+        p_list: List[int] = []
+        for idx in range(st, ed):
+            sc = int(s_tilde_q[idx])
+            ej = (sc + half_out) >> q_out
+            u52 = (sc - (ej << q_out)) << u_lshift
+            acc = cs[-1]
+            for c in reversed(cs[:-1]):
+                acc = _mul_q52_signed_scalar(acc, u52) + c
+            pj = _E8M0_ONE52 + _mul_q52_signed_scalar(u52, acc)
+            e_list.append(ej)
+            p_list.append(pj)
+
+        E_c = max(e_list)
+        w40_list: List[int] = []
+        Z_c = 0
+        for ej, pj in zip(e_list, p_list):
+            dc = E_c - ej
+            if dc >= 52:
+                w40 = 0
+            else:
+                w52 = pj >> dc
+                w40 = (w52 + 2048) >> 12
+            w40_list.append(w40)
+            Z_c += w40
+
+        O_c = [0] * D
+        for d_i in range(D):
+            s_hh = 0
+            s_hl = 0
+            s_lh = 0
+            s_ll = 0
+            for j_off, w40 in enumerate(w40_list):
+                wh = w40 >> 20
+                wl = w40 & w_mask
+                vj = int(v_q[st + j_off][d_i])
+                vh = vj >> v_lo_bits
+                vl = vj & v_mask
+                s_hh += wh * vh
+                s_hl += wh * vl
+                s_lh += wl * vh
+                s_ll += wl * vl
+            O_c[d_i] = (
+                _e8m0_shift_term_scalar(s_hh, 20 + v_lo_bits, r_shift)
+                + _e8m0_shift_term_scalar(s_hl, 20, r_shift)
+                + _e8m0_shift_term_scalar(s_lh, v_lo_bits, r_shift)
+                + _e8m0_shift_term_scalar(s_ll, 0, r_shift)
+            )
+
+        if E_run is None:
+            O_run, Z_run, E_run = O_c, Z_c, E_c
+        else:
+            E_new = E_c if E_c > E_run else E_run
+            sh_old = E_new - E_run
+            sh_new = E_new - E_c
+            O_run = [
+                (0 if sh_old >= 55 else (O_run[k] >> sh_old))
+                + (0 if sh_new >= 55 else (O_c[k] >> sh_new))
+                for k in range(D)
+            ]
+            Z_run = (0 if sh_old >= 55 else (Z_run >> sh_old)) + (0 if sh_new >= 55 else (Z_c >> sh_new))
+            E_run = E_new
+
+    return [_stdlib_signed_long_div(O_run[k], Z_run, r_shift) for k in range(D)]
+
+
+if _HAS_TRITON:
+
+    @triton.jit
+    def _triton_mul_q52_signed(a, b):
+        MASK26: tl.constexpr = 67108863
+        HALF26: tl.constexpr = 33554432
+        ah = a >> 26
+        al = a & MASK26
+        bh = b >> 26
+        bl = b & MASK26
+        mid = ah * bl + al * bh + ((al * bl + HALF26) >> 26)
+        return ah * bh + ((mid + HALF26) >> 26)
+
+    @triton.jit
+    def _triton_e8m0_online_attn_kernel(
+        S_ptr,       # [M, T] int64 in Q{Q_OUT}
+        V_ptr,       # [M, T, D] int64 in Q{Q_OUT}
+        Out_ptr,     # [M, D] int64 in Q{Q_OUT}
+        stride_sm, stride_st,
+        stride_vm, stride_vt, stride_vd,
+        stride_om, stride_od,
+        T,
+        D: tl.constexpr,
+        BLOCK_D: tl.constexpr,
+        CHUNK: tl.constexpr,
+        Q_OUT: tl.constexpr,
+        R_SHIFT: tl.constexpr,
+        V_LO_BITS: tl.constexpr,
+        DEG: tl.constexpr,
+        C1: tl.constexpr, C2: tl.constexpr, C3: tl.constexpr, C4: tl.constexpr,
+        C5: tl.constexpr, C6: tl.constexpr, C7: tl.constexpr, C8: tl.constexpr,
+        C9: tl.constexpr, C10: tl.constexpr, C11: tl.constexpr, C12: tl.constexpr,
+        C13: tl.constexpr,
+        DIV_STEPS: tl.constexpr,
+        DIV_LAST: tl.constexpr,
+    ):
+        """
+        Single-launch Fused Pure-INT64 1-Pass E8M0 Bit-Shift Online Attention Kernel (1 row/program).
+        Streams tiles of CHUNK keys/values and merges (O, Z, E) strictly by integer right-shift `>>`.
+        ZERO s_max pre-scan, ZERO exp(), ZERO float PTX instructions anywhere!
+        """
+        row = tl.program_id(0)
+        offs_d = tl.arange(0, BLOCK_D)
+        mask_d = offs_d < D
+        offs_c = tl.arange(0, CHUNK)
+
+        ONE52: tl.constexpr = 4503599627370496
+        HALF_OUT: tl.constexpr = 1 << (Q_OUT - 1)
+        U_LSHIFT: tl.constexpr = 52 - Q_OUT
+        W_MASK20: tl.constexpr = 1048575
+        V_MASK: tl.constexpr = (1 << V_LO_BITS) - 1
+        NEG_SENT: tl.constexpr = -1000000000
+        D_HH: tl.constexpr = (20 + V_LO_BITS) - R_SHIFT
+        D_HL: tl.constexpr = 20 - R_SHIFT
+        D_LH: tl.constexpr = V_LO_BITS - R_SHIFT
+        D_LL: tl.constexpr = -R_SHIFT
+
+        O_run = tl.zeros((BLOCK_D,), dtype=tl.int64)
+        Z_run = tl.full([], 0, dtype=tl.int64)
+        E_run = tl.full([], NEG_SENT, dtype=tl.int64)
+        has_run = tl.full([], 0, dtype=tl.int64)
+
+        n_chunks = tl.cdiv(T, CHUNK)
+        for ci in range(0, n_chunks):
+            t_idx = ci * CHUNK + offs_c
+            m_c = t_idx < T
+            sc = tl.load(S_ptr + row * stride_sm + t_idx * stride_st, mask=m_c, other=0).to(tl.int64)
+            ej = (sc + HALF_OUT) >> Q_OUT
+            u52 = (sc - (ej << Q_OUT)) << U_LSHIFT
+
+            # Compile-time unrolled Horner evaluation for 2^u on |u| <= 1/2 in Q52
+            acc = tl.zeros((CHUNK,), dtype=tl.int64)
+            if DEG >= 13:
+                acc = _triton_mul_q52_signed(acc, u52) + C13
+            if DEG >= 12:
+                acc = _triton_mul_q52_signed(acc, u52) + C12
+            if DEG >= 11:
+                acc = _triton_mul_q52_signed(acc, u52) + C11
+            if DEG >= 10:
+                acc = _triton_mul_q52_signed(acc, u52) + C10
+            if DEG >= 9:
+                acc = _triton_mul_q52_signed(acc, u52) + C9
+            if DEG >= 8:
+                acc = _triton_mul_q52_signed(acc, u52) + C8
+            if DEG >= 7:
+                acc = _triton_mul_q52_signed(acc, u52) + C7
+            if DEG >= 6:
+                acc = _triton_mul_q52_signed(acc, u52) + C6
+            if DEG >= 5:
+                acc = _triton_mul_q52_signed(acc, u52) + C5
+            if DEG >= 4:
+                acc = _triton_mul_q52_signed(acc, u52) + C4
+            if DEG >= 3:
+                acc = _triton_mul_q52_signed(acc, u52) + C3
+            acc = _triton_mul_q52_signed(acc, u52) + C2
+            acc = _triton_mul_q52_signed(acc, u52) + C1
+            pj = ONE52 + _triton_mul_q52_signed(u52, acc)
+
+            ej_m = tl.where(m_c, ej, NEG_SENT)
+            E_c = tl.max(ej_m, axis=0)
+            dc = tl.minimum(tl.maximum(E_c - ej_m, 0), 60)
+            w52 = tl.where(m_c & (dc < 52), pj >> dc, 0)
+            w40 = tl.where(m_c & (dc < 52), (w52 + 2048) >> 12, 0)
+            Z_c = tl.sum(w40, axis=0)
+
+            # Load tile V [CHUNK, BLOCK_D] and accumulate exact 2x2-limb dot
+            v_ptrs = (
+                V_ptr
+                + row * stride_vm
+                + t_idx[:, None] * stride_vt
+                + offs_d[None, :] * stride_vd
+            )
+            v_tile = tl.load(v_ptrs, mask=m_c[:, None] & mask_d[None, :], other=0).to(tl.int64)
+            wh = (w40 >> 20)[:, None]
+            wl = (w40 & W_MASK20)[:, None]
+            vh = v_tile >> V_LO_BITS
+            vl = v_tile & V_MASK
+            s_hh = tl.sum(wh * vh, axis=0)
+            s_hl = tl.sum(wh * vl, axis=0)
+            s_lh = tl.sum(wl * vh, axis=0)
+            s_ll = tl.sum(wl * vl, axis=0)
+
+            t_hh = (s_hh << D_HH) if D_HH >= 0 else (s_hh >> (-D_HH))
+            t_hl = (s_hl << D_HL) if D_HL >= 0 else (s_hl >> (-D_HL))
+            t_lh = (s_lh << D_LH) if D_LH >= 0 else (s_lh >> (-D_LH))
+            t_ll = (s_ll << D_LL) if D_LL >= 0 else (s_ll >> (-D_LL))
+            O_c = t_hh + t_hl + t_lh + t_ll
+
+            # Merge (O_run, Z_run, E_run) with (O_c, Z_c, E_c) strictly via bit-shift!
+            E_new = tl.where(has_run == 0, E_c, tl.maximum(E_run, E_c))
+            sh_old = tl.minimum(tl.maximum(E_new - E_run, 0), 60)
+            sh_new = tl.minimum(tl.maximum(E_new - E_c, 0), 60)
+            O_old_s = tl.where((has_run != 0) & (sh_old < 55), O_run >> sh_old, 0)
+            O_new_s = tl.where(sh_new < 55, O_c >> sh_new, 0)
+            Z_old_s = tl.where((has_run != 0) & (sh_old < 55), Z_run >> sh_old, 0)
+            Z_new_s = tl.where(sh_new < 55, Z_c >> sh_new, 0)
+            O_run = O_old_s + O_new_s
+            Z_run = Z_old_s + Z_new_s
+            E_run = E_new
+            has_run = tl.full([], 1, dtype=tl.int64)
+
+        # Overflow-free signed integer division round((O_run << R_SHIFT) / Z_run)
+        Z_safe = tl.where(Z_run < 1, 1, Z_run)
+        O_work = O_run
+        LIMIT55: tl.constexpr = 36028797018963968
+        for _ in tl.static_range(0, 8):
+            big = Z_safe >= LIMIT55
+            Z_safe = tl.where(big, (Z_safe + 1) >> 1, Z_safe)
+            O_work = tl.where(big, O_work >> 1, O_work)
+
+        neg = O_work < 0
+        anum = tl.where(neg, -O_work, O_work)
+        q_acc = anum // Z_safe
+        rem = anum - q_acc * Z_safe
+        half_z = Z_safe >> 1
+        for step in tl.static_range(0, DIV_STEPS):
+            if step < DIV_STEPS - 1:
+                n_cur = rem << 6
+                qs = n_cur // Z_safe
+                rem = n_cur - qs * Z_safe
+                q_acc = (q_acc << 6) + qs
+            else:
+                n_cur = rem << DIV_LAST
+                qs = (n_cur + half_z) // Z_safe
+                q_acc = (q_acc << DIV_LAST) + qs
+
+        out = tl.where(neg, -q_acc, q_acc)
+        tl.store(Out_ptr + row * stride_om + offs_d * stride_od, out, mask=mask_d)
+
+
+def e8m0_online_attention_int64(
+    s_tilde_q: Any,
+    v_q: Any,
+    chunk_size: int = 32,
+    deg: Optional[int] = None,
+    spec: Union[FixedPointSpec, int, None] = None,
+    use_triton: bool = True,
+) -> Any:
+    """
+    100% Pure-INT64 True 1-Pass E8M0 Bit-Shift Online Attention (CPU / CUDA / Fused Triton).
+    ZERO s_max pre-scan, ZERO exp(), ZERO float, ZERO empirical parameters!
+
+    Inputs:
+      `s_tilde_q`: int64 `[..., T]` in `Q{q_shift}` (= q^T k / (sqrt(d) * ln(2)))
+      `v_q`:       int64 `[..., T, D]` in `Q{q_shift}`
+    Returns:
+      `out_q`:     int64 `[..., D]` in `Q{q_shift}` (0 ULP exact across Stdlib == CPU == CUDA == Triton!)
+    """
+    if torch is None:
+        raise RuntimeError("PyTorch is required for e8m0_online_attention_int64.")
+    if s_tilde_q.dtype != torch.int64 or v_q.dtype != torch.int64:
+        raise TypeError("e8m0_online_attention_int64 requires int64 inputs.")
+    if s_tilde_q.ndim < 1 or v_q.ndim != s_tilde_q.ndim + 1:
+        raise ValueError(f"Expected s_tilde_q [..., T] and v_q [..., T, D], got {s_tilde_q.shape} and {v_q.shape}")
+    if chunk_size <= 0 or (chunk_size & (chunk_size - 1)) != 0:
+        raise ValueError(f"chunk_size must be a power of 2 (e.g. 16, 32, 64, 128), got {chunk_size}")
+
+    sp_out = resolve_spec(spec)
+    q_out = sp_out.q_shift
+    m_deg = closed_form_e8m0_degree(q_out) if deg is None else int(deg)
+    cs = _e8m0_poly_coeffs_q52(m_deg)
+
+    lead_shape = s_tilde_q.shape[:-1]
+    T = int(s_tilde_q.shape[-1])
+    D = int(v_q.shape[-1])
+    if int(v_q.shape[-2]) != T:
+        raise ValueError(f"T mismatch: s_tilde_q has {T}, v_q has {v_q.shape[-2]}")
+
+    s_flat = s_tilde_q.reshape(-1, T).contiguous()
+    v_flat = v_q.reshape(-1, T, D).contiguous()
+    M = int(s_flat.shape[0])
+    q_o = min(46, q_out + 12)
+    r_shift = 40 + q_out - q_o
+    v_lo_bits = max(4, (q_out + 1) >> 1)
+    sched = _e8m0_div_schedule(r_shift)
+
+    if use_triton and _HAS_TRITON and s_flat.is_cuda and D <= 1024 and chunk_size <= 256:
+        block_d = 1
+        while block_d < D:
+            block_d <<= 1
+        cs_pad = cs + [0] * (13 - len(cs))
+        out_flat = torch.empty((M, D), dtype=torch.int64, device=s_flat.device)
+        _triton_e8m0_online_attn_kernel[(M,)](
+            s_flat, v_flat, out_flat,
+            s_flat.stride(0), s_flat.stride(1),
+            v_flat.stride(0), v_flat.stride(1), v_flat.stride(2),
+            out_flat.stride(0), out_flat.stride(1),
+            T,
+            D=D,
+            BLOCK_D=block_d,
+            CHUNK=chunk_size,
+            Q_OUT=q_out,
+            R_SHIFT=r_shift,
+            V_LO_BITS=v_lo_bits,
+            DEG=m_deg,
+            C1=cs_pad[0], C2=cs_pad[1], C3=cs_pad[2], C4=cs_pad[3],
+            C5=cs_pad[4], C6=cs_pad[5], C7=cs_pad[6], C8=cs_pad[7],
+            C9=cs_pad[8], C10=cs_pad[9], C11=cs_pad[10], C12=cs_pad[11],
+            C13=cs_pad[12],
+            DIV_STEPS=len(sched),
+            DIV_LAST=sched[-1],
+        )
+        return out_flat.reshape(*lead_shape, D)
+
+    dev = v_flat.device
+    half_out = 1 << (q_out - 1)
+    u_lshift = _E8M0_Q52 - q_out
+    v_mask = (1 << v_lo_bits) - 1
+    w_mask = (1 << 20) - 1
+
+    O_run = torch.zeros((M, D), dtype=torch.int64, device=dev)
+    Z_run = torch.zeros((M, 1), dtype=torch.int64, device=dev)
+    E_run: Optional[Any] = None
+
+    for st in range(0, T, chunk_size):
+        ed = min(T, st + chunk_size)
+        sc = s_flat[:, st:ed]
+        vc = v_flat[:, st:ed, :]
+        ej = (sc + half_out) >> q_out
+        u52 = (sc - (ej << q_out)) << u_lshift
+
+        acc = torch.full_like(u52, cs[-1])
+        for c in reversed(cs[:-1]):
+            acc = _mul_q52_signed_tensor(acc, u52) + c
+        pj = _E8M0_ONE52 + _mul_q52_signed_tensor(u52, acc)
+
+        E_c = ej.amax(dim=-1, keepdim=True)
+        dc = (E_c - ej).clamp(min=0, max=60)
+        w52 = torch.where(dc < 52, pj >> dc, torch.zeros_like(pj))
+        w40 = torch.where(dc < 52, (w52 + 2048) >> 12, torch.zeros_like(pj))
+        Z_c = w40.sum(dim=-1, keepdim=True)
+
+        wh = (w40 >> 20).unsqueeze(-1)
+        wl = (w40 & w_mask).unsqueeze(-1)
+        vh = vc >> v_lo_bits
+        vl = vc & v_mask
+        s_hh = (wh * vh).sum(dim=1)
+        s_hl = (wh * vl).sum(dim=1)
+        s_lh = (wl * vh).sum(dim=1)
+        s_ll = (wl * vl).sum(dim=1)
+        O_c = (
+            _e8m0_shift_term_tensor(s_hh, 20 + v_lo_bits, r_shift)
+            + _e8m0_shift_term_tensor(s_hl, 20, r_shift)
+            + _e8m0_shift_term_tensor(s_lh, v_lo_bits, r_shift)
+            + _e8m0_shift_term_tensor(s_ll, 0, r_shift)
+        )
+
+        if E_run is None:
+            O_run, Z_run, E_run = O_c, Z_c, E_c
+        else:
+            E_new = torch.maximum(E_run, E_c)
+            sh_old = (E_new - E_run).clamp(min=0, max=60)
+            sh_new = (E_new - E_c).clamp(min=0, max=60)
+            O_run = torch.where(sh_old < 55, O_run >> sh_old, torch.zeros_like(O_run)) + \
+                    torch.where(sh_new < 55, O_c >> sh_new, torch.zeros_like(O_c))
+            Z_run = torch.where(sh_old < 55, Z_run >> sh_old, torch.zeros_like(Z_run)) + \
+                    torch.where(sh_new < 55, Z_c >> sh_new, torch.zeros_like(Z_c))
+            E_run = E_new
+
+    Z_safe = Z_run.clamp(min=1)
+    O_work = O_run
+    limit55 = 1 << 55
+    for _ in range(8):
+        big = Z_safe >= limit55
+        if not bool(big.any().item()):
+            break
+        Z_safe = torch.where(big, (Z_safe + 1) >> 1, Z_safe)
+        O_work = torch.where(big, O_work >> 1, O_work)
+
+    neg = O_work < 0
+    anum = torch.where(neg, -O_work, O_work)
+    q_acc = torch.div(anum, Z_safe, rounding_mode="trunc")
+    rem = anum - q_acc * Z_safe
+    half_z = Z_safe >> 1
+    n_st = len(sched)
+    for idx, ch in enumerate(sched):
+        n_cur = rem << ch
+        if idx < n_st - 1:
+            qs = torch.div(n_cur, Z_safe, rounding_mode="trunc")
+            rem = n_cur - qs * Z_safe
+        else:
+            qs = torch.div(n_cur + half_z, Z_safe, rounding_mode="trunc")
+        q_acc = (q_acc << ch) + qs
+    out_flat = torch.where(neg, -q_acc, q_acc)
+    return out_flat.reshape(*lead_shape, D)

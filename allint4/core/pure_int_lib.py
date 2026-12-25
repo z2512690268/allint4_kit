@@ -125,6 +125,8 @@ def resolve_spec(spec: Union[FixedPointSpec, int, None] = None) -> FixedPointSpe
         return DEFAULT_SPEC
     if isinstance(spec, FixedPointSpec):
         return spec
+    if hasattr(spec, "q_shift") and hasattr(spec, "l2_q_shift"):
+        return FixedPointSpec(q_shift=int(spec.q_shift), l2_q_shift=int(spec.l2_q_shift))
     return FixedPointSpec(q_shift=int(spec))
 
 
