@@ -146,9 +146,9 @@
    - **100% 零浮点端到端训练与纯整数优化器**：[allint4/core/pure_int_train.py](allint4/core/pure_int_train.py) 与 [allint4/core/orthfisher_e8m0_adamw.py](allint4/core/orthfisher_e8m0_adamw.py) 实现了零浮点张量、零 PyTorch 浮点 autograd 的完整训练闭环（`S=2` INT4 前向 + 纯整数 Cross-Entropy + 块指数 `E8M0` 全算子解析反传 + 纯整数 `OrthFisherE8M0SRAdamW` + 纯整数主权重更新与重打包 + `int64` DDP 梯度同步）：H20 40 步同初始化对比中，纯整数 Loss 从 `5.56280` 降至 **`0.00626`**（FP32 AdamW `0.00631`），叠加纯整数 2 步 Newton-Schulz（CPU == CUDA `0 ULP`）后降至 **`0.00498`**（反超 FP32 AdamW `21.1%`）。
    - **诚实自查缺口**：① `pure_int_train.py` 当前反传 `dX/dW` 使用通用 `16×16` 纯 `int64` Triton 核，尚未做成面向 7B+ 规模的分块 INT4 Tensor Core 反传融合核；② 旧版兼容入口（`allint4/inference/run.py` / `backend_ops.py` / `ucmc_clean_engine.py`）仍保留浮点包装以兼容存量打包权重。
 
-5. **`UCMC-Ω` 与 KV Cache 的未解架构耦合（NIAH 召回失效与 RTL 算子不等价）**：
-   - 本仓库同时存在“试图替代注意力与 KV 的 `UCMC-Ω`”以及“针对存量 Transformer 的 KV 位平面量化”，这暴露出**长短程记忆机制在理论底层尚未完成统一**；
-   - `UCMC-CleanEngine` 在 `Qwen3-8B` / `Llama-3.1-8B` 上 NIAH 为 `3/3`，但在 `Qwen2.5-7B-Instruct` 上实测为 **`0/3`**；Verilog 原型 `ucmc_conformal_mixer.v` 仅实现同拍门控，与 Python 端 $`O(T^2)`$ 算子不等价，不可混报。**开放问题**：如何构造非 KV、非 Softmax 但保持精确大海捞针召回的纯整数记忆形式。
+5. **`UCMC-Ω` 与 KV Cache 的分层统一（`IntRLS-Ω` + `BitPlane-INT4` L2）与存量 RoPE+Softmax 适用边界**：
+   - **原生零 RoPE / 零 Softmax 纯整数记忆统一**：新建动态精度纯 `int64` 基础库（[allint4/core/pure_int_lib.py](allint4/core/pure_int_lib.py)，支持 `FixedPointSpec(q_shift)` 动态切换 `Q8..Q52`、无浮点 IEEE-754 位域解码与静态 AST 零浮点审计）和统一双层纯整数记忆引擎（[allint4/core/int_rls_memory.py](allint4/core/int_rls_memory.py)，`0` 浮点字面量、`0` 浮点张量）。L1 维护正则化 `IntRLS-Ω` $O(1)$ 关联状态 $(S_t, Q_t)$（$0 \preceq Q_t \preceq I$，受香农鸽笼上限 `l1_count < d` 与条件数守卫 $\gamma_t = k_t^\top Q_{t-1} k_t \ge \gamma_{\min}$ 约束）；超容量或病态 Key 自动溢出至物理 `S=2` 无洞 Radix-16 `uint8` 位平面 L2（`1.0 B/elem`，支持 $O(1)$ 丢弃 Plane 1 减半至 `0.5 B/elem`），并由无除法/无开方纯 `int64` 留一法 Z-score 路由。H20 真机验证：① 4 阶解耦（$d=64, T=4096$）上，旧 EMA `UCMC-Ω` 崩至 `1.6%–12.5%`、单遍 DeltaNet 在 $M=128$ 跌至 `53.1%`，而 `IntRLS-Ω + L2` 在 $M=8..128$ 全程 **`100.0%`**；② 对抗带噪查询（$\sigma \le 0.50$）+ 强相关 Key（$\rho \in [0, 0.75]$）全 9 组 **`99.0%–100.0%`**（$\rho=0.75$ MSE 降 **`44.7×`**）；③ `Q16 / Q26 / Q32 / Q40 / Q48` 五档动态精度达成 **Stdlib == CPU == CUDA == 融合 Triton 严格 `0 ULP`**（`Q48` 精度达 `1.78e-14`，写入 `0.169 ms/tok`、L1 读取 `0.074 ms/tok`）；④ MQAR `16×` 长度外推（$T=256 \to 4096, M=16..64$）`15/15` 全 **`100.0%`**。
+   - **存量预训练 RoPE + Softmax 模型证伪边界与未决项**：在 H20 真机 `Qwen2.5-7B-Instruct` 4K NIAH 上实测证明，存量预训练模型因 RoPE 持续旋转 Key 子空间且 Softmax 高度非线性，事后直接套线性 L1 的输出余弦仅 **`0.05–0.42`**，且旋转后的方向性 $\gamma_t$ 无法替代 RoPE 不变范数 `‖k-mean‖`（`0/12` vs `11/12`；此外 `L=0` 因 `k_proj.bias` 导致 `MeanCos=0.9947`、`EffRank95=1/128` 是旧 `UCMC-CleanEngine` `0/3` 的根因之一）。因此**存量预训练 RoPE+Softmax 模型必须沿用位平面 KV Cache + 纯整数 Softmax，不可强套事后线性状态替换**；另 Verilog 原型 `ucmc_conformal_mixer.v` 尚未升级为 `IntRLS-Ω` RTL 算子，且大规模从头预训练验证仍待开展。
 
 6. **算力/能耗边界、$S=1$ 的 `FP4` 优势与控制流剔除**：
    - **单切片 `T1` 不是无损的，且 $S=1$ 平滑分布下 `FP4_E2M1` 领先 `0.8–3.3 dB`**；无洞 `INT4` 仅在 $S=2$（`+4.8–12.3 dB`）与 $`H_{128}`$ 旋转离群值（`+9.16 dB`）上占优。
@@ -168,7 +168,7 @@
 | 机制 / 方向 | 关键先驱与 2026 最新对标文献 | 本仓库的真实增量（未重复部分） | 仍未攻克的缺口 |
 | :--- | :--- | :--- | :--- |
 | **块浮点 `E8M0` + 多片累加** | OCP MXFP (`2023`)；Ozaki Scheme (`2012`)；`arXiv:2608.06812` (*Base-13 FP4 Ozaki*, `2026`) | 证明 `Prop 4-FP4` 鸽笼相变（与 `2608.06812` 互印）；把 `E8M0` + $`H_{128}`$ + 无洞 Radix-16 列式位平面统一为单份零拷贝布局。 | 无原生多片 INT4 硬件时商用 GPU 高并发吞吐受限。 |
-| **精确结合律与纯整数非线性** | Kulisch (`1971`)；ExBLAS (`2015`)；I-BERT (`ICML 2021`)；I-ViT (`ICCV 2023`)；`arXiv:2608.13756` (*Integer Alibi*, `2026`)；`arXiv:2606.17781` (*MIVE*, `2026`)；`Zenodo 23986736` (`2026`) | `Theorem 7-Exact` 防 `(u,-u,u)` 溢出充要条件 + 静态精度类型校验 + `int_nonlinear.py` 端到端零浮点原型验证。 | 缺少 GPU 融合纯整数非线性核与 7B+ 全栈零浮点实测。 |
+| **精确结合律与纯整数非线性** | Kulisch (`1971`)；ExBLAS (`2015`)；I-BERT (`ICML 2021`)；I-ViT (`ICCV 2023`)；`arXiv:2608.13756` (*Integer Alibi*, `2026`)；`arXiv:2606.17781` (*MIVE*, `2026`)；`Zenodo 23986736` (`2026`) | `Theorem 7-Exact` 防 `(u,-u,u)` 溢出充要条件 + 静态精度类型校验 + `pure_int_lib.py`（动态 `Q8..Q52` 零浮点库）+ `triton_pure_int.py`（`Q58/Q52` 击穿 `FP64`）+ `Qwen3-8B` 全栈零浮点推理与纯整数训练闭环。 | 商用 GPU 标量 `int64` 线性核吞吐慢于 cuBLAS，尚未切到原生多片 INT4 硬件核。 |
 | **三项主方程与边界翻转律** | Fisher 量化（BRECQ / SqueezeLLM）；`arXiv:2607.01478` (*Boundary-Aware Quant*, `2026`)；`EMNLP 2026` (*Displacement Is Not Direction*)；`arXiv:2604.13440` & `2609.25916` (`2026`) | 首次把微观格式、介观 Fisher 注水与宏观边际密度 $`\kappa_{\mathrm{corr}}\sqrt{\overline{\mathrm{KL}}}`$ 合并为零自由参数闭式方程，并在 6 模型 × 14,042 MMLU 验证。 | 大扰动 T1 下对角 Fisher 受层内非对角 Hessian、跨层 `RMSNorm` 与 $`\kappa_4`$ 耦合影响。 |
 | **长程 CoT 翻转传播与自洽方差** | `arXiv:2606.00206` & `EMNLP 2026` (*Quantization Inflates Reasoning*)；`IEEE Access 2026` (*Same Request, Different Answer*) | 提出剩余视界积分 $`F_{\mathrm{ans}}=q_0\Phi(hL)`$ 与 `+1 bit / 2× 链长` 相变律，并用首次分叉切回 FP32 因果实验分离 $`p_{\mathrm{path}}`$ 与直接破坏。 | 需在 4K–16K 长推理链上验证 T2→T3 相变预测。 |
 | **嵌套渐进晶格位平面 (`E8`)** | Conway–Sloane (`1982–83`)；QuIP# (`ICML 2024`)；`arXiv:2603.11021` (*Leech VQ*)；`arXiv:2610.15384` (*E8 KV*) & `2610.27699` (*E8-QAT*, `2026`) | 首次实现严格等比特（`4.000 S b/dim`）进位嵌套渐进 $`E_8/16^S E_8`$ + `E8M0` + `0-ULP Q32`，在 7B/8B MMLU 上零额外比特降 KL `1.31×–1.99×`。 | 需离线进位编码；尚无融合 GPU/RTL 实时解包核。 |
@@ -199,7 +199,7 @@ python3 benchmarks/reproduce_three_term_law.py
 ```text
 allint4_kit/
 ├── allint4/
-│   ├── core/          # 列式 Radix-16 切片、OrthFisherE8M0、Q32 精确累加、UCMC-Ω 原型
+│   ├── core/          # 动态精度零浮点库(Q8..Q52)、IntRLS-Ω+L2位平面记忆、列式Radix-16、OrthFisherE8M0、Q32、纯整数训练与Triton核
 │   ├── inference/     # 模型转换、KV Cache 与推理入口
 │   ├── ucmc/          # 编解码器、冷归档与显存预算管理
 │   ├── systems/       # 跨领域系统原型（存储、ANN、通信、3DGS、VR、ZKML、类型检查）
