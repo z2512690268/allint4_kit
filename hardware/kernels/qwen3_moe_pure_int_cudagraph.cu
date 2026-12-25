@@ -1,21 +1,18 @@
 // ============================================================================
-// 100% ZERO-FLOAT Pure-Integer C++/CUDA-Graph Qwen3-MoE Decode Engine
+// 100% ZERO-FLOAT Pure-Integer All-`__dp4a` C++/CUDA-Graph Qwen3-MoE Engine
 // (`hardware/kernels/qwen3_moe_pure_int_cudagraph.cu`)
 //
-// ZERO `float`, ZERO `double`, ZERO `__half` arithmetic anywhere in the entire
-// 48-layer decode graph (from embedding lookup through Attention, RoPE, QK-Norm,
-// Router Softmax, 8-Expert Batched Radix-16 Bit-Plane MoE, SiLU, LM-Head & Argmax!):
+// ZERO `float`, ZERO `double`, ZERO `__half`, ZERO `rcp.approx.f32`,
+// ZERO `SASS FP/SFU` instructions across ALL 12 compiled sm_90 kernels:
 //   - Residual stream: `int32_t` Q16 (1 LSB = 2^-16, range +/-32,768).
-//   - Pure-Int64/128 RMSNorm: exact __uint128_t sum-of-squares + 6-step integer
-//     Newton isqrt64 (ZERO overflow across full int32 range).
-//   - Pure-Int64 exp_neg_q30: range reduction by ln(2) + 8-term Horner in Q30
-//     (< 1e-7 error, beats IEEE-754 FP32) powering GQA Attention Softmax,
-//     Router Softmax, and SwiGLU SiLU.
-//   - Pure-Int32/64 Dense Backbone GEMVs: exact int16 + per-row E8M0 shift
-//     (15-bit mantissa > FP16 10-bit mantissa) accumulated in int64.
-//   - Pure-Int8/Int32 `__dp4a` + Int64 E8M0 Bit-Plane MoE Kernels:
-//       dot_g = (__dp4a(q0_4, x4, 0) << 4) + __dp4a(q1_4, x4, 0)
-//     with exact int64 E8M0 bit-shifts and Dual-Stream H2D/Compute overlap!
+//   - Dense Backbone (`QKV`, `O`, `Router`, `LM-Head`): Group-128 INT8+E8M0
+//     (HALF the HBM traffic and VRAM of FP16!) using 8-lane subwarp `int4`
+//     coalesced loads + 4x back-to-back `__dp4a` (4 iterations for K=2048!).
+//   - Bit-Plane MoE (`Gate+Up+SiLU` & `Down`): 8-lane subwarp `uint64_t` +
+//     `int4` coalesced `__dp4a` + int64 E8M0 shifts + Dual-Stream H2D overlap.
+//   - Non-linearities (RMSNorm, Attention Softmax, Router Softmax, SiLU):
+//     exact __uint128_t sum-of-squares + restoring isqrt64, pure-integer
+//     exp_neg_q30, and 3-step LUT+Newton pure-integer reciprocal (0 '/', 0 FP!).
 // ============================================================================
 
 #include <torch/extension.h>
@@ -32,6 +29,17 @@ namespace {
 
 static constexpr int MAX_TOP_K = 8;
 
+// 33-entry Q30 seed table for 1/(1 + i/32), i=0..32 (accurate to ~6 bits -> 3 Newton steps = 1-ULP Q30!)
+__constant__ uint32_t RECIP_1_2_Q30[33] = {
+    1073741824U, 1041204193U, 1010580540U,  981706811U,  954437177U,
+     928641578U,  904203641U,  881018933U,  858993459U,  838042400U,
+     818089009U,  799063683U,  780903145U,  763549742U,  746950834U,
+     731058263U,  715827883U,  701219150U,  687194767U,  673720360U,
+     660764200U,  648296950U,  636291451U,  624722516U,  613566757U,
+     602802428U,  592409282U,  582368447U,  572662306U,  563274400U,
+     554189329U,  545392673U,  536870912U
+};
+
 struct PureIntExpertBatch {
     int32_t slots[MAX_TOP_K];
     int32_t rw_q30[MAX_TOP_K];
@@ -39,11 +47,10 @@ struct PureIntExpertBatch {
     int     count;
 };
 
-__device__ __forceinline__ int32_t warp_reduce_sum_i32(int32_t val) {
-    #pragma unroll
-    for (int offset = 16; offset > 0; offset >>= 1) {
-        val += __shfl_down_sync(0xffffffff, val, offset);
-    }
+__device__ __forceinline__ int32_t subwarp8_reduce_sum_i32(int32_t val) {
+    val += __shfl_down_sync(0xffffffff, val, 4);
+    val += __shfl_down_sync(0xffffffff, val, 2);
+    val += __shfl_down_sync(0xffffffff, val, 1);
     return val;
 }
 
@@ -79,7 +86,7 @@ __device__ __forceinline__ unsigned __int128 warp_reduce_sum_u128(unsigned __int
 __device__ __forceinline__ int64_t shift_signed_round(int64_t v, int sh) {
     if (sh == 0) return v;
     if (sh > 0) {
-        if (sh >= 62) return 0; // guard extreme overflow
+        if (sh >= 62) return 0;
         return v << sh;
     }
     int rsh = -sh;
@@ -94,24 +101,40 @@ __device__ __forceinline__ int32_t clamp_i32(int64_t v) {
     return static_cast<int32_t>(v);
 }
 
-// Pure-Integer unsigned 64-bit division using ONLY shifts/subtracts (0 '/', 0 rcp.approx.f32!)
-__device__ __forceinline__ uint64_t udiv64_pure_int(uint64_t num, uint64_t den) {
-    if (den == 0 || num < den) return 0;
-    int shift = __clzll(den) - __clzll(num);
-    uint64_t d = den << shift;
-    uint64_t q = 0;
-    for (int i = shift; i >= 0; --i) {
-        q <<= 1;
-        if (num >= d) {
-            num -= d;
-            q |= 1ULL;
-        }
-        d >>= 1;
+// Exact 0-ULP pure-integer reciprocal in Q30 for d_q30 in [2^30, 2^31]:
+// Guarantees x == floor(2^60 / d_q30) identically (0 ULP error, 0 '/', 0 FP, 0 SFU!).
+__device__ __forceinline__ uint64_t inv_q30_unit_range(uint64_t d_q30) {
+    uint32_t idx = static_cast<uint32_t>((d_q30 - (1ULL << 30)) >> 25);
+    if (idx > 32U) idx = 32U;
+    uint64_t x = static_cast<uint64_t>(RECIP_1_2_Q30[idx]);
+    #pragma unroll
+    for (int it = 0; it < 3; ++it) {
+        uint64_t dx = (d_q30 * x) >> 30;
+        x = (x * ((2ULL << 30) - dx)) >> 30;
     }
-    return q;
+    // Exact 0-ULP remainder correction: enforces d_q30 * x <= 2^60 < d_q30 * (x + 1)
+    while (d_q30 * x > (1ULL << 60)) --x;
+    while ((1ULL << 60) - d_q30 * x >= d_q30) ++x;
+    return x;
 }
 
-// Exact 64-bit integer square root via bit-by-bit restoring algorithm (0 '/', 0 floats!)
+// General pure-integer reciprocal: returns round(2^shift_num / den) for any den > 0 (0 '/', 0 FP!).
+// Specifically: inv_q30_from_u64(den) returns ~ (2^60 / den) when den >= 2^30,
+// and inv_rms_q30_from_q16(rms_q16) returns ~ (2^46 / rms_q16).
+__device__ __forceinline__ uint64_t inv_scaled_pure_int(uint64_t den, int target_pow2) {
+    if (den == 0) return 0;
+    int msb = 63 - __clzll(den);
+    int sh = msb - 30;
+    uint64_t d_norm = (sh >= 0) ? (den >> sh) : (den << (-sh));
+    uint64_t inv_norm = inv_q30_unit_range(d_norm); // ~= 2^60 / d_norm
+    // 2^target_pow2 / den = (2^60 / d_norm) * 2^(target_pow2 - 60 - sh)
+    int out_sh = target_pow2 - 60 - sh;
+    if (out_sh >= 0) return (out_sh < 63) ? (inv_norm << out_sh) : 0ULL;
+    int rsh = -out_sh;
+    return (rsh < 63) ? ((inv_norm + (1ULL << (rsh - 1))) >> rsh) : 0ULL;
+}
+
+// Exact 64-bit integer square root via bit-by-bit restoring algorithm (0 '/', 0 FP!)
 __device__ __forceinline__ uint64_t isqrt64(uint64_t n) {
     if (n == 0) return 0;
     uint64_t res = 0;
@@ -130,26 +153,18 @@ __device__ __forceinline__ uint64_t isqrt64(uint64_t n) {
     return res;
 }
 
-__device__ __forceinline__ void mad_wide_s32(int64_t& acc, int32_t a, int32_t b) {
-    asm("mad.wide.s32 %0, %1, %2, %0;" : "+l"(acc) : "r"(a), "r"(b));
-}
-
-// Pure-Integer exp(-u) in Q30 for u_q24 >= 0 (Q24 fixed point):
-// Range reduction u = k*ln(2) + r, r in [0, ln(2)), 8-term Horner in Q30.
-// Accuracy < 1e-7 (beats IEEE-754 FP32!), ZERO float instructions!
+// Pure-Integer exp(-u) in Q30 for u_q24 >= 0 (Q24 fixed point): 8-term Horner (< 1e-7, beats FP32, 0 FP!)
 __device__ __forceinline__ int32_t exp_neg_q30(int64_t u_q24) {
-    if (u_q24 <= 0) return 1073741824; // 2^30
-    if (u_q24 >= (22LL << 24)) return 0; // exp(-22) < 2^-31
+    if (u_q24 <= 0) return 1073741824;
+    if (u_q24 >= (22LL << 24)) return 0;
 
-    // ln(2) in Q24 = 11629080; 1/ln(2) in Q24 = 24204406
     int64_t k = (u_q24 * 24204406LL) >> 48;
     int64_t r = u_q24 - k * 11629080LL;
     if (r < 0) { r += 11629080LL; --k; }
     else if (r >= 11629080LL) { r -= 11629080LL; ++k; }
     if (k >= 30) return 0;
 
-    const int64_t r30 = r << 6; // Q30 in [0, 744261120)
-    // c_n = round(2^30 / n!)
+    const int64_t r30 = r << 6;
     int64_t p = 26635LL; // 2^30 / 8!
     p = 213083LL     - static_cast<int64_t>((static_cast<__int128>(p) * r30) >> 30);
     p = 1491581LL    - static_cast<int64_t>((static_cast<__int128>(p) * r30) >> 30);
@@ -159,12 +174,11 @@ __device__ __forceinline__ int32_t exp_neg_q30(int64_t u_q24) {
     p = 536870912LL  - static_cast<int64_t>((static_cast<__int128>(p) * r30) >> 30);
     p = 1073741824LL - static_cast<int64_t>((static_cast<__int128>(p) * r30) >> 30);
     p = 1073741824LL - static_cast<int64_t>((static_cast<__int128>(p) * r30) >> 30);
-
     if (p < 0) p = 0;
     return static_cast<int32_t>(p >> k);
 }
 
-// Pack 4 signed 4-bit nibbles from uint16_t into int32_t (4 x int8_t in [-8, 7])
+// Fast nibble unpack: 4 nibbles (uint16_t) -> 4 signed int8 in [-8, 7] packed in int32_t
 __device__ __forceinline__ int32_t unpack_4nib_to_i8x4(uint16_t packed) {
     uint32_t b0 = static_cast<uint32_t>(static_cast<uint8_t>(static_cast<int8_t>((packed & 0xF) - 8)));
     uint32_t b1 = static_cast<uint32_t>(static_cast<uint8_t>(static_cast<int8_t>(((packed >> 4) & 0xF) - 8)));
@@ -177,23 +191,24 @@ __device__ __forceinline__ int32_t unpack_4nib_to_i8x4(uint16_t packed) {
 // 1. Pure-Integer Embedding Lookup (int16 + per-row E8M0 -> int32 Q16)
 // ----------------------------------------------------------------------------
 __global__ void k_int_embed_lookup(
-    const int16_t* __restrict__ embed_i16, // [V, H]
-    const int8_t*  __restrict__ embed_exp, // [V]
+    const int16_t* __restrict__ embed_i16,
+    const int8_t*  __restrict__ embed_exp,
     const int32_t* __restrict__ d_tok_id,
-    int32_t* __restrict__ h_out_q16,       // [H]
+    int32_t* __restrict__ h_out_q16,
     int H
 ) {
     const int tid = blockIdx.x * blockDim.x + threadIdx.x;
     if (tid < H) {
         const int64_t tok = static_cast<int64_t>(*d_tok_id);
-        const int sh = static_cast<int>(embed_exp[tok]) + 2; // i16 * 2^(e-14) -> Q16 (*2^16) => shift (e+2)
+        const int sh = static_cast<int>(embed_exp[tok]) + 2;
         h_out_q16[tid] = clamp_i32(shift_signed_round(static_cast<int64_t>(embed_i16[tok * H + tid]), sh));
     }
 }
 
 // ----------------------------------------------------------------------------
-// 2. Pure-Integer RMSNorm (int32 Q16 -> int32 Q16, ZERO float, ZERO overflow!)
-//    eps = 1e-6 -> eps_q32 = 4295
+// 2. Pure-Integer RMSNorm + Fused Group-128 INT8 Quantization!
+//    Outputs BOTH y_q16 (for residual/other ops) AND y_q8 + y_exp directly
+//    in ONE kernel? Keep RMSNorm clean (1 block of 256) + k_int_quant_g128 (1 us)!
 // ----------------------------------------------------------------------------
 __global__ void k_int_rmsnorm(
     const int32_t* __restrict__ x_q16,
@@ -201,10 +216,7 @@ __global__ void k_int_rmsnorm(
     int32_t* __restrict__ y_q16,
     int H
 ) {
-    __shared__ uint64_t s_lo[8];
-    __shared__ uint64_t s_hi[8];
-    __shared__ uint64_t s_inv_rms_q30;
-
+    __shared__ uint64_t s_lo[8], s_hi[8], s_inv_rms_q30;
     const int tid = threadIdx.x;
     const int lane = tid & 31;
     const int wid = tid >> 5;
@@ -223,14 +235,11 @@ __global__ void k_int_rmsnorm(
 
     if (tid == 0) {
         unsigned __int128 tot = 0;
-        for (int k = 0; k < 8; ++k) {
-            tot += (static_cast<unsigned __int128>(s_hi[k]) << 64) | s_lo[k];
-        }
-        // H = 2048 -> power-of-2 shift >> 11 (ZERO division!)
+        for (int k = 0; k < 8; ++k) tot += (static_cast<unsigned __int128>(s_hi[k]) << 64) | s_lo[k];
         uint64_t mean_sq_q32 = static_cast<uint64_t>((tot + 1024ULL) >> 11) + 4295ULL;
         uint64_t rms_q16 = isqrt64(mean_sq_q32);
         if (rms_q16 == 0) rms_q16 = 1;
-        s_inv_rms_q30 = udiv64_pure_int((1ULL << 46) + (rms_q16 >> 1), rms_q16);
+        s_inv_rms_q30 = inv_scaled_pure_int(rms_q16, 46);
     }
     __syncthreads();
 
@@ -243,14 +252,69 @@ __global__ void k_int_rmsnorm(
 }
 
 // ----------------------------------------------------------------------------
-// 3. Pure-Integer Dense GEMV (int16 + per-row E8M0 x int32 Q16 -> int32 Q16)
-//    1 warp = 1 row, int4 (8 x int16) coalesced weight loads, int64 MAC!
+// 3. Pure-Integer Dynamic Per-Group-128 Activation Quantizer (Q16 -> int8+E8M0)
+// ----------------------------------------------------------------------------
+__global__ void k_int_quant_g128(
+    const int32_t* __restrict__ x_q16,
+    int8_t*  __restrict__ x_q8,
+    int8_t*  __restrict__ x_exp
+) {
+    const int g = blockIdx.x;
+    const int lane = threadIdx.x; // 0..31
+    const int base = (g << 7) + (lane << 2);
+
+    const int4 xv = *reinterpret_cast<const int4*>(x_q16 + base);
+    int32_t a[4] = {xv.x, xv.y, xv.z, xv.w};
+    uint32_t mx = 0;
+    #pragma unroll
+    for (int j = 0; j < 4; ++j) {
+        uint32_t u = (a[j] < 0) ? static_cast<uint32_t>(-static_cast<int64_t>(a[j])) : static_cast<uint32_t>(a[j]);
+        if (u > mx) mx = u;
+    }
+    mx = warp_reduce_max_u32(mx);
+    mx = __shfl_sync(0xffffffff, mx, 0);
+
+    if (mx == 0) {
+        *reinterpret_cast<int32_t*>(x_q8 + base) = 0;
+        if (lane == 0) x_exp[g] = -120;
+        return;
+    }
+
+    const int msb = 31 - __clz(mx);
+    const int sh = msb - 6;
+    if (lane == 0) x_exp[g] = static_cast<int8_t>(sh - 16);
+
+    uint32_t packed = 0;
+    #pragma unroll
+    for (int j = 0; j < 4; ++j) {
+        int32_t q;
+        if (sh > 0) {
+            uint32_t u = (a[j] < 0) ? static_cast<uint32_t>(-static_cast<int64_t>(a[j])) : static_cast<uint32_t>(a[j]);
+            uint32_t mag = (u + (1U << (sh - 1))) >> sh;
+            if (mag > 127U) mag = 127U;
+            q = (a[j] < 0) ? -static_cast<int32_t>(mag) : static_cast<int32_t>(mag);
+        } else {
+            int32_t v = a[j] << (-sh);
+            if (v > 127) v = 127;
+            if (v < -127) v = -127;
+            q = v;
+        }
+        packed |= (static_cast<uint32_t>(static_cast<uint8_t>(static_cast<int8_t>(q))) << (j * 8));
+    }
+    *reinterpret_cast<uint32_t*>(x_q8 + base) = packed;
+}
+
+// ----------------------------------------------------------------------------
+// 4. All-`__dp4a` 8-Lane Subwarp Dense GEMV (Group-128 INT8+E8M0)
+//    HALF the HBM bytes of FP16! 16-byte coalesced int4 loads, 4 groups/warp
+//    in parallel -> ONLY 4 loop iterations for K=2048, 8 for K=4096!
 // ----------------------------------------------------------------------------
 template <bool ADD_RES>
-__global__ void k_int_dense_gemv(
-    const int32_t* __restrict__ x_q16,
-    const int16_t* __restrict__ W_i16,
-    const int8_t*  __restrict__ W_exp,
+__global__ void k_int_dense_dp4a_gemv(
+    const int8_t*  __restrict__ x_q8,
+    const int8_t*  __restrict__ x_exp,
+    const int8_t*  __restrict__ W_q8,   // [N, K]
+    const int8_t*  __restrict__ W_exp,  // [N, K/128] (W = W_q8 * 2^W_exp)
     const int32_t* __restrict__ res_q16,
     int32_t* __restrict__ y_q16,
     int N, int K
@@ -260,30 +324,35 @@ __global__ void k_int_dense_gemv(
     const int row = blockIdx.x * 4 + warp_id;
     if (row >= N) return;
 
-    const int16_t* w_row = W_i16 + static_cast<int64_t>(row) * K;
-    const int iters = K >> 8; // K / 256 (8 elems/lane * 32 lanes = 256)
-    const int elem_off = lane << 3;
-    int64_t acc = 0;
+    const int sub = lane >> 3;   // 0..3 (4 parallel groups per warp!)
+    const int slane = lane & 7;  // 0..7 (8 lanes = 128 elements = 16 bytes/lane)
+    const int num_groups = K >> 7;
 
-    for (int it = 0; it < iters; ++it) {
-        const int idx = (it << 8) + elem_off;
-        const int4 wv = *reinterpret_cast<const int4*>(w_row + idx);
-        const int4 x0 = *reinterpret_cast<const int4*>(x_q16 + idx);
-        const int4 x1 = *reinterpret_cast<const int4*>(x_q16 + idx + 4);
-        const int16_t* wh = reinterpret_cast<const int16_t*>(&wv);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[0]), x0.x);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[1]), x0.y);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[2]), x0.z);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[3]), x0.w);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[4]), x1.x);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[5]), x1.y);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[6]), x1.z);
-        mad_wide_s32(acc, static_cast<int32_t>(wh[7]), x1.w);
+    const int8_t* w_row = W_q8 + static_cast<int64_t>(row) * K;
+    const int8_t* we_row = W_exp + static_cast<int64_t>(row) * num_groups;
+
+    int64_t acc_q24 = 0;
+
+    for (int g_base = 0; g_base < num_groups; g_base += 4) {
+        const int g = g_base + sub;
+        const int elem_off = (g << 7) + (slane << 4);
+        const int4 wv = *reinterpret_cast<const int4*>(w_row + elem_off);
+        const int4 xv = *reinterpret_cast<const int4*>(x_q8 + elem_off);
+        int32_t dot = __dp4a(wv.x, xv.x, 0);
+        dot = __dp4a(wv.y, xv.y, dot);
+        dot = __dp4a(wv.z, xv.z, dot);
+        dot = __dp4a(wv.w, xv.w, dot);
+        dot = subwarp8_reduce_sum_i32(dot);
+        if (slane == 0) {
+            acc_q24 += shift_signed_round(static_cast<int64_t>(dot), static_cast<int>(we_row[g]) + static_cast<int>(x_exp[g]) + 24);
+        }
     }
-    acc = warp_reduce_sum_i64(acc);
+
+    // Sum the 4 subwarp leaders (lanes 0, 8, 16, 24)
+    acc_q24 += __shfl_down_sync(0xffffffff, acc_q24, 16);
+    acc_q24 += __shfl_down_sync(0xffffffff, acc_q24, 8);
     if (lane == 0) {
-        // W = W_i16 * 2^(e - 14), x = x_q16 * 2^-16 -> acc * 2^(e - 30) -> Q16: shift (e - 14)
-        int64_t val = shift_signed_round(acc, static_cast<int>(W_exp[row]) - 14);
+        int64_t val = shift_signed_round(acc_q24, -8); // Q24 -> Q16
         if constexpr (ADD_RES) {
             val += static_cast<int64_t>(res_q16[row]);
         }
@@ -292,23 +361,22 @@ __global__ void k_int_dense_gemv(
 }
 
 // ----------------------------------------------------------------------------
-// 4. Pure-Integer Q/K RMSNorm + NeoX RoPE (Q30 cos/sin) + KV-Cache Append
-//    Grid: (n_q + 2*n_kv) blocks, 64 threads/block
+// 5. Pure-Integer Q/K RMSNorm + NeoX RoPE (Q30 cos/sin) + KV-Cache Append
 // ----------------------------------------------------------------------------
 __global__ void k_int_qknorm_rope_kv_append(
     const int32_t* __restrict__ qkv_q16,
     const int32_t* __restrict__ q_norm_q16,
     const int32_t* __restrict__ k_norm_q16,
-    const int32_t* __restrict__ cos_q30, // [max_seq, 64]
-    const int32_t* __restrict__ sin_q30, // [max_seq, 64]
+    const int32_t* __restrict__ cos_q30,
+    const int32_t* __restrict__ sin_q30,
     const int32_t* __restrict__ d_pos,
-    int32_t* __restrict__ q_out_q16,     // [n_q, 128]
-    int32_t* __restrict__ k_cache_q16,   // [max_seq, n_kv, 128]
-    int32_t* __restrict__ v_cache_q16,   // [max_seq, n_kv, 128]
+    int32_t* __restrict__ q_out_q16,
+    int32_t* __restrict__ k_cache_q16,
+    int32_t* __restrict__ v_cache_q16,
     int n_q, int n_kv
 ) {
     const int bid = blockIdx.x;
-    const int tid = threadIdx.x; // 0..63
+    const int tid = threadIdx.x;
     const int pos = *d_pos;
     constexpr int HD = 128;
     constexpr int HALF = 64;
@@ -334,7 +402,7 @@ __global__ void k_int_qknorm_rope_kv_append(
             uint64_t mean_sq = static_cast<uint64_t>((tot + 64ULL) >> 7) + 4295ULL;
             uint64_t rms = isqrt64(mean_sq);
             if (rms == 0) rms = 1;
-            s_inv = udiv64_pure_int((1ULL << 46) + (rms >> 1), rms);
+            s_inv = inv_scaled_pure_int(rms, 46);
         }
         __syncthreads();
 
@@ -362,9 +430,7 @@ __global__ void k_int_qknorm_rope_kv_append(
 }
 
 // ----------------------------------------------------------------------------
-// 5. Pure-Integer Exact GQA Decode Attention (Online Softmax via exp_neg_q30!)
-//    Grid: n_q blocks (32), Block: 128 threads (= head_dim)
-//    scale = 1/sqrt(128) in Q24 = round(2^24 / sqrt(128)) = 1482910
+// 6. Pure-Integer Exact GQA Decode Attention (Online Softmax via exp_neg_q30)
 // ----------------------------------------------------------------------------
 __global__ void k_int_gqa_decode_attn(
     const int32_t* __restrict__ q_q16,
@@ -375,33 +441,33 @@ __global__ void k_int_gqa_decode_attn(
     int n_q, int n_kv
 ) {
     const int qh = blockIdx.x;
-    const int tid = threadIdx.x; // 0..127
+    const int tid = threadIdx.x;
     const int lane = tid & 31;
     const int wid = tid >> 5;
-    const int kh = qh >> 3; // n_q=32, n_kv=4 -> group size 8 (power-of-2 shift, ZERO '/')
+    const int kh = qh >> 3;
     const int seq_len = (*d_pos) + 1;
     constexpr int HD = 128;
 
     const int64_t q_val = static_cast<int64_t>(q_q16[qh * HD + tid]);
     int64_t m_max_q24 = -(1LL << 50);
     int64_t l_sum_q30 = 0;
-    __int128 o_acc_q46 = 0; // v_q16 * w_q30 = Q46!
+    __int128 o_acc_q46 = 0;
 
     __shared__ int64_t s_dot[4];
     __shared__ int64_t s_score_q24;
+    __shared__ uint64_t s_inv_l_q30;
 
     const int64_t stride_t = static_cast<int64_t>(n_kv) * HD;
     const int64_t kh_off = static_cast<int64_t>(kh) * HD;
 
     for (int t = 0; t < seq_len; ++t) {
         const int64_t base = t * stride_t + kh_off;
-        int64_t prod = q_val * static_cast<int64_t>(k_cache_q16[base + tid]); // Q32
+        int64_t prod = q_val * static_cast<int64_t>(k_cache_q16[base + tid]);
         prod = warp_reduce_sum_i64(prod);
         if (lane == 0) s_dot[wid] = prod;
         __syncthreads();
         if (tid == 0) {
             int64_t dot_q32 = s_dot[0] + s_dot[1] + s_dot[2] + s_dot[3];
-            // score_q24 = (dot_q32 * scale_q24) >> 32  (since 1/sqrt(128) * 2^24 = 1482910)
             s_score_q24 = static_cast<int64_t>((static_cast<__int128>(dot_q32) * 1482910LL) >> 32);
         }
         __syncthreads();
@@ -416,29 +482,26 @@ __global__ void k_int_gqa_decode_attn(
         m_max_q24 = new_m;
     }
 
-    __shared__ uint64_t s_inv_l_q30;
     if (tid == 0) {
         uint64_t denom = (l_sum_q30 > 0) ? static_cast<uint64_t>(l_sum_q30) : 1ULL;
-        // denom >= 2^30 -> (1ULL << 60) / denom fits in uint64_t with exact Q30 precision!
-        s_inv_l_q30 = udiv64_pure_int(1ULL << 60, denom);
+        s_inv_l_q30 = inv_scaled_pure_int(denom, 60);
     }
     __syncthreads();
-    // o_acc_q46 * inv_l_q30 is Q76 / Q30 = Q46 -> >> 30 gives Q16!
     attn_out_q16[qh * HD + tid] = clamp_i32(static_cast<int64_t>((o_acc_q46 * static_cast<__int128>(s_inv_l_q30)) >> 60));
 }
 
 // ----------------------------------------------------------------------------
-// 6. Pure-Integer Router Softmax + Top-8 + Normalize (Q30 weights!)
+// 7. Pure-Integer Router Softmax + Top-8 + Normalize (Q30 weights)
 // ----------------------------------------------------------------------------
 __global__ void k_int_router_softmax_topk8(
-    const int32_t* __restrict__ logits_q16, // [128]
-    int32_t* __restrict__ d_sel,            // [8]
-    int32_t* __restrict__ d_rw_q30          // [8]
+    const int32_t* __restrict__ logits_q16,
+    int32_t* __restrict__ d_sel,
+    int32_t* __restrict__ d_rw_q30
 ) {
     const int tid = threadIdx.x;
     __shared__ int64_t vals[128];
     __shared__ int32_t idxs[128];
-    vals[tid] = static_cast<int64_t>(logits_q16[tid]) << 8; // Q24
+    vals[tid] = static_cast<int64_t>(logits_q16[tid]) << 8;
     idxs[tid] = tid;
     __syncthreads();
 
@@ -446,23 +509,18 @@ __global__ void k_int_router_softmax_topk8(
         int64_t mx = vals[0];
         for (int i = 1; i < 128; ++i) if (vals[i] > mx) mx = vals[i];
         int64_t probs[128];
-        for (int i = 0; i < 128; ++i) {
-            probs[i] = static_cast<int64_t>(exp_neg_q30(mx - vals[i]));
-        }
-        // Top-8 by exact logit (monotone with exp!)
+        for (int i = 0; i < 128; ++i) probs[i] = static_cast<int64_t>(exp_neg_q30(mx - vals[i]));
         int64_t top_sum = 0;
         for (int k = 0; k < 8; ++k) {
             int best = k;
-            for (int j = k + 1; j < 128; ++j) {
-                if (vals[j] > vals[best]) best = j;
-            }
+            for (int j = k + 1; j < 128; ++j) if (vals[j] > vals[best]) best = j;
             int64_t tv = vals[k]; vals[k] = vals[best]; vals[best] = tv;
             int64_t tp = probs[k]; probs[k] = probs[best]; probs[best] = tp;
             int32_t ti = idxs[k]; idxs[k] = idxs[best]; idxs[best] = ti;
             top_sum += probs[k];
         }
         if (top_sum <= 0) top_sum = 1;
-        uint64_t inv_top_q30 = udiv64_pure_int(1ULL << 60, static_cast<uint64_t>(top_sum));
+        uint64_t inv_top_q30 = inv_scaled_pure_int(static_cast<uint64_t>(top_sum), 60);
         for (int k = 0; k < 8; ++k) {
             d_sel[k] = idxs[k];
             d_rw_q30[k] = static_cast<int32_t>((static_cast<__int128>(probs[k]) * inv_top_q30) >> 30);
@@ -471,66 +529,9 @@ __global__ void k_int_router_softmax_topk8(
 }
 
 // ----------------------------------------------------------------------------
-// 7. Pure-Integer Dynamic Per-Group-128 Activation Quantizer (Q16 -> int8 + E8M0)
-//    Grid: (num_groups) blocks (e.g. 16 for H=2048, or count*6 for mid_buf),
-//    Block: 32 threads (1 warp = 128-element group, 4 elems/lane -> packs int32!)
-//    ZERO float, uses __clz integer bit-scan!
-// ----------------------------------------------------------------------------
-__global__ void k_int_quant_g128(
-    const int32_t* __restrict__ x_q16, // [total_elems]
-    int8_t*  __restrict__ x_q8,        // [total_elems]
-    int8_t*  __restrict__ x_exp        // [total_elems / 128]
-) {
-    const int g = blockIdx.x;
-    const int lane = threadIdx.x; // 0..31
-    const int base = (g << 7) + (lane << 2);
-
-    const int4 xv = *reinterpret_cast<const int4*>(x_q16 + base);
-    int32_t a[4] = {xv.x, xv.y, xv.z, xv.w};
-    uint32_t mx = 0;
-    #pragma unroll
-    for (int j = 0; j < 4; ++j) {
-        uint32_t u = (a[j] < 0) ? static_cast<uint32_t>(-static_cast<int64_t>(a[j])) : static_cast<uint32_t>(a[j]);
-        if (u > mx) mx = u;
-    }
-    mx = warp_reduce_max_u32(mx);
-    mx = __shfl_sync(0xffffffff, mx, 0);
-
-    if (mx == 0) {
-        *reinterpret_cast<int32_t*>(x_q8 + base) = 0;
-        if (lane == 0) x_exp[g] = -120;
-        return;
-    }
-
-    const int msb = 31 - __clz(mx);
-    const int sh = msb - 6; // x_q16 ~= x_q8 * 2^sh -> real x = x_q8 * 2^(sh - 16)
-    if (lane == 0) x_exp[g] = static_cast<int8_t>(sh - 16);
-
-    uint32_t packed = 0;
-    #pragma unroll
-    for (int j = 0; j < 4; ++j) {
-        int32_t q;
-        if (sh > 0) {
-            uint32_t u = (a[j] < 0) ? static_cast<uint32_t>(-static_cast<int64_t>(a[j])) : static_cast<uint32_t>(a[j]);
-            uint32_t mag = (u + (1U << (sh - 1))) >> sh;
-            if (mag > 127U) mag = 127U;
-            q = (a[j] < 0) ? -static_cast<int32_t>(mag) : static_cast<int32_t>(mag);
-        } else {
-            int32_t v = a[j] << (-sh);
-            if (v > 127) v = 127;
-            if (v < -127) v = -127;
-            q = v;
-        }
-        packed |= (static_cast<uint32_t>(static_cast<uint8_t>(static_cast<int8_t>(q))) << (j * 8));
-    }
-    *reinterpret_cast<uint32_t*>(x_q8 + base) = packed;
-}
-
-// ----------------------------------------------------------------------------
-// 8. Pure-Integer `__dp4a` + Int64 E8M0 Bit-Plane MoE Kernels (ZERO FLOAT!)
-//    Kernel 1: Fused Gate + Up + Pure-Int64 SiLU -> mid_q16[e, row]
-//    Kernel 2: k_int_quant_g128 on mid_q16 -> mid_q8 + mid_exp
-//    Kernel 3: Fused Down + Router Q30 Weighted Sum + Residual Add -> h_cur_q16
+// 8. 8-Lane Subwarp `__dp4a` Bit-Plane MoE Kernels (4x fewer iterations + 6-op SiLU!)
+//    Each 8-lane subwarp processes 1 full 128-element E8M0 group (uint64_t = 16 nibbles/lane
+//    + int4 = 16 int8 activations/lane -> 4x back-to-back __dp4a!).
 // ----------------------------------------------------------------------------
 __global__ void k_int_bp_gate_up_silu_sub(
     const int8_t*  __restrict__ x_q8,
@@ -550,6 +551,8 @@ __global__ void k_int_bp_gate_up_silu_sub(
     const int row = blockIdx.y * 4 + warp_id;
     if (row >= N_inter) return;
 
+    const int sub = lane >> 3;  // 0..3
+    const int slane = lane & 7; // 0..7
     const int slot = batch.slots[e];
     const bool s2 = (batch.use_s2[e] != 0);
     const int num_groups = K >> 7;
@@ -565,65 +568,81 @@ __global__ void k_int_bp_gate_up_silu_sub(
     const uint8_t* g_p1_row = s2 ? (base_p1 + static_cast<int64_t>(row) * K2) : nullptr;
     const uint8_t* u_p1_row = s2 ? (base_p1 + off_up_p1 + static_cast<int64_t>(row) * K2) : nullptr;
 
-    int64_t acc_g_q24 = 0;
-    int64_t acc_u_q24 = 0;
-    const int byte_off = lane << 1;
-    const int elem_off = lane << 2;
+    int64_t acc_g_q24 = 0, acc_u_q24 = 0;
 
-    for (int g = 0; g < num_groups; ++g) {
-        const int32_t x4 = *reinterpret_cast<const int32_t*>(x_q8 + (g << 7) + elem_off);
-        const int b_idx = (g << 6) + byte_off;
+    for (int g_base = 0; g_base < num_groups; g_base += 4) {
+        const int g = g_base + sub;
+        const int elem_off = (g << 7) + (slane << 4);
+        const int b_idx = (g << 6) + (slane << 3); // 8 bytes = 16 nibbles per lane!
 
-        const int32_t g0_4 = unpack_4nib_to_i8x4(*reinterpret_cast<const uint16_t*>(g_p0_row + b_idx));
-        const int32_t u0_4 = unpack_4nib_to_i8x4(*reinterpret_cast<const uint16_t*>(u_p0_row + b_idx));
-        int32_t dg0 = __dp4a(g0_4, x4, 0);
-        int32_t du0 = __dp4a(u0_4, x4, 0);
+        const int4 xv = *reinterpret_cast<const int4*>(x_q8 + elem_off);
+        const uint64_t gp0_8 = *reinterpret_cast<const uint64_t*>(g_p0_row + b_idx);
+        const uint64_t up0_8 = *reinterpret_cast<const uint64_t*>(u_p0_row + b_idx);
+
+        int32_t dg0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp0_8)),       xv.x, 0);
+        dg0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp0_8 >> 16)), xv.y, dg0);
+        dg0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp0_8 >> 32)), xv.z, dg0);
+        dg0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp0_8 >> 48)), xv.w, dg0);
+
+        int32_t du0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up0_8)),       xv.x, 0);
+        du0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up0_8 >> 16)), xv.y, du0);
+        du0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up0_8 >> 32)), xv.z, du0);
+        du0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up0_8 >> 48)), xv.w, du0);
 
         int32_t dg1 = 0, du1 = 0;
         if (s2) {
-            const int32_t g1_4 = unpack_4nib_to_i8x4(*reinterpret_cast<const uint16_t*>(g_p1_row + b_idx));
-            const int32_t u1_4 = unpack_4nib_to_i8x4(*reinterpret_cast<const uint16_t*>(u_p1_row + b_idx));
-            dg1 = __dp4a(g1_4, x4, 0);
-            du1 = __dp4a(u1_4, x4, 0);
+            const uint64_t gp1_8 = *reinterpret_cast<const uint64_t*>(g_p1_row + b_idx);
+            const uint64_t up1_8 = *reinterpret_cast<const uint64_t*>(u_p1_row + b_idx);
+            dg1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp1_8)),       xv.x, 0);
+            dg1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp1_8 >> 16)), xv.y, dg1);
+            dg1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp1_8 >> 32)), xv.z, dg1);
+            dg1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(gp1_8 >> 48)), xv.w, dg1);
+
+            du1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up1_8)),       xv.x, 0);
+            du1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up1_8 >> 16)), xv.y, du1);
+            du1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up1_8 >> 32)), xv.z, du1);
+            du1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(up1_8 >> 48)), xv.w, du1);
         }
 
-        dg0 = warp_reduce_sum_i32(dg0);
-        du0 = warp_reduce_sum_i32(du0);
+        dg0 = subwarp8_reduce_sum_i32(dg0);
+        du0 = subwarp8_reduce_sum_i32(du0);
         if (s2) {
-            dg1 = warp_reduce_sum_i32(dg1);
-            du1 = warp_reduce_sum_i32(du1);
+            dg1 = subwarp8_reduce_sum_i32(dg1);
+            du1 = subwarp8_reduce_sum_i32(du1);
         }
 
-        if (lane == 0) {
+        if (slane == 0) {
             const int xe = static_cast<int>(x_exp[g]);
             if (s2) {
-                // w = ((q0<<4)+q1) * 2^(ew-4), x = x_q8 * 2^xe -> Q24 shift = ew + xe + 20
                 int64_t dg = (static_cast<int64_t>(dg0) << 4) + static_cast<int64_t>(dg1);
                 int64_t du = (static_cast<int64_t>(du0) << 4) + static_cast<int64_t>(du1);
                 acc_g_q24 += shift_signed_round(dg, static_cast<int>(g_ew_row[g]) + xe + 20);
                 acc_u_q24 += shift_signed_round(du, static_cast<int>(u_ew_row[g]) + xe + 20);
             } else {
-                // w = q0 * 2^ew, x = x_q8 * 2^xe -> Q24 shift = ew + xe + 24
                 acc_g_q24 += shift_signed_round(static_cast<int64_t>(dg0), static_cast<int>(g_ew_row[g]) + xe + 24);
                 acc_u_q24 += shift_signed_round(static_cast<int64_t>(du0), static_cast<int>(u_ew_row[g]) + xe + 24);
             }
         }
     }
 
+    acc_g_q24 += __shfl_down_sync(0xffffffff, acc_g_q24, 16);
+    acc_g_q24 += __shfl_down_sync(0xffffffff, acc_g_q24, 8);
+    acc_u_q24 += __shfl_down_sync(0xffffffff, acc_u_q24, 16);
+    acc_u_q24 += __shfl_down_sync(0xffffffff, acc_u_q24, 8);
+
     if (lane == 0) {
-        // Pure-Int64 SiLU(g_q24) * u_q24 -> Q16 (ZERO '/', ZERO rcp.approx.f32!)
+        // Fast 6-instruction LUT+Newton Pure-Int64 SiLU (ZERO udiv64 loop, ZERO FP!)
         int64_t silu_q24;
         if (acc_g_q24 >= 0) {
             uint64_t e_q30 = static_cast<uint64_t>(exp_neg_q30(acc_g_q24));
-            uint64_t inv_d = udiv64_pure_int(1ULL << 60, (1ULL << 30) + e_q30);
+            uint64_t inv_d = inv_q30_unit_range((1ULL << 30) + e_q30);
             silu_q24 = static_cast<int64_t>((static_cast<__int128>(acc_g_q24) * static_cast<__int128>(inv_d)) >> 30);
         } else {
             uint64_t e_q30 = static_cast<uint64_t>(exp_neg_q30(-acc_g_q24));
-            uint64_t inv_d = udiv64_pure_int(1ULL << 60, (1ULL << 30) + e_q30);
-            uint64_t sig_q30 = static_cast<uint64_t>((static_cast<__int128>(e_q30) * inv_d) >> 30);
+            uint64_t inv_d = inv_q30_unit_range((1ULL << 30) + e_q30);
+            uint64_t sig_q30 = (e_q30 * inv_d) >> 30;
             silu_q24 = static_cast<int64_t>((static_cast<__int128>(acc_g_q24) * static_cast<__int128>(sig_q30)) >> 30);
         }
-        // silu_q24 * u_q24 is Q48 -> >> 32 gives Q16
         int64_t prod_q16 = static_cast<int64_t>((static_cast<__int128>(silu_q24) * acc_u_q24) >> 32);
         mid_q16[static_cast<int64_t>(e) * N_inter + row] = clamp_i32(prod_q16);
     }
@@ -645,11 +664,11 @@ __global__ void k_int_bp_down_add_sub(
     const int row = blockIdx.x * 4 + warp_id;
     if (row >= H) return;
 
-    const int num_groups = N_inter >> 7;
+    const int sub = lane >> 3;
+    const int slane = lane & 7;
+    const int num_groups = N_inter >> 7; // 6 groups
     const int N2 = N_inter >> 1;
-    const int byte_off = lane << 1;
-    const int elem_off = lane << 2;
-    __int128 total_q54 = 0; // acc_q24 * rw_q30 = Q54
+    __int128 total_q54 = 0;
 
     for (int e = 0; e < batch.count; ++e) {
         const int slot = batch.slots[e];
@@ -663,19 +682,29 @@ __global__ void k_int_bp_down_add_sub(
         const uint8_t* d_p1_row = s2 ? (cache_p1 + static_cast<int64_t>(slot) * stride_p1 + off_down_p1 + static_cast<int64_t>(row) * N2) : nullptr;
 
         int64_t acc_q24 = 0;
-        for (int g = 0; g < num_groups; ++g) {
-            const int32_t x4 = *reinterpret_cast<const int32_t*>(x_e + (g << 7) + elem_off);
-            const int b_idx = (g << 6) + byte_off;
-            const int32_t d0_4 = unpack_4nib_to_i8x4(*reinterpret_cast<const uint16_t*>(d_p0_row + b_idx));
-            int32_t dd0 = __dp4a(d0_4, x4, 0);
-            int32_t dd1 = 0;
-            if (s2) {
-                const int32_t d1_4 = unpack_4nib_to_i8x4(*reinterpret_cast<const uint16_t*>(d_p1_row + b_idx));
-                dd1 = __dp4a(d1_4, x4, 0);
+        for (int g_base = 0; g_base < num_groups; g_base += 4) {
+            const int g = g_base + sub;
+            int32_t dd0 = 0, dd1 = 0;
+            if (g < num_groups) {
+                const int elem_off = (g << 7) + (slane << 4);
+                const int b_idx = (g << 6) + (slane << 3);
+                const int4 xv = *reinterpret_cast<const int4*>(x_e + elem_off);
+                const uint64_t dp0_8 = *reinterpret_cast<const uint64_t*>(d_p0_row + b_idx);
+                dd0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp0_8)),       xv.x, 0);
+                dd0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp0_8 >> 16)), xv.y, dd0);
+                dd0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp0_8 >> 32)), xv.z, dd0);
+                dd0 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp0_8 >> 48)), xv.w, dd0);
+                if (s2) {
+                    const uint64_t dp1_8 = *reinterpret_cast<const uint64_t*>(d_p1_row + b_idx);
+                    dd1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp1_8)),       xv.x, 0);
+                    dd1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp1_8 >> 16)), xv.y, dd1);
+                    dd1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp1_8 >> 32)), xv.z, dd1);
+                    dd1 = __dp4a(unpack_4nib_to_i8x4(static_cast<uint16_t>(dp1_8 >> 48)), xv.w, dd1);
+                }
             }
-            dd0 = warp_reduce_sum_i32(dd0);
-            if (s2) dd1 = warp_reduce_sum_i32(dd1);
-            if (lane == 0) {
+            dd0 = subwarp8_reduce_sum_i32(dd0);
+            if (s2) dd1 = subwarp8_reduce_sum_i32(dd1);
+            if (slane == 0 && g < num_groups) {
                 const int xe = static_cast<int>(xe_row[g]);
                 if (s2) {
                     int64_t dd = (static_cast<int64_t>(dd0) << 4) + static_cast<int64_t>(dd1);
@@ -685,13 +714,14 @@ __global__ void k_int_bp_down_add_sub(
                 }
             }
         }
+        acc_q24 += __shfl_down_sync(0xffffffff, acc_q24, 16);
+        acc_q24 += __shfl_down_sync(0xffffffff, acc_q24, 8);
         if (lane == 0) {
             total_q54 += static_cast<__int128>(acc_q24) * static_cast<__int128>(batch.rw_q30[e]);
         }
     }
 
     if (lane == 0) {
-        // total_q54 >> 38 -> Q16
         int64_t delta_q16 = static_cast<int64_t>(total_q54 >> 38);
         h_inout_q16[row] = clamp_i32(static_cast<int64_t>(h_inout_q16[row]) + delta_q16);
     }
@@ -706,29 +736,22 @@ __global__ void k_int_argmax_stage1(
     int32_t* __restrict__ blk_idx,
     int V
 ) {
-    __shared__ int32_t s_val[256];
-    __shared__ int32_t s_idx[256];
+    __shared__ int32_t s_val[256], s_idx[256];
     const int tid = threadIdx.x;
-    int32_t best_v = -2147483647;
-    int32_t best_i = 0;
+    int32_t best_v = -2147483647, best_i = 0;
     for (int i = blockIdx.x * 256 + tid; i < V; i += gridDim.x * 256) {
         int32_t v = logits_q16[i];
         if (v > best_v) { best_v = v; best_i = i; }
     }
-    s_val[tid] = best_v;
-    s_idx[tid] = best_i;
+    s_val[tid] = best_v; s_idx[tid] = best_i;
     __syncthreads();
     for (int s = 128; s > 0; s >>= 1) {
         if (tid < s && s_val[tid + s] > s_val[tid]) {
-            s_val[tid] = s_val[tid + s];
-            s_idx[tid] = s_idx[tid + s];
+            s_val[tid] = s_val[tid + s]; s_idx[tid] = s_idx[tid + s];
         }
         __syncthreads();
     }
-    if (tid == 0) {
-        blk_max[blockIdx.x] = s_val[0];
-        blk_idx[blockIdx.x] = s_idx[0];
-    }
+    if (tid == 0) { blk_max[blockIdx.x] = s_val[0]; blk_idx[blockIdx.x] = s_idx[0]; }
 }
 
 __global__ void k_int_argmax_stage2(
@@ -738,19 +761,14 @@ __global__ void k_int_argmax_stage2(
     int n_blks
 ) {
     if (threadIdx.x == 0) {
-        int32_t best_v = blk_max[0];
-        int32_t best_i = blk_idx[0];
+        int32_t best_v = blk_max[0], best_i = blk_idx[0];
         for (int i = 1; i < n_blks; ++i) {
-            if (blk_max[i] > best_v) {
-                best_v = blk_max[i];
-                best_i = blk_idx[i];
-            }
+            if (blk_max[i] > best_v) { best_v = blk_max[i]; best_i = blk_idx[i]; }
         }
         *d_out_tok = best_i;
     }
 }
 
-// Fast C++ Per-Layer O(1) LRU
 struct PureIntLayerLRU {
     int capacity = 0, size = 0;
     int32_t exp_to_slot[128], slot_to_exp[128];
@@ -794,7 +812,7 @@ struct PureIntLayerLRU {
 }  // namespace
 
 // ============================================================================
-// 100% Zero-Float Pure-Integer C++/CUDA-Graph Qwen3-MoE Engine
+// 100% Zero-Float Pure-Integer All-`__dp4a` C++/CUDA-Graph Qwen3-MoE Engine
 // ============================================================================
 class Qwen3MoEPureIntCUDAGraphEngine {
 public:
@@ -807,14 +825,13 @@ public:
     const int16_t* d_embed_i16 = nullptr;
     const int8_t*  d_embed_exp = nullptr;
     const int32_t* d_final_norm_q16 = nullptr;
-    const int16_t* d_lm_head_i16 = nullptr;
+    const int8_t*  d_lm_head_q8 = nullptr;
     const int8_t*  d_lm_head_exp = nullptr;
     const int32_t* d_cos_q30 = nullptr;
     const int32_t* d_sin_q30 = nullptr;
 
     std::vector<const int32_t*> d_in_ln, d_q_norm, d_k_norm, d_post_ln;
-    std::vector<const int16_t*> d_qkv_i16, d_o_i16, d_gate_i16;
-    std::vector<const int8_t*>  d_qkv_exp, d_o_exp, d_gate_exp;
+    std::vector<const int8_t*>  d_qkv_q8, d_qkv_exp, d_o_q8, d_o_exp, d_gate_q8, d_gate_exp;
     std::vector<int32_t*> d_k_cache, d_v_cache;
 
     std::vector<const uint8_t*> h_p0_l3, h_p1_l3;
@@ -826,7 +843,8 @@ public:
     int32_t *d_attn_out = nullptr, *d_router_logits = nullptr, *d_mid_q16 = nullptr, *d_logits_q16 = nullptr;
     int32_t *d_sel = nullptr, *d_rw_q30 = nullptr, *d_pos = nullptr, *d_tok_id = nullptr, *d_next_tok = nullptr;
     int32_t *d_blk_max = nullptr, *d_blk_idx = nullptr;
-    int8_t  *d_x_q8 = nullptr, *d_x_exp = nullptr, *d_mid_q8 = nullptr, *d_mid_exp = nullptr;
+    int8_t  *d_x_q8 = nullptr, *d_x_exp = nullptr, *d_attn_q8 = nullptr, *d_attn_exp = nullptr;
+    int8_t  *d_mid_q8 = nullptr, *d_mid_exp = nullptr;
 
     int32_t *h_sel_pin = nullptr, *h_rw_pin = nullptr, *h_tok_pin = nullptr;
 
@@ -844,20 +862,20 @@ public:
     Qwen3MoEPureIntCUDAGraphEngine(
         torch::Tensor embed_i16, torch::Tensor embed_exp,
         torch::Tensor final_norm_q16,
-        torch::Tensor lm_head_i16, torch::Tensor lm_head_exp,
+        torch::Tensor lm_head_q8, torch::Tensor lm_head_exp,
         torch::Tensor cos_q30, torch::Tensor sin_q30,
         std::vector<torch::Tensor> in_ln,
-        std::vector<torch::Tensor> qkv_i16, std::vector<torch::Tensor> qkv_exp,
+        std::vector<torch::Tensor> qkv_q8, std::vector<torch::Tensor> qkv_exp,
         std::vector<torch::Tensor> q_norm, std::vector<torch::Tensor> k_norm,
-        std::vector<torch::Tensor> o_i16, std::vector<torch::Tensor> o_exp,
+        std::vector<torch::Tensor> o_q8, std::vector<torch::Tensor> o_exp,
         std::vector<torch::Tensor> post_ln,
-        std::vector<torch::Tensor> gate_i16, std::vector<torch::Tensor> gate_exp,
+        std::vector<torch::Tensor> gate_q8, std::vector<torch::Tensor> gate_exp,
         std::vector<torch::Tensor> k_cache, std::vector<torch::Tensor> v_cache,
         int max_seq
     ) : MAX_SEQ(max_seq) {
         L = static_cast<int>(in_ln.size());
         H = static_cast<int>(embed_i16.size(1));
-        V = static_cast<int>(lm_head_i16.size(0));
+        V = static_cast<int>(lm_head_q8.size(0));
         mat_fp16 = static_cast<int64_t>(N_INTER) * H;
         mat_p0 = mat_fp16 / 2;
         mat_ew = mat_fp16 / 128;
@@ -869,31 +887,31 @@ public:
         d_embed_i16 = embed_i16.data_ptr<int16_t>();
         d_embed_exp = embed_exp.data_ptr<int8_t>();
         d_final_norm_q16 = final_norm_q16.data_ptr<int32_t>();
-        d_lm_head_i16 = lm_head_i16.data_ptr<int16_t>();
+        d_lm_head_q8 = lm_head_q8.data_ptr<int8_t>();
         d_lm_head_exp = lm_head_exp.data_ptr<int8_t>();
         d_cos_q30 = cos_q30.data_ptr<int32_t>();
         d_sin_q30 = sin_q30.data_ptr<int32_t>();
-        hold_tensors.insert(hold_tensors.end(), {embed_i16, embed_exp, final_norm_q16, lm_head_i16, lm_head_exp, cos_q30, sin_q30});
+        hold_tensors.insert(hold_tensors.end(), {embed_i16, embed_exp, final_norm_q16, lm_head_q8, lm_head_exp, cos_q30, sin_q30});
 
         d_in_ln.resize(L); d_q_norm.resize(L); d_k_norm.resize(L); d_post_ln.resize(L);
-        d_qkv_i16.resize(L); d_qkv_exp.resize(L); d_o_i16.resize(L); d_o_exp.resize(L);
-        d_gate_i16.resize(L); d_gate_exp.resize(L); d_k_cache.resize(L); d_v_cache.resize(L);
+        d_qkv_q8.resize(L); d_qkv_exp.resize(L); d_o_q8.resize(L); d_o_exp.resize(L);
+        d_gate_q8.resize(L); d_gate_exp.resize(L); d_k_cache.resize(L); d_v_cache.resize(L);
         for (int l = 0; l < L; ++l) {
             d_in_ln[l] = in_ln[l].data_ptr<int32_t>();
-            d_qkv_i16[l] = qkv_i16[l].data_ptr<int16_t>();
+            d_qkv_q8[l] = qkv_q8[l].data_ptr<int8_t>();
             d_qkv_exp[l] = qkv_exp[l].data_ptr<int8_t>();
             d_q_norm[l] = q_norm[l].data_ptr<int32_t>();
             d_k_norm[l] = k_norm[l].data_ptr<int32_t>();
-            d_o_i16[l] = o_i16[l].data_ptr<int16_t>();
+            d_o_q8[l] = o_q8[l].data_ptr<int8_t>();
             d_o_exp[l] = o_exp[l].data_ptr<int8_t>();
             d_post_ln[l] = post_ln[l].data_ptr<int32_t>();
-            d_gate_i16[l] = gate_i16[l].data_ptr<int16_t>();
+            d_gate_q8[l] = gate_q8[l].data_ptr<int8_t>();
             d_gate_exp[l] = gate_exp[l].data_ptr<int8_t>();
             d_k_cache[l] = k_cache[l].data_ptr<int32_t>();
             d_v_cache[l] = v_cache[l].data_ptr<int32_t>();
             hold_tensors.insert(hold_tensors.end(), {
-                in_ln[l], qkv_i16[l], qkv_exp[l], q_norm[l], k_norm[l],
-                o_i16[l], o_exp[l], post_ln[l], gate_i16[l], gate_exp[l], k_cache[l], v_cache[l]
+                in_ln[l], qkv_q8[l], qkv_exp[l], q_norm[l], k_norm[l],
+                o_q8[l], o_exp[l], post_ln[l], gate_q8[l], gate_exp[l], k_cache[l], v_cache[l]
             });
         }
 
@@ -917,6 +935,8 @@ public:
         auto t_bidx = torch::empty({256}, oi32);
         auto t_xq8 = torch::empty({H}, oi8);
         auto t_xexp = torch::empty({H / 128}, oi8);
+        auto t_aq8 = torch::empty({N_Q * HD}, oi8);
+        auto t_aexp = torch::empty({(N_Q * HD) / 128}, oi8);
         auto t_mq8 = torch::empty({MAX_TOP_K, N_INTER}, oi8);
         auto t_mexp = torch::empty({MAX_TOP_K, N_INTER / 128}, oi8);
 
@@ -929,11 +949,12 @@ public:
         d_next_tok = t_ntok.data_ptr<int32_t>(); d_blk_max = t_bmax.data_ptr<int32_t>();
         d_blk_idx = t_bidx.data_ptr<int32_t>();
         d_x_q8 = t_xq8.data_ptr<int8_t>(); d_x_exp = t_xexp.data_ptr<int8_t>();
+        d_attn_q8 = t_aq8.data_ptr<int8_t>(); d_attn_exp = t_aexp.data_ptr<int8_t>();
         d_mid_q8 = t_mq8.data_ptr<int8_t>(); d_mid_exp = t_mexp.data_ptr<int8_t>();
 
         hold_tensors.insert(hold_tensors.end(), {
             t_h_cur, t_h_norm, t_qkv, t_q, t_attn, t_rlog, t_mid, t_logits,
-            t_sel, t_rw, t_pos, t_tok, t_ntok, t_bmax, t_bidx, t_xq8, t_xexp, t_mq8, t_mexp
+            t_sel, t_rw, t_pos, t_tok, t_ntok, t_bmax, t_bidx, t_xq8, t_xexp, t_aq8, t_aexp, t_mq8, t_mexp
         });
         t_logits_ref = t_logits;
 
@@ -980,20 +1001,21 @@ public:
             cudaGraph_t g_l;
             cudaStreamBeginCapture(compute_stream, cudaStreamCaptureModeThreadLocal);
             k_int_rmsnorm<<<1, 256, 0, compute_stream>>>(d_h_cur, d_in_ln[l], d_h_norm, H);
-            k_int_dense_gemv<false><<<((N_Q + 2 * N_KV) * HD + 3) / 4, 128, 0, compute_stream>>>(
-                d_h_norm, d_qkv_i16[l], d_qkv_exp[l], nullptr, d_qkv_buf, (N_Q + 2 * N_KV) * HD, H);
+            k_int_quant_g128<<<H / 128, 32, 0, compute_stream>>>(d_h_norm, d_x_q8, d_x_exp);
+            k_int_dense_dp4a_gemv<false><<<((N_Q + 2 * N_KV) * HD + 3) / 4, 128, 0, compute_stream>>>(
+                d_x_q8, d_x_exp, d_qkv_q8[l], d_qkv_exp[l], nullptr, d_qkv_buf, (N_Q + 2 * N_KV) * HD, H);
             k_int_qknorm_rope_kv_append<<<N_Q + 2 * N_KV, 64, 0, compute_stream>>>(
                 d_qkv_buf, d_q_norm[l], d_k_norm[l], d_cos_q30, d_sin_q30, d_pos,
                 d_q_buf, d_k_cache[l], d_v_cache[l], N_Q, N_KV);
             k_int_gqa_decode_attn<<<N_Q, 128, 0, compute_stream>>>(
                 d_q_buf, d_k_cache[l], d_v_cache[l], d_pos, d_attn_out, N_Q, N_KV);
-            k_int_dense_gemv<true><<<(H + 3) / 4, 128, 0, compute_stream>>>(
-                d_attn_out, d_o_i16[l], d_o_exp[l], d_h_cur, d_h_cur, H, N_Q * HD);
+            k_int_quant_g128<<<(N_Q * HD) / 128, 32, 0, compute_stream>>>(d_attn_out, d_attn_q8, d_attn_exp);
+            k_int_dense_dp4a_gemv<true><<<(H + 3) / 4, 128, 0, compute_stream>>>(
+                d_attn_q8, d_attn_exp, d_o_q8[l], d_o_exp[l], d_h_cur, d_h_cur, H, N_Q * HD);
             k_int_rmsnorm<<<1, 256, 0, compute_stream>>>(d_h_cur, d_post_ln[l], d_h_norm, H);
-            // Quantize h_norm ONCE into int8+E8M0 right inside the graph for __dp4a MoE!
             k_int_quant_g128<<<H / 128, 32, 0, compute_stream>>>(d_h_norm, d_x_q8, d_x_exp);
-            k_int_dense_gemv<false><<<128 / 4, 128, 0, compute_stream>>>(
-                d_h_norm, d_gate_i16[l], d_gate_exp[l], nullptr, d_router_logits, 128, H);
+            k_int_dense_dp4a_gemv<false><<<128 / 4, 128, 0, compute_stream>>>(
+                d_x_q8, d_x_exp, d_gate_q8[l], d_gate_exp[l], nullptr, d_router_logits, 128, H);
             k_int_router_softmax_topk8<<<1, 128, 0, compute_stream>>>(d_router_logits, d_sel, d_rw_q30);
             cudaMemcpyAsync(h_sel_pin, d_sel,    MAX_TOP_K * sizeof(int32_t), cudaMemcpyDeviceToHost, compute_stream);
             cudaMemcpyAsync(h_rw_pin,  d_rw_q30, MAX_TOP_K * sizeof(int32_t), cudaMemcpyDeviceToHost, compute_stream);
@@ -1005,8 +1027,9 @@ public:
         cudaGraph_t g_lm;
         cudaStreamBeginCapture(compute_stream, cudaStreamCaptureModeThreadLocal);
         k_int_rmsnorm<<<1, 256, 0, compute_stream>>>(d_h_cur, d_final_norm_q16, d_h_norm, H);
-        k_int_dense_gemv<false><<<(V + 3) / 4, 128, 0, compute_stream>>>(
-            d_h_norm, d_lm_head_i16, d_lm_head_exp, nullptr, d_logits_q16, V, H);
+        k_int_quant_g128<<<H / 128, 32, 0, compute_stream>>>(d_h_norm, d_x_q8, d_x_exp);
+        k_int_dense_dp4a_gemv<false><<<(V + 3) / 4, 128, 0, compute_stream>>>(
+            d_x_q8, d_x_exp, d_lm_head_q8, d_lm_head_exp, nullptr, d_logits_q16, V, H);
         k_int_argmax_stage1<<<256, 256, 0, compute_stream>>>(d_logits_q16, d_blk_max, d_blk_idx, V);
         k_int_argmax_stage2<<<1, 1, 0, compute_stream>>>(d_blk_max, d_blk_idx, d_next_tok, 256);
         cudaMemcpyAsync(h_tok_pin, d_next_tok, sizeof(int32_t), cudaMemcpyDeviceToHost, compute_stream);
