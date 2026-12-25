@@ -357,8 +357,19 @@ def zero_exp_attention_weights_int64(
 
 
 # =============================================================================
-# 4. Unified 1-Pass E8M0 Bit-Shift Online Attention (ZERO s_max, ZERO exp, 0 ULP!)
+# 4. 1-Pass E8M0 Bit-Shift Online Softmax (Pure-INT64 Cody-Waite 2^u + Bit-Shift Merge)
 # =============================================================================
+# NOTE on terminology & scope:
+#   - Unlike `quad_inner` above (which genuinely replaces exp() with a finite-support
+#     algebraic kernel), `e8m0_online_attention_int64` implements exact Softmax in pure
+#     int64 via Cody-Waite base-2 range reduction (s/ln2 = e + u, |u| <= 1/2) + Taylor 2^u,
+#     replacing FlashAttention's floating-point `exp(m_old - m_new)` chunk rescaling with
+#     pure integer right-shift `>> (E_new - E_old)` and eliminating the 2-pass global s_max
+#     pre-scan.
+#   - Associativity boundary: right-shifting `>>` at chunk merges truncates low bits, so it
+#     is NOT strictly Kulisch-associative like fixed-grid Q32 linear accumulation (guard bits
+#     yield 0 ULP across chunk=16/32/64/full at Q16/Q26/Q32, whereas Q48 shows ~52 ULP
+#     chunk-size sensitivity).
 
 # Exact 18-digit integer ratios for ln(2)^r / r! (r = 1..13) — ZERO float literals!
 _E8M0_TAYLOR_NUMS_1E18 = (
@@ -393,7 +404,7 @@ def closed_form_e8m0_degree(target_bits: int) -> int:
     Zero-empirical-parameter closed-form Lagrange remainder degree m*(b) for 2^u on |u| <= 1/2:
       m*(b) = min { m in N : sqrt(2) * (ln 2)^(m+1) / ((m+1)! * 2^(m+1)) < 2^(-(b + 1)) }
     Computed strictly with exact arbitrary-precision Python integers (ZERO float!).
-    Examples: b=11 -> 5, b=24 -> 8, b=42 -> 11, b=52 -> 12, b=58 -> 13.
+    Examples: b=11 -> 4, b=16 -> 5, b=24 -> 7, b=32 -> 9, b=42 -> 11, b=48 -> 12, b=52 -> 13.
     """
     if target_bits < 1:
         raise ValueError(f"target_bits must be >= 1, got {target_bits}")
@@ -495,13 +506,14 @@ def stdlib_e8m0_online_attention(
     spec: Union[FixedPointSpec, int, None] = None,
 ) -> List[int]:
     """
-    Zero-dependency Pure-Python Stdlib 1-Pass E8M0 Bit-Shift Online Attention
-    (ZERO s_max pre-scan, ZERO exp(), ZERO float, ZERO empirical parameters!).
+    Zero-dependency Pure-Python Stdlib 1-Pass E8M0 Bit-Shift Online Softmax
+    (ZERO 2-pass global s_max pre-scan, ZERO float, ZERO empirical parameters!).
 
     Decomposes s_tilde = s / ln(2) = e_j + u_j with e_j = round(s_tilde), u_j in [-1/2, +1/2],
     evaluates 2^{u_j} via exact Q52 Taylor polynomial of closed-form Lagrange degree m*(q_shift),
-    streams tiles of `chunk_size`, and merges running (O, Z, E) strictly by pure integer bit-shift!
-    Matches PyTorch CPU, CUDA, and Fused Triton to strict `0 ULP`!
+    streams tiles of `chunk_size`, and merges running (O, Z, E) via pure integer bit-shift
+    (replacing FlashAttention's float exp(m_old - m_new) rescale).
+    Matches PyTorch CPU, CUDA, and Fused Triton to strict `0 ULP` for fixed `chunk_size`!
     """
     sp_out = resolve_spec(spec)
     q_out = sp_out.q_shift
@@ -771,14 +783,14 @@ def e8m0_online_attention_int64(
     use_triton: bool = True,
 ) -> Any:
     """
-    100% Pure-INT64 True 1-Pass E8M0 Bit-Shift Online Attention (CPU / CUDA / Fused Triton).
-    ZERO s_max pre-scan, ZERO exp(), ZERO float, ZERO empirical parameters!
+    100% Pure-INT64 1-Pass E8M0 Bit-Shift Online Softmax (CPU / CUDA / Fused Triton).
+    ZERO 2-pass global s_max pre-scan, ZERO float, ZERO empirical parameters!
 
     Inputs:
       `s_tilde_q`: int64 `[..., T]` in `Q{q_shift}` (= q^T k / (sqrt(d) * ln(2)))
       `v_q`:       int64 `[..., T, D]` in `Q{q_shift}`
     Returns:
-      `out_q`:     int64 `[..., D]` in `Q{q_shift}` (0 ULP exact across Stdlib == CPU == CUDA == Triton!)
+      `out_q`:     int64 `[..., D]` in `Q{q_shift}` (0 ULP exact across Stdlib == CPU == CUDA == Triton for fixed chunk_size!)
     """
     if torch is None:
         raise RuntimeError("PyTorch is required for e8m0_online_attention_int64.")
