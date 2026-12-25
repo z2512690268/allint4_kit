@@ -59,7 +59,8 @@ case "$cmd" in
       tests/test_precision_type_checker.py \
       tests/test_ucmc_silicon.py \
       tests/test_bitplane_vr.py \
-      tests/test_pure_int_lib_and_rls.py -v
+      tests/test_pure_int_lib_and_rls.py \
+      tests/test_moe_bitplane_l3.py -v
     "$PY" tests/test_bitplane_3dgs.py
     "$PY" allint4/experimental/universal_radix16_multimodal_proto.py --mode codec-test
     ;;
@@ -73,7 +74,8 @@ case "$cmd" in
       tests/test_precision_type_checker.py \
       tests/test_ucmc_silicon.py \
       tests/test_bitplane_vr.py \
-      tests/test_pure_int_lib_and_rls.py -v
+      tests/test_pure_int_lib_and_rls.py \
+      tests/test_moe_bitplane_l3.py -v
     "$PY" tests/test_bitplane_3dgs.py
     "$PY" allint4/experimental/universal_radix16_multimodal_proto.py --mode codec-test
     if has_pkg numpy; then

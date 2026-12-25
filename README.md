@@ -1,6 +1,7 @@
 # AllINT4 Kit
 
-[![8-Page Kernel PDF](https://img.shields.io/badge/Kernel_Paper-8_Pages_PDF-1f6feb)](docs/paper/AllINT4_Three_Term_Law_8Page.pdf)
+[![8-Page Kernel PDF](https://img.shields.io/badge/Paper_1_Kernel-8_Pages_PDF-1f6feb)](docs/paper/AllINT4_Three_Term_Law_8Page.pdf)
+[![6-Page All-Order Proof PDF](https://img.shields.io/badge/Paper_2_All--Order-6_Pages_PDF-0969da)](docs/paper/AllINT4_All_Order_Spherical_Law_6Page.pdf)
 [![4-Page Brief ZH](https://img.shields.io/badge/中文简报-4_Pages_ZH-0f766e)](docs/paper/AllINT4_First_Principles_Brief_ZH.pdf)
 [![4-Page Brief EN](https://img.shields.io/badge/Brief_EN-4_Pages_EN-0f766e)](docs/paper/AllINT4_First_Principles_Brief_EN.pdf)
 [![Monograph v3.0](https://img.shields.io/badge/Full_Monograph-v3.0_PDF-b31b1b)](docs/paper/AllINT4_Grand_Unified_Monograph_v3.pdf)
@@ -16,11 +17,11 @@
 ![AllINT4 第一性原理全栈推导树](docs/assets/AllINT4_First_Principles_Tree_Poster.png)
 
 > **建议阅读顺序（先验根，再看树）：**
-> 1. 看 4 页中文精炼简报：[AllINT4_First_Principles_Brief_ZH.pdf](docs/paper/AllINT4_First_Principles_Brief_ZH.pdf) · 或 8 页英文内核论文：[AllINT4_Three_Term_Law_8Page.pdf](docs/paper/AllINT4_Three_Term_Law_8Page.pdf)（完整推导与证明）
+> 1. 看 4 页中文精炼简报：[AllINT4_First_Principles_Brief_ZH.pdf](docs/paper/AllINT4_First_Principles_Brief_ZH.pdf) · 或 8 页第一篇内核论文（弱微扰主定理，保留原文）：[AllINT4_Three_Term_Law_8Page.pdf](docs/paper/AllINT4_Three_Term_Law_8Page.pdf) · 及 **6 页第二篇全阶证明论文（指出第一篇遗漏的 4 个边界条件及错误，推导球面勾股+自由能精确方程）**：[AllINT4_All_Order_Spherical_Law_6Page.pdf](docs/paper/AllINT4_All_Order_Spherical_Law_6Page.pdf)
 > 2. 跑 6 秒 CPU 独立验证：`python3 benchmarks/reproduce_three_term_law.py`（仅需 `numpy` + `torch`，零 GPU、零外部数据集）
-> 3. 按自己关注的计算机方向，顺着下面的第一性原理推导树查看对应代码、白话讲解与 [216 份原始 JSON 归档](data/archive/README.md)
+> 3. 看高中生可读的新科普系列：[高阶几何与智能物理（现实物理图景与诚实边界）](docs/science/README.md) · 或顺着下面的第一性原理推导树查看对应代码、白话讲解与 [216 份原始 JSON 归档](data/archive/README.md)
 
-其他总入口：[层级跃迁白话讲解（中/英，高中生可读）](docs/tree/README.md) · [English Brief PDF](docs/paper/AllINT4_First_Principles_Brief_EN.pdf) · [Hugging Face Dataset](https://huggingface.co/datasets/GUNK123/allint4-archive) · [2 分钟简明说明](docs/articles/00_start_here_3min_overview.md) · [49 页全栈专著 v3.0](docs/paper/AllINT4_Grand_Unified_Monograph_v3.pdf) · [统一数据总账](docs/MASTER_DATA_LEDGER.md) · [多轮独立对抗审稿记录](docs/audit/README.md) · [在线演示](https://z2512690268.github.io/allint4-live-demo/)
+其他总入口：[高阶几何科普系列（高中生可读）](docs/science/README.md) · [层级跃迁白话讲解（中/英，高中生可读）](docs/tree/README.md) · [English Brief PDF](docs/paper/AllINT4_First_Principles_Brief_EN.pdf) · [Hugging Face Dataset](https://huggingface.co/datasets/GUNK123/allint4-archive) · [2 分钟简明说明](docs/articles/00_start_here_3min_overview.md) · [49 页全栈专著 v3.0](docs/paper/AllINT4_Grand_Unified_Monograph_v3.pdf) · [统一数据总账](docs/MASTER_DATA_LEDGER.md) · [多轮独立对抗审稿记录](docs/audit/README.md) · [在线演示](https://z2512690268.github.io/allint4-live-demo/)
 
 ---
 
@@ -216,9 +217,9 @@ allint4_kit/
 └── tests/             # 289 项 CPU / PyTorch / 回归测试套件
 ```
 
-- **论文**：[8 页第一性原理内核论文 PDF](docs/paper/AllINT4_Three_Term_Law_8Page.pdf) · [49 页全栈专著 v3.0 PDF](docs/paper/AllINT4_Grand_Unified_Monograph_v3.pdf)（[arXiv:2612.34098](https://arxiv.org/abs/2612.34098) · [Zenodo](https://doi.org/10.5281/zenodo.25569629) · [论文目录与 v1 勘误](docs/paper/README.md)）
+- **论文**：[第一篇：8 页内核论文 PDF（一阶主定理，保留原文）](docs/paper/AllINT4_Three_Term_Law_8Page.pdf) · [第二篇：6 页全阶球面与自由能证明论文 PDF](docs/paper/AllINT4_All_Order_Spherical_Law_6Page.pdf) · [49 页全栈专著 v3.0 PDF](docs/paper/AllINT4_Grand_Unified_Monograph_v3.pdf)（[arXiv:2612.34098](https://arxiv.org/abs/2612.34098) · [Zenodo](https://doi.org/10.5281/zenodo.25569629) · [论文目录与 v1 勘误](docs/paper/README.md)）
 - **数据与审稿**：[统一数据总账](docs/MASTER_DATA_LEDGER.md) · [216 份原始 JSON 归档（15 域）](data/archive/README.md) · [实测汇总与边界](docs/RESULTS.zh-CN.md) · [多轮对抗审稿总账](docs/audit/README.md)
-- **专题与机制**：[层级跃迁白话讲解（3 篇）](docs/tree/README.md) · [核心机制（7 语种）](docs/mechanism/README.md) · [全部 27 篇专题文章目录](docs/articles/README.md) · [分领域文档索引](docs/domains/README.md) · [V2 架构路线图](docs/roadmap/V2_CLOSED_LOOP_ARCHITECTURE.md) · [硬件移植指南](docs/PORTING_GUIDE.zh-CN.md)
+- **科普与专题**：[高阶几何与智能物理科普系列（高中生可读）](docs/science/README.md) · [层级跃迁白话讲解（3 篇）](docs/tree/README.md) · [核心机制（7 语种）](docs/mechanism/README.md) · [全部 27 篇专题文章目录](docs/articles/README.md) · [分领域文档索引](docs/domains/README.md) · [V2 架构路线图](docs/roadmap/V2_CLOSED_LOOP_ARCHITECTURE.md) · [硬件移植指南](docs/PORTING_GUIDE.zh-CN.md)
 
 <details>
 <summary>配套视频（B 站 6 集）与知乎已发布文章链接</summary>
