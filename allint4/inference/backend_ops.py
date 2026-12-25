@@ -57,8 +57,8 @@ def encode_e5m3_u8(s_raw: torch.Tensor) -> torch.Tensor:
     m, e = torch.frexp(sf)
     exp = (e - 1).clamp(-15, 16)
     mant = torch.round((m * 2.0 - 1.0) * 8.0).clamp(0, 7)
-    code = (((exp + 15).to(torch.uint8) << 3) | mant.to(torch.uint8))
-    return torch.where(is_zero, torch.zeros_like(code), code).contiguous()
+    code = (((exp + 15).to(torch.int32) << 3) | mant.to(torch.int32))
+    return torch.where(is_zero, torch.zeros_like(code), code).to(torch.uint8).contiguous()
 
 
 def decode_e5m3_u8(u8: torch.Tensor) -> torch.Tensor:
@@ -77,8 +77,8 @@ def pack_int4_nibbles(q_int8: torch.Tensor) -> torch.Tensor:
 def unpack_int4_nibbles(u8: torch.Tensor) -> torch.Tensor:
     N, H = u8.shape
     out = torch.empty((N, H * 2), dtype=torch.int8, device=u8.device)
-    out[:, 0::2] = (u8 & 0x0F).to(torch.int8) - 8
-    out[:, 1::2] = (u8 >> 4).to(torch.int8) - 8
+    out[:, 0::2] = ((u8 & 0x0F).to(torch.int32) - 8).to(torch.int8)
+    out[:, 1::2] = ((u8 >> 4).to(torch.int32) - 8).to(torch.int8)
     return out
 
 

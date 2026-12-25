@@ -82,10 +82,10 @@ def pack_int4_nibbles(q: torch.Tensor) -> torch.Tensor:
 
 def unpack_int4_nibbles(packed: torch.Tensor) -> torch.Tensor:
     """Unpack uint8 (2 signed INT4/byte) back to signed int8 in [-8, +7]."""
-    lo = (packed & 0x0F).to(torch.int8)
-    hi = ((packed >> 4) & 0x0F).to(torch.int8)
-    lo = torch.where(lo >= 8, lo - 16, lo)
-    hi = torch.where(hi >= 8, hi - 16, hi)
+    lo = (packed & 0x0F).to(torch.int32)
+    hi = ((packed >> 4) & 0x0F).to(torch.int32)
+    lo = torch.where(lo >= 8, lo - 16, lo).to(torch.int8)
+    hi = torch.where(hi >= 8, hi - 16, hi).to(torch.int8)
     out = torch.empty((*packed.shape[:-1], packed.shape[-1] * 2), dtype=torch.int8, device=packed.device)
     out[..., 0::2] = lo
     out[..., 1::2] = hi
