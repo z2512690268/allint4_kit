@@ -42,7 +42,7 @@
 | [benchmarks/reproduce_three_term_law.py](benchmarks/reproduce_three_term_law.py) / [eval_mmlu_fisher_pareto_h20.py](benchmarks/eval_mmlu_fisher_pareto_h20.py) | 复现 6 模型全量 MMLU（14,042 题）边际密度翻转律与 Fisher Pareto 评测。 |
 | [benchmarks/train/](benchmarks/train/) / [benchmarks/hpc/](benchmarks/hpc/) | 短程训练与确定性 HPC 评测脚本。 |
 | [data/archive/](data/archive/) | 10 个领域共 118 份脱敏原始实测 JSON（含完整 6 模型 MMLU / GSM8K 数据与 SHA-256 校验脚本 `query_archive.py`）。 |
-| [docs/prior_art/](docs/prior_art/) | 647 篇 arXiv 文献账本、145 篇全文精读报告与 [CLAIMS_VS_PRIOR_ART.md](docs/prior_art/CLAIMS_VS_PRIOR_ART.md) 对照表。 |
+| [docs/prior_art/](docs/prior_art/) | 647 篇 arXiv 文献账本、查询工具与 145 篇全文精读报告。 |
 | [docs/audit/](docs/audit/) | 内部红队审查与自审勘误记录。 |
 
 ---
