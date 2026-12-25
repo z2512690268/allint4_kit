@@ -1,0 +1,2243 @@
+{
+ "total_pdfs": 145,
+ "total_reports": 27,
+ "pdf_dir": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers",
+ "reports_dir": "docs/prior_art/deep_read_reports",
+ "papers": {
+  "1204.3391": {
+   "id": "1204.3391",
+   "title": "Rateless Codes with Progressive Recovery for Layered Multimedia Delivery",
+   "published": "2012-04-16",
+   "url": "https://arxiv.org/abs/1204.3391",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1204.3391.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U08_A.5_A.6_Net_UEP_and_ANN.md",
+     "first_line": 6,
+     "mention_count": 7,
+     "snippet": "1. `1204.3391` — *Rateless Codes with Progressive Recovery for Layered Multimedia Delivery*（5/5 页，状态：`READ_FULL`）   2. `2603.02470` — *Video TokenCom: Textual Intent-guided Multi-Rate Video Token Communications with UEP-based Adaptive Source–Channel Coding*（12/12 页，状态：`READ_FULL`"
+    }
+   ]
+  },
+  "1410.0198": {
+   "id": "1410.0198",
+   "title": "Towards a Compiler for Reals",
+   "published": "2014-10-01",
+   "url": "https://arxiv.org/abs/1410.0198",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1410.0198.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2a_pl_types.md",
+     "first_line": 17,
+     "mention_count": 3,
+     "snippet": "| 4 | [1410.0198.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1410.0198.pdf) | *Towards a Compiler for Reals*（Rosa）, Eva Darulova & Viktor Kuncak (ACM TOPLAS 2017; arXiv:1410.0198v3, 11 Mar 2016) | **24 页** | **p"
+    }
+   ]
+  },
+  "1505.05571": {
+   "id": "1505.05571",
+   "title": "Fast exact summation using small and large superaccumulators",
+   "published": "2015-05-21",
+   "url": "https://arxiv.org/abs/1505.05571",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1505.05571.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 6,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "1706.00504": {
+   "id": "1706.00504",
+   "title": "Dynamic Stripes: Exploiting the Dynamic Precision Requirements of Activation Values in Neural Networks",
+   "published": "2017-06-01",
+   "url": "https://arxiv.org/abs/1706.00504",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1706.00504.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U12_C.1_Composable_INT4_Accelerators.md",
+     "first_line": 14,
+     "mention_count": 5,
+     "snippet": "| 2 | `1706.00504` | **Dynamic Stripes** (arXiv 2017，扩展 Stripes MICRO 2016) | 3 | 1–3 | `COMPLETE` | | 3 | `2411.18065` | **FlexiBit** (arXiv 2024/2025 v2) | 13 | 1–13 | `COMPLETE` | | 4 | `2411.11745` | **BitMoD** (HPCA 2025) | 16 | 1–16 | `COMPLETE` |"
+    }
+   ]
+  },
+  "1707.02118": {
+   "id": "1707.02118",
+   "title": "Sound Mixed-Precision Optimization with Rewriting",
+   "published": "2017-07-07",
+   "url": "https://arxiv.org/abs/1707.02118",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1707.02118.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2a_pl_types.md",
+     "first_line": 18,
+     "mention_count": 5,
+     "snippet": "| 5 | [1707.02118.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1707.02118.pdf) | *Sound Mixed-Precision Optimization with Rewriting*（工具名为 **Anton**，系 Daisy 混合精度与重写后端的前身论文）, Eva Darulova, Einar Horn & Saksham Shar"
+    }
+   ]
+  },
+  "1712.01507": {
+   "id": "1712.01507",
+   "title": "Bit Fusion: Bit-Level Dynamically Composable Architecture for Accelerating Deep Neural Networks",
+   "published": "2017-12-05",
+   "url": "https://arxiv.org/abs/1712.01507",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1712.01507.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U12_C.1_Composable_INT4_Accelerators.md",
+     "first_line": 13,
+     "mention_count": 4,
+     "snippet": "| 1 | `1712.01507` | **Bit Fusion** (ISCA 2018) | 12 | 1–12 | `COMPLETE` | | 2 | `1706.00504` | **Dynamic Stripes** (arXiv 2017，扩展 Stripes MICRO 2016) | 3 | 1–3 | `COMPLETE` | | 3 | `2411.18065` | **FlexiBit** (arXiv 2024/2025 v2) | 13 | 1–13 | `COMPLETE` |"
+    }
+   ]
+  },
+  "1905.05702": {
+   "id": "1905.05702",
+   "title": "Sparse Sequence-to-Sequence Models",
+   "published": "2019-05-14",
+   "url": "https://arxiv.org/abs/1905.05702",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1905.05702.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U19_5.4_5.5_SparseAttn_and_PreRoPE.md",
+     "first_line": 6,
+     "mention_count": 9,
+     "snippet": "1. `1905.05702` — *Sparse Sequence-to-Sequence Models*（Peters, Niculae, Martins; ACL 2019; 17/17 页）   2. `1909.00015` — *Adaptively Sparse Transformers*（Correia, Niculae, Martins; EMNLP-IJCNLP 2019; 20/20 页）   3. `2006.07214` — *Sparse and Continuous Attention Mechanisms*（Martins"
+    }
+   ]
+  },
+  "1909.00015": {
+   "id": "1909.00015",
+   "title": "Adaptively Sparse Transformers",
+   "published": "2019-08-30",
+   "url": "https://arxiv.org/abs/1909.00015",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/1909.00015.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U19_5.4_5.5_SparseAttn_and_PreRoPE.md",
+     "first_line": 7,
+     "mention_count": 8,
+     "snippet": "2. `1909.00015` — *Adaptively Sparse Transformers*（Correia, Niculae, Martins; EMNLP-IJCNLP 2019; 20/20 页）   3. `2006.07214` — *Sparse and Continuous Attention Mechanisms*（Martins, Farinhas, Treviso, Niculae, Aguiar, Figueiredo; NeurIPS 2020; 27/27 页）   4. `2401.18079` — *KVQuant:"
+    }
+   ]
+  },
+  "2006.07214": {
+   "id": "2006.07214",
+   "title": "Sparse and Continuous Attention Mechanisms",
+   "published": "2020-06-12",
+   "url": "https://arxiv.org/abs/2006.07214",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2006.07214.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U19_5.4_5.5_SparseAttn_and_PreRoPE.md",
+     "first_line": 8,
+     "mention_count": 7,
+     "snippet": "3. `2006.07214` — *Sparse and Continuous Attention Mechanisms*（Martins, Farinhas, Treviso, Niculae, Aguiar, Figueiredo; NeurIPS 2020; 27/27 页）   4. `2401.18079` — *KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization*（Hooper, Kim, Mohammadzadeh, Mah"
+    }
+   ]
+  },
+  "2009.13108": {
+   "id": "2009.13108",
+   "title": "NITI: Training Integer Neural Networks Using Integer-only Arithmetic",
+   "published": "2020-09-28",
+   "url": "https://arxiv.org/abs/2009.13108",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2009.13108.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U14_D.1_Int_LowBit_Training.md",
+     "first_line": 17,
+     "mention_count": 4,
+     "snippet": "| `2009.13108` | **NITI**（Wang, Rasoulinezhad, Leong, So；香港大学 / 悉尼大学；IEEE TPDS 2022） | 12 | 1–12（全文） | `READ_FULL` | | `2610.16298` | **Memory-Efficient Integer-Only Training**（Shalby, Pittorino, Roveri；米兰理工大学；arXiv 2026-10-12） | 19 | 1–19（正文+附录 A–E） | `READ_FULL` | | `2607.04422"
+    }
+   ]
+  },
+  "2101.01321": {
+   "id": "2101.01321",
+   "title": "I-BERT: Integer-only BERT Quantization",
+   "published": "2021-01-05",
+   "url": "https://arxiv.org/abs/2101.01321",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2101.01321.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U18_5.2_5.3_Int_Nonlin_and_Softmax.md",
+     "first_line": 8,
+     "mention_count": 4,
+     "snippet": "1. `2101.01321`（**I-BERT**, ICML 2021）：总页数 `15`，已读 `1–15`（含附录 A/B/C），`COMPLETE`   2. `2606.17781`（**MIVE**, arXiv Jun 2026）：总页数 `4`，已读 `1–4`，`COMPLETE`   3. `2511.21513`（**IntAttention**, MLSys 2026）：总页数 `14`，已读 `1–14`，`COMPLETE`"
+    }
+   ]
+  },
+  "2212.02781": {
+   "id": "2212.02781",
+   "title": "QEBVerif: Quantization Error Bound Verification of Neural Networks",
+   "published": "2022-12-06",
+   "url": "https://arxiv.org/abs/2212.02781",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2212.02781.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2b_nn_verifiers.md",
+     "first_line": 13,
+     "mention_count": 2,
+     "snippet": "| 2 | `2212.02781.pdf` | Zhang, Song, Sun, *QEBVerif: Quantization Error Bound Verification of Neural Networks*, CAV 2023 (arXiv:2212.02781v2) | **34 页** | p.1–34 | 正文+全部附录 A–G 100% | | 3 | `2308.13504.pdf` | Colbert, Pappalardo, Petri-Koenig (AMD), *A2Q: Accumulator-Aware Quanti"
+    }
+   ]
+  },
+  "2212.05428": {
+   "id": "2212.05428",
+   "title": "ezDPS: An Efficient and Zero-Knowledge Machine Learning Inference Pipeline",
+   "published": "2022-12-11",
+   "url": "https://arxiv.org/abs/2212.05428",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2212.05428.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 10,
+     "mention_count": 5,
+     "snippet": "1. `2212.05428`（ezDPS，PETS 2023，36/36 页）   2. `2402.02675`（Verifiable Evaluations / EZKL，2024，21/21 页）   3. `2510.21024`（JSTprove，2025，13/13 页）"
+    }
+   ]
+  },
+  "2306.11975": {
+   "id": "2306.11975",
+   "title": "DGEMM on Integer Matrix Multiplication Unit",
+   "published": "2023-06-21",
+   "url": "https://arxiv.org/abs/2306.11975",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2306.11975.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U13_C.2_C.4_MemCtrl_and_Ozaki_FP64.md",
+     "first_line": 19,
+     "mention_count": 7,
+     "snippet": "| `2306.11975` | **INT8 DGEMM (`ozIMMU`)**: *DGEMM on Integer Matrix Multiplication Unit* | H. Ootomo, K. Ozaki, R. Yokota (Tokyo Tech / Shibaura IT), v4 (2024-03-30, IJHPCA'24) | 12 / 1–12 | **C.4**（整数 Ozaki-I 奠基先驱） | | `2504.08009` | **Ozaki Scheme II (`GEMMul8`)**: *A GEMM-ori"
+    }
+   ]
+  },
+  "2306.12929": {
+   "id": "2306.12929",
+   "title": "Quantizable Transformers: Removing Outliers by Helping Attention Heads Do Nothing",
+   "published": "2023-06-22",
+   "url": "https://arxiv.org/abs/2306.12929",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2306.12929.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 12,
+     "mention_count": 9,
+     "snippet": "6. `2306.12929`：全 30 页（pp. 1–30，正文 + Appendix A–C 全部可视化与扩展实验）   7. `2312.07950`：全 20 页（pp. 1–20，正文 + Appendix 全部实现、证明与消融）"
+    }
+   ]
+  },
+  "2306.14048": {
+   "id": "2306.14048",
+   "title": "H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+   "published": "2023-06-24",
+   "url": "https://arxiv.org/abs/2306.14048",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2306.14048.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U07_A.4_rest_MixedKV_Eviction.md",
+     "first_line": 14,
+     "mention_count": 4,
+     "snippet": "| `2306.14048` | **H2O**: *Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models* (Zhang et al., NeurIPS 2023 / arXiv v3 Dec 2023) | 49 | 1–49（正文 1–10 + 参考文献 11–18 + 附录 A–D 19–49） | `READ_FULL` | | `2610.02713` | **WakeKV**: *Reactive, Reversible KV Resi"
+    }
+   ]
+  },
+  "2307.09782": {
+   "id": "2307.09782",
+   "title": "ZeroQuant-FP: A Leap Forward in LLMs Post-Training W4A8 Quantization Using Floating-Point Formats",
+   "published": "2023-07-19",
+   "url": "https://arxiv.org/abs/2307.09782",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2307.09782.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 6,
+     "mention_count": 3,
+     "snippet": "> - `2307.09782`（ZeroQuant-FP）：10 / 10 页（`1-10`，`READ_FULL`） > - `2509.23202`（MR-GPTQ & QuTLASS / MXFP4 vs NVFP4 vs NVINT4/MXINT4，ICLR 2026）：35 / 35 页（`1-35`，`READ_FULL`） > - `2606.20381`（UFP4：FP4 预训练 Shrinkage Bias 与 E1M2/INT4 均匀网格）：18 / 18 页（`1-18`，`READ_FULL`）"
+    }
+   ]
+  },
+  "2308.13504": {
+   "id": "2308.13504",
+   "title": "A2Q: Accumulator-Aware Quantization with Guaranteed Overflow Avoidance",
+   "published": "2023-08-25",
+   "url": "https://arxiv.org/abs/2308.13504",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2308.13504.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2b_nn_verifiers.md",
+     "first_line": 14,
+     "mention_count": 2,
+     "snippet": "| 3 | `2308.13504.pdf` | Colbert, Pappalardo, Petri-Koenig (AMD), *A2Q: Accumulator-Aware Quantization with Guaranteed Overflow Avoidance*, ICCV 2023 (arXiv:2308.13504v1) | **13 页** | p.1–13 | 正文+全部附录 A–C 100% | | 4 | `2401.10432.pdf` | Colbert, Pappalardo, Petri-Koenig, Umuroglu"
+    }
+   ]
+  },
+  "2308.14352": {
+   "id": "2308.14352",
+   "title": "EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices",
+   "published": "2023-08-28",
+   "url": "https://arxiv.org/abs/2308.14352",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2308.14352.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06b_A.2_MoE_Offload_Megakernel.md",
+     "first_line": 449,
+     "mention_count": 2,
+     "snippet": "| **A.2** | `P`（增量：机器码 0-FP 性质） | **`P / V`**（保留 `P`，补标 `V` 并精确重述窄增量与硬伤） | 1. **为何维持 `P`**：路由混合精度冷外存已被 HOBBIT (`2411.01433`) 与 EdgeMoE (`2308.14352`) 覆盖；单核全模型/MoE 持久化 Megakernel 已被 MPK (`2512.22219`) 与 MonoMoE (`2609.04244`) 在工程深度与绝对延迟上全面领先。<br>2. **为何补标 `V`**：当前仅在 `B=1` 对比自写同构 F"
+    }
+   ]
+  },
+  "2309.01507": {
+   "id": "2309.01507",
+   "title": "Memory Efficient Optimizers with 4-bit States",
+   "published": "2023-09-04",
+   "url": "https://arxiv.org/abs/2309.01507",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2309.01507.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 10,
+     "mention_count": 7,
+     "snippet": "4. `2309.01507` — *Memory Efficient Optimizers with 4-bit States*（Bingrui Li, Jianfei Chen, Jun Zhu, NeurIPS 2023，共 36 页，已读 p. 1–36）   5. `2412.10663` — *Memory-Efficient 4-bit Preconditioned Stochastic Optimization*（Jingyang Li et al., NUS/SMU, 2025，共 16 页，已读 p. 1–16）   6. `2607"
+    }
+   ]
+  },
+  "2310.10537": {
+   "id": "2310.10537",
+   "title": "Microscaling Data Formats for Deep Learning",
+   "published": "2023-10-16",
+   "url": "https://arxiv.org/abs/2310.10537",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2310.10537.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 7,
+     "mention_count": 5,
+     "snippet": "1. `2310.10537`（OCP MX, Rouhani et al. 2023）：9/9 页（第 1–9 页）   2. `2402.10517`（Any-Precision LLM, Park et al., ICML 2024）：20/20 页（第 1–20 页）   3. `2502.06786`（MatQuant, Nair et al., Google DeepMind, ICML 2025）：31/31 页（第 1–31 页）"
+    }
+   ]
+  },
+  "2310.19102": {
+   "id": "2310.19102",
+   "title": "Atom: Low-bit Quantization for Efficient and Accurate LLM Serving",
+   "published": "2023-10-29",
+   "url": "https://arxiv.org/abs/2310.19102",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2310.19102.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06a_A.1_Serving_W4A8.md",
+     "first_line": 285,
+     "mention_count": 1,
+     "snippet": "| 对比维度 | **我方 AllINT4（Claim A.1 相关实现）** | **QServe (`2405.04532`, MLSys'25)** | **LiquidGEMM (`2509.01229`, 2025)** | **Atom (`2310.19102`, MLSys'24)** | | :--- | :--- | :--- | :--- | :--- | | **核心精度方案** | 列式多片 Radix-16 `INT4`（$S=1/2$ 渐进混合）+ `E8M0`；H20 测 W4A16/W8A16，国产卡测 W4→W8/W4"
+    }
+   ]
+  },
+  "2312.04927": {
+   "id": "2312.04927",
+   "title": "Zoology: Measuring and Improving Recall in Efficient Language Models",
+   "published": "2023-12-08",
+   "url": "https://arxiv.org/abs/2312.04927",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2312.04927.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 14,
+     "mention_count": 4,
+     "snippet": "| `2312.04927` | **Zoology**: *Measuring and Improving Recall in Efficient Language Models* (Arora et al., Stanford/UB/Purdue, 2023) | 69 | `1-69`（全文 + App. A–H 全部证明与超参表） | `READ_FULL` | | `2604.24715` | **HyLo**: *Long-Context Aware Upcycling: A New Frontier for Hybrid LLM Scali"
+    }
+   ]
+  },
+  "2312.07950": {
+   "id": "2312.07950",
+   "title": "CBQ: Cross-Block Quantization for Large Language Models",
+   "published": "2023-12-13",
+   "url": "https://arxiv.org/abs/2312.07950",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2312.07950.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 13,
+     "mention_count": 5,
+     "snippet": "7. `2312.07950`：全 20 页（pp. 1–20，正文 + Appendix 全部实现、证明与消融）  ---"
+    }
+   ]
+  },
+  "2312.12456": {
+   "id": "2312.12456",
+   "title": "PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU",
+   "published": "2023-12-16",
+   "url": "https://arxiv.org/abs/2312.12456",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2312.12456.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06b_A.2_MoE_Offload_Megakernel.md",
+     "first_line": 456,
+     "mention_count": 1,
+     "snippet": "| 维度 | **我方方案 (`A.2 / A.3`)** | **HOBBIT (`2411.01433`)** | **EdgeMoE (`2308.14352`)** | **PowerInfer (`2312.12456`)** | **MPK (`2512.22219`)** | **MonoMoE (`2609.04244`)** | | :--- | :--- | :--- | :--- | :--- | :--- | :--- | | **定位与场景** | `<2 GiB` 冷外存 30.5B MoE + 全栈 0-FP 单核原型 | "
+    }
+   ]
+  },
+  "2401.10432": {
+   "id": "2401.10432",
+   "title": "A2Q+: Improving Accumulator-Aware Weight Quantization",
+   "published": "2024-01-19",
+   "url": "https://arxiv.org/abs/2401.10432",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2401.10432.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2b_nn_verifiers.md",
+     "first_line": 15,
+     "mention_count": 2,
+     "snippet": "| 4 | `2401.10432.pdf` | Colbert, Pappalardo, Petri-Koenig, Umuroglu (AMD), *A2Q+: Improving Accumulator-Aware Weight Quantization* (arXiv:2401.10432v1) | **17 页** | p.1–17 | 正文+全部附录 A–B 100% | | 5 | `2611.17526.pdf` | Alex Reinking (Adobe Research), *User-Schedulable Approximati"
+    }
+   ]
+  },
+  "2401.10491": {
+   "id": "2401.10491",
+   "title": "Knowledge Fusion of Large Language Models",
+   "published": "2024-01-19",
+   "url": "https://arxiv.org/abs/2401.10491",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2401.10491.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 17,
+     "mention_count": 6,
+     "snippet": "| `2401.10491` | **FuseLLM**: *Knowledge Fusion of Large Language Models* (Wan et al., SYSU/Tencent AI Lab, ICLR 2024) | 20 | `1-20`（全文 + App. A–J） | `READ_FULL` |  ### 我方对应实现的一手源码核验结论（先行定锚）"
+    }
+   ]
+  },
+  "2401.18079": {
+   "id": "2401.18079",
+   "title": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization",
+   "published": "2024-01-31",
+   "url": "https://arxiv.org/abs/2401.18079",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2401.18079.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U19_5.4_5.5_SparseAttn_and_PreRoPE.md",
+     "first_line": 9,
+     "mention_count": 6,
+     "snippet": "4. `2401.18079` — *KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization*（Hooper, Kim, Mohammadzadeh, Mahoney, Shao, Keutzer, Gholami; NeurIPS 2024; 27/27 页）   5. `2503.01586` — *EliteKV: Scalable KV Cache Compression via RoPE Frequency Selection and"
+    }
+   ]
+  },
+  "2402.02675": {
+   "id": "2402.02675",
+   "title": "Verifiable evaluations of machine learning models using zkSNARKs",
+   "published": "2024-02-05",
+   "url": "https://arxiv.org/abs/2402.02675",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2402.02675.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 11,
+     "mention_count": 5,
+     "snippet": "2. `2402.02675`（Verifiable Evaluations / EZKL，2024，21/21 页）   3. `2510.21024`（JSTprove，2025，13/13 页）   4. `2510.06784`（Bionetta，v2 Dec 2025，41/41 页）"
+    }
+   ]
+  },
+  "2402.04396": {
+   "id": "2402.04396",
+   "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks",
+   "published": "2024-02-06",
+   "url": "https://arxiv.org/abs/2402.04396",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2402.04396.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_5_1_e8_lattice.md",
+     "first_line": 14,
+     "mention_count": 3,
+     "snippet": "| 2 | `2402.04396.pdf` (**QuIP#**) | *QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks* (Tseng, Chee, Sun, Kuleshov, De Sa; Cornell; ICML 2024 / arXiv:2402.04396v2) | **27 页** | 1–27（含 App. A–G，含 App. C.2 CUDA 核） | 100% 读完 | | 3 | `2603.11021.pd"
+    }
+   ]
+  },
+  "2402.10517": {
+   "id": "2402.10517",
+   "title": "Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs",
+   "published": "2024-02-16",
+   "url": "https://arxiv.org/abs/2402.10517",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2402.10517.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 8,
+     "mention_count": 5,
+     "snippet": "2. `2402.10517`（Any-Precision LLM, Park et al., ICML 2024）：20/20 页（第 1–20 页）   3. `2502.06786`（MatQuant, Nair et al., Google DeepMind, ICML 2025）：31/31 页（第 1–31 页）   4. `2608.04048`（RRQ, Luo et al., Intel, Aug 2026）：24/24 页（第 1–24 页）"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 436,
+     "mention_count": 3,
+     "snippet": "- 5.8b 的真正先驱是 **Any-Precision LLM (`2402.10517`)** 与 **MatQuant (`2502.06786`)** 等嵌套位平面存储（单副本多精度按需读片）+ 经典 **Tied Embeddings**；在 tied `embed`/`lm_head` 上按不同切片深度读取属于直接应用组合（**P**）。   - 我方 5.8b 目前的实证极其单薄：仅在 `Qwen3-1.7B` 上报告了 `593.5 → 301.4 MB (1.97×)` 与 `Step0 = 100% (4/4), KL0 = 0.0"
+    }
+   ]
+  },
+  "2402.18096": {
+   "id": "2402.18096",
+   "title": "No Token Left Behind: Reliable KV Cache Compression via Importance-Aware Mixed Precision Quantization",
+   "published": "2024-02-28",
+   "url": "https://arxiv.org/abs/2402.18096",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2402.18096.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U07_A.4_rest_MixedKV_Eviction.md",
+     "first_line": 12,
+     "mention_count": 6,
+     "snippet": "| `2402.18096` | **MiKV**: *No Token Left Behind: Reliable KV Cache Compression via Importance-Aware Mixed Precision Quantization* (Yang et al., Feb 2024) | 21 | 1–21（正文 1–9 + 参考文献 9–11 + 附录 A–D 12–21） | `READ_FULL` | | `2502.04420` | **KVTuner**: *Sensitivity-Aware Layer-Wise Mi"
+    }
+   ]
+  },
+  "2403.12422": {
+   "id": "2403.12422",
+   "title": "Jetfire: Efficient and Accurate Transformer Pretraining with INT8 Data Flow and Per-Block Quantization",
+   "published": "2024-03-19",
+   "url": "https://arxiv.org/abs/2403.12422",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2403.12422.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U14_D.1_Int_LowBit_Training.md",
+     "first_line": 16,
+     "mention_count": 4,
+     "snippet": "| `2403.12422` | **Jetfire**（Xi, Chen, Zhao, Teh, Chen, Zhu；清华大学；ICML 2024, PMLR 235） | 15 | 1–15（正文+附录 A–D） | `READ_FULL` | | `2009.13108` | **NITI**（Wang, Rasoulinezhad, Leong, So；香港大学 / 悉尼大学；IEEE TPDS 2022） | 12 | 1–12（全文） | `READ_FULL` | | `2610.16298` | **Memory-Efficient In"
+    }
+   ]
+  },
+  "2403.14530": {
+   "id": "2403.14530",
+   "title": "HAC: Hash-grid Assisted Context for 3D Gaussian Splatting Compression",
+   "published": "2024-03-21",
+   "url": "https://arxiv.org/abs/2403.14530",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2403.14530.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U09_A.7_3DGS_Progressive.md",
+     "first_line": 410,
+     "mention_count": 2,
+     "snippet": "> `| A.7 | BitPlane-3DGS 渐进压缩 + Slab LoD（SIGGRAPH 稿） | 仓库代码为 512 高斯合成场景；稿件称 4 场景 | LapisGS [2408.14823]、PCGS [2503.08511]、HAC [2403.14530]、HAC++ [2501.12255]、SCAR-GS [2601.04348] | **P / U**（需真实场景对 HAC++/PCGS） |`  经 5 篇全文精读与 `main.tex` 核对，提出 **4 项具体修正**："
+    }
+   ]
+  },
+  "2403.19887": {
+   "id": "2403.19887",
+   "title": "Jamba: A Hybrid Transformer-Mamba Language Model",
+   "published": "2024-03-28",
+   "url": "https://arxiv.org/abs/2403.19887",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2403.19887.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U20_5.6_Hybrid_Memory_vs_UCMC_Omega.md",
+     "first_line": 305,
+     "mention_count": 4,
+     "snippet": "## 五、论文 5：`2403.19887` — Jamba (*A Hybrid Transformer-Mamba Language Model*)  - **文献信息**：Opher Lieber*, Barak Lenz*, ..., Yoav Shoham (AI21 Labs), *Jamba: A Hybrid Transformer-Mamba Language Model*, `arXiv:2403.19887v2 [cs.CL]`, 3 Jul 2024（全文 17 页，**已读 pp. 1–17**）。"
+    }
+   ]
+  },
+  "2404.05405": {
+   "id": "2404.05405",
+   "title": "Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws",
+   "published": "2024-04-08",
+   "url": "https://arxiv.org/abs/2404.05405",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2404.05405.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U17_D.5_D.6_Knowledge_and_Compression.md",
+     "first_line": 6,
+     "mention_count": 16,
+     "snippet": "1. `2404.05405` — *Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws*（Allen-Zhu & Li, 2024；全 41 页，已读 1–41 页）   2. `2604.24827` — *Incompressible Knowledge Probes: Estimating Black-Box LLM Parameter Counts via Factual Capacity*（Bojie Li, Pine AI, 2026；全 81 页，已读"
+    }
+   ]
+  },
+  "2404.07143": {
+   "id": "2404.07143",
+   "title": "Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention",
+   "published": "2024-04-10",
+   "url": "https://arxiv.org/abs/2404.07143",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2404.07143.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U20_5.6_Hybrid_Memory_vs_UCMC_Omega.md",
+     "first_line": 107,
+     "mention_count": 4,
+     "snippet": "## 二、论文 2：`2404.07143` — Infini-attention (*Leave No Context Behind*)  - **文献信息**：Tsendsuren Munkhdalai, Manaal Faruqui, Siddharth Gopal (Google), *Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention*, `arXiv:2404.07143v2 [cs.CL]`, 9 Aug 2024（全文"
+    }
+   ]
+  },
+  "2404.09937": {
+   "id": "2404.09937",
+   "title": "Compression Represents Intelligence Linearly",
+   "published": "2024-04-15",
+   "url": "https://arxiv.org/abs/2404.09937",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2404.09937.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U17_D.5_D.6_Knowledge_and_Compression.md",
+     "first_line": 8,
+     "mention_count": 11,
+     "snippet": "3. `2404.09937` — *Compression Represents Intelligence Linearly*（Huang et al., COLM 2024；全 22 页，已读 1–22 页）   4. `2505.11441` — *Is Compression Really Linear with Code Intelligence?*（Xuyang et al., Sci China Inf Sci Preprint, 2026；全 18 页，已读 1–18 页） - **核对我方原始档案**："
+    }
+   ]
+  },
+  "2405.04437": {
+   "id": "2405.04437",
+   "title": "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention",
+   "published": "2024-05-07",
+   "url": "https://arxiv.org/abs/2405.04437",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2405.04437.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 7,
+     "mention_count": 4,
+     "snippet": "- 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., ContentLayers=[\"page_text\"])` 读到的 PDF 原文与我方 `main.tex` / `sections/*.tex` 源码，以及 `CLAIMS_VS_PRIOR_ART.md` 当前判定口径；零幻"
+    }
+   ]
+  },
+  "2405.04532": {
+   "id": "2405.04532",
+   "title": "QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving",
+   "published": "2024-05-07",
+   "url": "https://arxiv.org/abs/2405.04532",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2405.04532.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06a_A.1_Serving_W4A8.md",
+     "first_line": 238,
+     "mention_count": 2,
+     "snippet": "- **独立第三方交叉实测（来自 QServe `2405.04532` 与 LiquidGEMM `2509.01229`）**：   - 在数据中心 **A100** 上，QServe（`p.1–2, Fig.2b, Fig.18`）实测 Atom 吞吐仅为 `1,468 tok/s`（Llama-2-7B），**比 TensorRT-LLM W8A8（`2,104 tok/s`）慢 30%（摘要称比 W4A16/W8A8 慢 20–25%）**，主循环反量化开销高达 **90%**（因 A100 CUDA Core/INT4 TC 算力比远低于消费"
+    }
+   ]
+  },
+  "2405.04612": {
+   "id": "2405.04612",
+   "title": "Numerical Fuzz: A Type System for Rounding Error Analysis",
+   "published": "2024-05-07",
+   "url": "https://arxiv.org/abs/2405.04612",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2405.04612.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2a_pl_types.md",
+     "first_line": 14,
+     "mention_count": 5,
+     "snippet": "| 1 | [2405.04612.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2405.04612.pdf) | *Numerical Fuzz: A Type System for Rounding Error Analysis* ($\\Lambda_{\\mathrm{num}}$), Ariel E. Kellison & Justin Hsu (PLDI 2024; "
+    }
+   ]
+  },
+  "2405.12497": {
+   "id": "2405.12497",
+   "title": "RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search",
+   "published": "2024-05-21",
+   "url": "https://arxiv.org/abs/2405.12497",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2405.12497.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U08_A.5_A.6_Net_UEP_and_ANN.md",
+     "first_line": 8,
+     "mention_count": 3,
+     "snippet": "3. `2405.12497` — *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search*（22/22 页，含 Appendix A–F，状态：`READ_FULL`）   4. `2409.09913` — *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Eucl"
+    }
+   ]
+  },
+  "2407.09141": {
+   "id": "2407.09141",
+   "title": "Accuracy is Not All You Need",
+   "published": "2024-07-12",
+   "url": "https://arxiv.org/abs/2407.09141",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2407.09141.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_1_3_flip_law.md",
+     "first_line": 16,
+     "mention_count": 10,
+     "snippet": "| 4 | [2407.09141.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2407.09141.pdf) | *Accuracy is Not All You Need* (Dutta, Krishnan, Kwatra, Ramjee, MSR India, arXiv:2407.09141v1, 12 Jul 2024; NeurIPS 2024) | 26 | 1"
+    }
+   ]
+  },
+  "2408.14823": {
+   "id": "2408.14823",
+   "title": "LapisGS: Layered Progressive 3D Gaussian Splatting for Adaptive Streaming",
+   "published": "2024-08-27",
+   "url": "https://arxiv.org/abs/2408.14823",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2408.14823.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U09_A.7_3DGS_Progressive.md",
+     "first_line": 410,
+     "mention_count": 2,
+     "snippet": "> `| A.7 | BitPlane-3DGS 渐进压缩 + Slab LoD（SIGGRAPH 稿） | 仓库代码为 512 高斯合成场景；稿件称 4 场景 | LapisGS [2408.14823]、PCGS [2503.08511]、HAC [2403.14530]、HAC++ [2501.12255]、SCAR-GS [2601.04348] | **P / U**（需真实场景对 HAC++/PCGS） |`  经 5 篇全文精读与 `main.tex` 核对，提出 **4 项具体修正**："
+    }
+   ]
+  },
+  "2409.09913": {
+   "id": "2409.09913",
+   "title": "Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search",
+   "published": "2024-09-16",
+   "url": "https://arxiv.org/abs/2409.09913",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2409.09913.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U08_A.5_A.6_Net_UEP_and_ANN.md",
+     "first_line": 9,
+     "mention_count": 9,
+     "snippet": "4. `2409.09913` — *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search*（Extended RaBitQ，16/16 页，含 Appendix A–C，状态：`READ_FULL`）   5. `2610.02652` — *RaBitQ-SSD: Split Codes and Pipelined I/O for S"
+    }
+   ]
+  },
+  "2409.11321": {
+   "id": "2409.11321",
+   "title": "SOAP: Improving and Stabilizing Shampoo using Adam",
+   "published": "2024-09-17",
+   "url": "https://arxiv.org/abs/2409.11321",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2409.11321.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 9,
+     "mention_count": 5,
+     "snippet": "3. `2409.11321` — *SOAP: Improving and Stabilizing Shampoo using Adam*（Nikhil Vyas, Depen Morwani et al., Harvard, 2025，共 20 页，已读 p. 1–20）   4. `2309.01507` — *Memory Efficient Optimizers with 4-bit States*（Bingrui Li, Jianfei Chen, Jun Zhu, NeurIPS 2023，共 36 页，已读 p. 1–36）   5. `"
+    }
+   ]
+  },
+  "2410.09426": {
+   "id": "2410.09426",
+   "title": "FlatQuant: Flatness Matters for LLM Quantization",
+   "published": "2024-10-12",
+   "url": "https://arxiv.org/abs/2410.09426",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2410.09426.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U03_0.3_Hadamard_Rotations.md",
+     "first_line": 5,
+     "mention_count": 3,
+     "snippet": "- **核心对比主题**：我方 `H_128` 块级 Walsh-Hadamard 旋转 + `E8M0` / 无洞 Radix-16 位平面 vs `FlatQuant`（`2410.09426`）、`SignRot`（`2611.16502`）、`OptRot`（`2512.24124`）、`Block Rotation / BRQ`（`2511.04214`）、`TORQ`（`2605.19561`） - **审计原则**：零幻觉、零吹捧、实事求是。下文所有定理编号、公式、表格数字、页码均直接来自本轮逐页精读的 PDF 原文及仓库本地源码/归档核验"
+    }
+   ]
+  },
+  "2411.01433": {
+   "id": "2411.01433",
+   "title": "HOBBIT: A Mixed Precision Expert Offloading System for Fast MoE Inference",
+   "published": "2024-11-03",
+   "url": "https://arxiv.org/abs/2411.01433",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2411.01433.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06b_A.2_MoE_Offload_Megakernel.md",
+     "first_line": 449,
+     "mention_count": 2,
+     "snippet": "| **A.2** | `P`（增量：机器码 0-FP 性质） | **`P / V`**（保留 `P`，补标 `V` 并精确重述窄增量与硬伤） | 1. **为何维持 `P`**：路由混合精度冷外存已被 HOBBIT (`2411.01433`) 与 EdgeMoE (`2308.14352`) 覆盖；单核全模型/MoE 持久化 Megakernel 已被 MPK (`2512.22219`) 与 MonoMoE (`2609.04244`) 在工程深度与绝对延迟上全面领先。<br>2. **为何补标 `V`**：当前仅在 `B=1` 对比自写同构 F"
+    }
+   ]
+  },
+  "2411.11745": {
+   "id": "2411.11745",
+   "title": "BitMoD: Bit-serial Mixture-of-Datatype LLM Acceleration",
+   "published": "2024-11-18",
+   "url": "https://arxiv.org/abs/2411.11745",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2411.11745.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U12_C.1_Composable_INT4_Accelerators.md",
+     "first_line": 16,
+     "mention_count": 4,
+     "snippet": "| 4 | `2411.11745` | **BitMoD** (HPCA 2025) | 16 | 1–16 | `COMPLETE` | | 5 | `2610.19645` | **MFSA** (arXiv Oct 2026) | 8 | 1–8 | `COMPLETE` | | 6 | `2510.10467` | **AnyBCQ** (ICLR 2026) | 17 | 1–17 | `COMPLETE` |"
+    }
+   ]
+  },
+  "2411.13676": {
+   "id": "2411.13676",
+   "title": "Hymba: A Hybrid-head Architecture for Small Language Models",
+   "published": "2024-11-20",
+   "url": "https://arxiv.org/abs/2411.13676",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2411.13676.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U20_5.6_Hybrid_Memory_vs_UCMC_Omega.md",
+     "first_line": 243,
+     "mention_count": 2,
+     "snippet": "## 四、论文 4：`2411.13676` — Hymba (*A Hybrid-head Architecture for Small Language Models*)  - **文献信息**：Xin Dong*, Yonggan Fu*, Shizhe Diao, ..., Jan Kautz, Pavlo Molchanov (NVIDIA, Georgia Tech, HKUST), *Hymba: A Hybrid-head Architecture for Small Language Models*, `arXiv:2411.13676"
+    }
+   ]
+  },
+  "2411.18065": {
+   "id": "2411.18065",
+   "title": "FlexiBit: Fully Flexible Precision Bit-parallel Accelerator Architecture for Arbitrary Mixed Precision AI",
+   "published": "2024-11-27",
+   "url": "https://arxiv.org/abs/2411.18065",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2411.18065.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U12_C.1_Composable_INT4_Accelerators.md",
+     "first_line": 15,
+     "mention_count": 4,
+     "snippet": "| 3 | `2411.18065` | **FlexiBit** (arXiv 2024/2025 v2) | 13 | 1–13 | `COMPLETE` | | 4 | `2411.11745` | **BitMoD** (HPCA 2025) | 16 | 1–16 | `COMPLETE` | | 5 | `2610.19645` | **MFSA** (arXiv Oct 2026) | 8 | 1–8 | `COMPLETE` |"
+    }
+   ]
+  },
+  "2412.10456": {
+   "id": "2412.10456",
+   "title": "FovealNet: Advancing AI-Driven Gaze Tracking Solutions for Optimized Foveated Rendering System Performance in Virtual Reality",
+   "published": "2024-12-12",
+   "url": "https://arxiv.org/abs/2412.10456",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2412.10456.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 6,
+     "mention_count": 4,
+     "snippet": "- 对应 `A.8`（VR 注视点渲染 / 眼动追踪 / 无线 VR 流）：`2507.04147` (A3FR)、`2509.11807` (EyeNexus)、`2412.10456` (FovealNet)   - 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., Conte"
+    }
+   ]
+  },
+  "2412.10663": {
+   "id": "2412.10663",
+   "title": "Memory-Efficient 4-bit Preconditioned Stochastic Optimization",
+   "published": "2024-12-14",
+   "url": "https://arxiv.org/abs/2412.10663",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2412.10663.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 11,
+     "mention_count": 5,
+     "snippet": "5. `2412.10663` — *Memory-Efficient 4-bit Preconditioned Stochastic Optimization*（Jingyang Li et al., NUS/SMU, 2025，共 16 页，已读 p. 1–16）   6. `2607.10611` — *M+Adam: Low-Precision Training via Additive–Multiplicative Optimization*（Xiaoyuan Liang, Anima Anandkumar et al., ICML 2026，"
+    }
+   ]
+  },
+  "2501.00663": {
+   "id": "2501.00663",
+   "title": "Titans: Learning to Memorize at Test Time",
+   "published": "2024-12-31",
+   "url": "https://arxiv.org/abs/2501.00663",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2501.00663.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U20_5.6_Hybrid_Memory_vs_UCMC_Omega.md",
+     "first_line": 174,
+     "mention_count": 2,
+     "snippet": "## 三、论文 3：`2501.00663` — Titans (*Learning to Memorize at Test Time*)  - **文献信息**：Ali Behrouz, Peilin Zhong, Vahab Mirrokni (Google Research), *Titans: Learning to Memorize at Test Time*, `arXiv:2501.00663v1 [cs.LG]`, 31 Dec 2024（全文 27 页，**已读 pp. 1–27**）。"
+    }
+   ]
+  },
+  "2501.12255": {
+   "id": "2501.12255",
+   "title": "HAC++: Towards 100X Compression of 3D Gaussian Splatting",
+   "published": "2025-01-21",
+   "url": "https://arxiv.org/abs/2501.12255",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2501.12255.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U09_A.7_3DGS_Progressive.md",
+     "first_line": 410,
+     "mention_count": 2,
+     "snippet": "> `| A.7 | BitPlane-3DGS 渐进压缩 + Slab LoD（SIGGRAPH 稿） | 仓库代码为 512 高斯合成场景；稿件称 4 场景 | LapisGS [2408.14823]、PCGS [2503.08511]、HAC [2403.14530]、HAC++ [2501.12255]、SCAR-GS [2601.04348] | **P / U**（需真实场景对 HAC++/PCGS） |`  经 5 篇全文精读与 `main.tex` 核对，提出 **4 项具体修正**："
+    }
+   ]
+  },
+  "2501.14550": {
+   "id": "2501.14550",
+   "title": "Bean: A Language for Backward Error Analysis",
+   "published": "2025-01-24",
+   "url": "https://arxiv.org/abs/2501.14550",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2501.14550.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2a_pl_types.md",
+     "first_line": 15,
+     "mention_count": 5,
+     "snippet": "| 2 | [2501.14550.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2501.14550.pdf) | *Bean: A Language for Backward Error Analysis*, Ariel E. Kellison, Laura Zielinski, David Bindel & Justin Hsu (arXiv:2501.14550v2, "
+    }
+   ]
+  },
+  "2501.14598": {
+   "id": "2501.14598",
+   "title": "Type-Based Approaches to Rounding Error Analysis",
+   "published": "2025-01-24",
+   "url": "https://arxiv.org/abs/2501.14598",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2501.14598.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2a_pl_types.md",
+     "first_line": 16,
+     "mention_count": 3,
+     "snippet": "| 3 | [2501.14598.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2501.14598.pdf) | *Type-Based Approaches to Rounding Error Analysis*（博士论文）, Ariel Eileen Kellison (Cornell PhD Thesis; arXiv:2501.14598v2, 27 Jan 202"
+    }
+   ]
+  },
+  "2502.04420": {
+   "id": "2502.04420",
+   "title": "KVTuner: Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference",
+   "published": "2025-02-06",
+   "url": "https://arxiv.org/abs/2502.04420",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2502.04420.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U07_A.4_rest_MixedKV_Eviction.md",
+     "first_line": 13,
+     "mention_count": 5,
+     "snippet": "| `2502.04420` | **KVTuner**: *Sensitivity-Aware Layer-Wise Mixed-Precision KV Cache Quantization for Efficient and Nearly Lossless LLM Inference* (Li et al., ICML 2025 / arXiv v5 Nov 2025) | 35 | 1–35（正文 1–10 + 参考文献 10–15 + 附录 A–F 16–35） | `READ_FULL` | | `2306.14048` | **H2O**:"
+    }
+   ]
+  },
+  "2502.06786": {
+   "id": "2502.06786",
+   "title": "Matryoshka Quantization",
+   "published": "2025-02-10",
+   "url": "https://arxiv.org/abs/2502.06786",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2502.06786.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 9,
+     "mention_count": 3,
+     "snippet": "3. `2502.06786`（MatQuant, Nair et al., Google DeepMind, ICML 2025）：31/31 页（第 1–31 页）   4. `2608.04048`（RRQ, Luo et al., Intel, Aug 2026）：24/24 页（第 1–24 页）   5. `2602.03537`（MatGPTQ v2, Kleinegger et al., TU Wien/ISTA/Red Hat AI, Sep 2026）：19/19 页（第 1–19 页）"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 436,
+     "mention_count": 3,
+     "snippet": "- 5.8b 的真正先驱是 **Any-Precision LLM (`2402.10517`)** 与 **MatQuant (`2502.06786`)** 等嵌套位平面存储（单副本多精度按需读片）+ 经典 **Tied Embeddings**；在 tied `embed`/`lm_head` 上按不同切片深度读取属于直接应用组合（**P**）。   - 我方 5.8b 目前的实证极其单薄：仅在 `Qwen3-1.7B` 上报告了 `593.5 → 301.4 MB (1.97×)` 与 `Step0 = 100% (4/4), KL0 = 0.0"
+    }
+   ]
+  },
+  "2502.09720": {
+   "id": "2502.09720",
+   "title": "NestQuant: Nested Lattice Quantization for Matrix Products and LLMs",
+   "published": "2025-02-13",
+   "url": "https://arxiv.org/abs/2502.09720",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2502.09720.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_5_1_e8_lattice.md",
+     "first_line": 13,
+     "mention_count": 6,
+     "snippet": "| 1 | `2502.09720.pdf` (**NestQuant**) | *NestQuant: Nested Lattice Quantization for Matrix Products and LLMs* (Savkin, Porat, Ordentlich, Polyanskiy; MIT / HUJI; arXiv:2502.09720v3 / ICML 2025) | **23 页** | 1–23（含 App. A–J，含 App. C/D/E CUDA 核） | 100% 读完 | | 2 | `2402.04396.pdf` "
+    }
+   ]
+  },
+  "2503.01586": {
+   "id": "2503.01586",
+   "title": "EliteKV: Scalable KV Cache Compression via RoPE Frequency Selection and Joint Low-Rank Projection",
+   "published": "2025-03-03",
+   "url": "https://arxiv.org/abs/2503.01586",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2503.01586.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U19_5.4_5.5_SparseAttn_and_PreRoPE.md",
+     "first_line": 10,
+     "mention_count": 5,
+     "snippet": "5. `2503.01586` — *EliteKV: Scalable KV Cache Compression via RoPE Frequency Selection and Joint Low-Rank Projection*（Zhou, Song, Liu, Xi, Jin, Fan, Zhang, Li, Huang; arXiv 2025; 13/13 页） - **核对我方一手代码与文档**：   - `allint4/core/zero_exp_attention.py`（L1–931）"
+    }
+   ]
+  },
+  "2503.08511": {
+   "id": "2503.08511",
+   "title": "PCGS: Progressive Compression of 3D Gaussian Splatting",
+   "published": "2025-03-11",
+   "url": "https://arxiv.org/abs/2503.08511",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2503.08511.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U09_A.7_3DGS_Progressive.md",
+     "first_line": 410,
+     "mention_count": 2,
+     "snippet": "> `| A.7 | BitPlane-3DGS 渐进压缩 + Slab LoD（SIGGRAPH 稿） | 仓库代码为 512 高斯合成场景；稿件称 4 场景 | LapisGS [2408.14823]、PCGS [2503.08511]、HAC [2403.14530]、HAC++ [2501.12255]、SCAR-GS [2601.04348] | **P / U**（需真实场景对 HAC++/PCGS） |`  经 5 篇全文精读与 `main.tex` 核对，提出 **4 项具体修正**："
+    }
+   ]
+  },
+  "2503.10622": {
+   "id": "2503.10622",
+   "title": "Transformers without Normalization",
+   "published": "2025-03-13",
+   "url": "https://arxiv.org/abs/2503.10622",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2503.10622.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 11,
+     "mention_count": 3,
+     "snippet": "| `2503.10622` | **DyT**: *Transformers without Normalization* (Zhu et al., FAIR/NYU/MIT/Princeton, 2025) | 19 | `1-19`（全文 + App. A–D） | `READ_FULL` | | `2512.10938` | **Derf**: *Stronger Normalization-Free Transformers* (Chen et al., Princeton/NYU/CMU, 2026) | 22 | `1-22`（全文 + A"
+    }
+   ]
+  },
+  "2503.23817": {
+   "id": "2503.23817",
+   "title": "MVDRAM: Enabling GeMV Execution in Unmodified DRAM for Low-Bit LLM Acceleration",
+   "published": "2025-03-31",
+   "url": "https://arxiv.org/abs/2503.23817",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2503.23817.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U13_C.2_C.4_MemCtrl_and_Ozaki_FP64.md",
+     "first_line": 18,
+     "mention_count": 6,
+     "snippet": "| `2503.23817` | **MVDRAM**: *Enabling GeMV Execution in Unmodified DRAM for Low-Bit LLM Acceleration* | T. Kubo, T. Cao, S. Takamaeda-Yamazaki 等 (U. Tokyo/MSR/Tsinghua), v2 (2025-09-23) | 15 / 1–15 | **C.2**（实际属正交 PUD 存内计算范式） | | `2306.11975` | **INT8 DGEMM (`ozIMMU`)**: *DGEMM "
+    }
+   ]
+  },
+  "2504.08009": {
+   "id": "2504.08009",
+   "title": "Ozaki Scheme II: A GEMM-oriented emulation of floating-point matrix multiplication using an integer modular technique",
+   "published": "2025-04-10",
+   "url": "https://arxiv.org/abs/2504.08009",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2504.08009.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U13_C.2_C.4_MemCtrl_and_Ozaki_FP64.md",
+     "first_line": 20,
+     "mention_count": 5,
+     "snippet": "| `2504.08009` | **Ozaki Scheme II (`GEMMul8`)**: *A GEMM-oriented emulation of floating-point matrix multiplication using an integer modular technique* | K. Ozaki, Y. Uchino, T. Imamura (Shibaura IT / RIKEN), v4 (2026-09-16) | 15 / 1–15 | **C.4**（CRT 模算术稠密加速碾压先驱） | | `2508.00441"
+    }
+   ]
+  },
+  "2505.11441": {
+   "id": "2505.11441",
+   "title": "Is Compression Really Linear with Code Intelligence?",
+   "published": "2025-05-16",
+   "url": "https://arxiv.org/abs/2505.11441",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2505.11441.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U17_D.5_D.6_Knowledge_and_Compression.md",
+     "first_line": 9,
+     "mention_count": 9,
+     "snippet": "4. `2505.11441` — *Is Compression Really Linear with Code Intelligence?*（Xuyang et al., Sci China Inf Sci Preprint, 2026；全 18 页，已读 1–18 页） - **核对我方原始档案**：   - [02_intelligence_density_and_honest_boundaries.md](file:///Users/keyao/.gemini/antigravity/scratch/allint4-kit-repo/docs/"
+    }
+   ]
+  },
+  "2505.14201": {
+   "id": "2505.14201",
+   "title": "FLASH-D: FlashAttention with Hidden Softmax Division",
+   "published": "2025-05-20",
+   "url": "https://arxiv.org/abs/2505.14201",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2505.14201.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U18_5.2_5.3_Int_Nonlin_and_Softmax.md",
+     "first_line": 13,
+     "mention_count": 4,
+     "snippet": "6. `2505.14201`（**FLASH-D**, arXiv May 2025）：总页数 `7`，已读 `1–7`，`COMPLETE`  ---"
+    }
+   ]
+  },
+  "2505.14669": {
+   "id": "2505.14669",
+   "title": "Quartet: Native FP4 Training Can Be Optimal for Large Language Models",
+   "published": "2025-05-20",
+   "url": "https://arxiv.org/abs/2505.14669",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2505.14669.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U16_D.3_FP4_Train_and_RL_Mismatch.md",
+     "first_line": 10,
+     "mention_count": 5,
+     "snippet": "2. `2505.14669`（Castro, Panferov, Alistarh 等，*Quartet: Native FP4 Training Can Be Optimal for Large Language Models*，v4，2026-01-15）：共 21 页，已读 `1–21`（正文 + 附录 A.1–A.7 + Checklist）   3. `2610.41073`（Andrew Gao & William Gao，Stanford，*bf16 Rounding Silently Discards Most RL Policy Up"
+    }
+   ]
+  },
+  "2505.18610": {
+   "id": "2505.18610",
+   "title": "PM-KVQ: Progressive Mixed-precision KV Cache Quantization for Long-CoT LLMs",
+   "published": "2025-05-24",
+   "url": "https://arxiv.org/abs/2505.18610",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2505.18610.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 9,
+     "mention_count": 10,
+     "snippet": "3. `2505.18610`：全 20 页（pp. 1–20，正文 + Appendix A–E 含 Theorem D.1 证明）   4. `2605.17231`：全 22 页（pp. 1–22，正文 + Appendix A–K 全部证明、几何测量与消融）   5. `2609.37717`：全 36 页（pp. 1–36，正文 + Appendix A–G 全部证明、算法、实验与局限）"
+    }
+   ]
+  },
+  "2506.06607": {
+   "id": "2506.06607",
+   "title": "Training-Free Tokenizer Transplantation via Orthogonal Matching Pursuit",
+   "published": "2025-06-07",
+   "url": "https://arxiv.org/abs/2506.06607",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2506.06607.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 16,
+     "mention_count": 8,
+     "snippet": "| `2506.06607` | **OMP Transplant**: *Training-Free Tokenizer Transplantation via Orthogonal Matching Pursuit* (Goddard & Neto, Arcee AI, 2025) | 17 | `1-17`（全文 + App. A.1–A.2） | `READ_FULL` | | `2401.10491` | **FuseLLM**: *Knowledge Fusion of Large Language Models* (Wan et al., "
+    }
+   ]
+  },
+  "2507.04147": {
+   "id": "2507.04147",
+   "title": "A3FR: Agile 3D Gaussian Splatting with Incremental Gaze Tracked Foveated Rendering in Virtual Reality",
+   "published": "2025-07-05",
+   "url": "https://arxiv.org/abs/2507.04147",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2507.04147.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 6,
+     "mention_count": 4,
+     "snippet": "- 对应 `A.8`（VR 注视点渲染 / 眼动追踪 / 无线 VR 流）：`2507.04147` (A3FR)、`2509.11807` (EyeNexus)、`2412.10456` (FovealNet)   - 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., Conte"
+    }
+   ]
+  },
+  "2508.00441": {
+   "id": "2508.00441",
+   "title": "DGEMM without FP64 Arithmetic - Using FP64 Emulation and FP8 Tensor Cores with Ozaki Scheme",
+   "published": "2025-08-01",
+   "url": "https://arxiv.org/abs/2508.00441",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2508.00441.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U13_C.2_C.4_MemCtrl_and_Ozaki_FP64.md",
+     "first_line": 21,
+     "mention_count": 9,
+     "snippet": "| `2508.00441` | **FP8 Ozaki + No-FP64**: *DGEMM without FP64 Arithmetic – Using FP64 Emulation and FP8 Tensor Cores with Ozaki Scheme* | Daichi Mukunoki (Nagoya U.), v3 (2025-09-25) | 9 / 1–9 | **C.4**（真·零 FP64 指令 GPU 实现先驱） |  ### 0.2 对 `CLAIMS_VS_PRIOR_ART.md` 判定的硬核修订结论"
+    }
+   ]
+  },
+  "2509.01229": {
+   "id": "2509.01229",
+   "title": "LiquidGEMM: Hardware-Efficient W4A8 GEMM Kernel for High-Performance LLM Serving",
+   "published": "2025-09-01",
+   "url": "https://arxiv.org/abs/2509.01229",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2509.01229.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06a_A.1_Serving_W4A8.md",
+     "first_line": 95,
+     "mention_count": 3,
+     "snippet": "1. **Hopper/大 batch 下的 `vadd4` 性能塌陷**：`vadd4` 非原生 SASS 硬件指令，编译展开为十余条低级指令。LiquidGEMM（`2509.01229, p.4, p.10`）在 H800 上 Nsight 实测 QServe `vadd` 导致 **21% warp 停顿**，在 $M \\ge 128$ 时比 W8A8 慢近 **2×**，甚至慢于 FP16/W4A16；即使在 A100 上，QServe 也被迫退回 per-channel（牺牲 g128 精度，`p.12`）。 2. **混合浮点路径与零确定性"
+    }
+   ]
+  },
+  "2509.03377": {
+   "id": "2509.03377",
+   "title": "TRACE: Unlocking Effective CXL Bandwidth via Lossless Compression and Precision Scaling",
+   "published": "2025-09-03",
+   "url": "https://arxiv.org/abs/2509.03377",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2509.03377.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U13_C.2_C.4_MemCtrl_and_Ozaki_FP64.md",
+     "first_line": 16,
+     "mention_count": 8,
+     "snippet": "| `2509.03377` | **TRACE**: *Unlocking Effective CXL Bandwidth via Lossless Compression and Precision Scaling* | Rui Xie, Tong Zhang 等 (RPI), v3 (2026-01-30) | 14 / 1–14 | **C.2**（最核心近邻） | | `2612.21497` | **Page Parcels**: *Reducing Memory Storage and Traffic Requirements for Lo"
+    }
+   ]
+  },
+  "2509.11807": {
+   "id": "2509.11807",
+   "title": "EyeNexus: Adaptive Gaze-Driven Quality and Bitrate Streaming for Seamless VR Cloud Gaming Experiences",
+   "published": "2025-09-15",
+   "url": "https://arxiv.org/abs/2509.11807",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2509.11807.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 6,
+     "mention_count": 4,
+     "snippet": "- 对应 `A.8`（VR 注视点渲染 / 眼动追踪 / 无线 VR 流）：`2507.04147` (A3FR)、`2509.11807` (EyeNexus)、`2412.10456` (FovealNet)   - 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., Conte"
+    }
+   ]
+  },
+  "2509.14562": {
+   "id": "2509.14562",
+   "title": "LiMuon: Light and Fast Muon Optimizer for Large Models",
+   "published": "2025-09-18",
+   "url": "https://arxiv.org/abs/2509.14562",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2509.14562.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 8,
+     "mention_count": 5,
+     "snippet": "2. `2509.14562` — *LiMuon: Light and Fast Muon Optimizer for Large Models*（Feihu Huang et al., ICML 2026，共 43 页，已读 p. 1–43）   3. `2409.11321` — *SOAP: Improving and Stabilizing Shampoo using Adam*（Nikhil Vyas, Depen Morwani et al., Harvard, 2025，共 20 页，已读 p. 1–20）   4. `2309.0150"
+    }
+   ]
+  },
+  "2509.23202": {
+   "id": "2509.23202",
+   "title": "Bridging the Gap Between Promise and Performance for Microscaling FP4 Quantization",
+   "published": "2025-09-27",
+   "url": "https://arxiv.org/abs/2509.23202",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2509.23202.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 7,
+     "mention_count": 14,
+     "snippet": "> - `2509.23202`（MR-GPTQ & QuTLASS / MXFP4 vs NVFP4 vs NVINT4/MXINT4，ICLR 2026）：35 / 35 页（`1-35`，`READ_FULL`） > - `2606.20381`（UFP4：FP4 预训练 Shrinkage Bias 与 E1M2/INT4 均匀网格）：18 / 18 页（`1-18`，`READ_FULL`） > - `2605.06675`（RATEQUANT：率失真反向注水 KV 混合精度与失真模型失配）：36 / 36 页（`1-36`，`READ_FUL"
+    }
+   ]
+  },
+  "2509.25149": {
+   "id": "2509.25149",
+   "title": "Pretraining Large Language Models with NVFP4",
+   "published": "2025-09-29",
+   "url": "https://arxiv.org/abs/2509.25149",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2509.25149.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U16_D.3_FP4_Train_and_RL_Mismatch.md",
+     "first_line": 9,
+     "mention_count": 8,
+     "snippet": "1. `2509.25149`（NVIDIA，*Pretraining Large Language Models with NVFP4*，v2，2026-03-04）：共 22 页，已读 `1–22`（正文 + 附录 A–E）   2. `2505.14669`（Castro, Panferov, Alistarh 等，*Quartet: Native FP4 Training Can Be Optimal for Large Language Models*，v4，2026-01-15）：共 21 页，已读 `1–21`（正文 + 附录 A.1–A."
+    }
+   ]
+  },
+  "2510.06784": {
+   "id": "2510.06784",
+   "title": "Bionetta: Efficient Client-Side Zero-Knowledge Machine Learning Proving",
+   "published": "2025-10-08",
+   "url": "https://arxiv.org/abs/2510.06784",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2510.06784.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 13,
+     "mention_count": 6,
+     "snippet": "4. `2510.06784`（Bionetta，v2 Dec 2025，41/41 页）   5. `2607.23478`（ATLAS，v2 Aug 2026，19/19 页）   6. `2607.04819`（Layer-Parallel Inference / SNLP-FHE，v2 Jul 2026，11/11 页）"
+    }
+   ]
+  },
+  "2510.10467": {
+   "id": "2510.10467",
+   "title": "AnyBCQ: Hardware Efficient Flexible Binary-Coded Quantization for Multi-Precision LLMs",
+   "published": "2025-10-12",
+   "url": "https://arxiv.org/abs/2510.10467",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2510.10467.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U12_C.1_Composable_INT4_Accelerators.md",
+     "first_line": 18,
+     "mention_count": 4,
+     "snippet": "| 6 | `2510.10467` | **AnyBCQ** (ICLR 2026) | 17 | 1–17 | `COMPLETE` |  ---"
+    }
+   ]
+  },
+  "2510.21024": {
+   "id": "2510.21024",
+   "title": "JSTprove: Pioneering Verifiable AI for a Trustless Future",
+   "published": "2025-10-23",
+   "url": "https://arxiv.org/abs/2510.21024",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2510.21024.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 12,
+     "mention_count": 7,
+     "snippet": "3. `2510.21024`（JSTprove，2025，13/13 页）   4. `2510.06784`（Bionetta，v2 Dec 2025，41/41 页）   5. `2607.23478`（ATLAS，v2 Aug 2026，19/19 页）"
+    }
+   ]
+  },
+  "2511.04214": {
+   "id": "2511.04214",
+   "title": "Block Rotation is All You Need for MXFP4 Quantization",
+   "published": "2025-11-06",
+   "url": "https://arxiv.org/abs/2511.04214",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2511.04214.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U03_0.3_Hadamard_Rotations.md",
+     "first_line": 5,
+     "mention_count": 4,
+     "snippet": "- **核心对比主题**：我方 `H_128` 块级 Walsh-Hadamard 旋转 + `E8M0` / 无洞 Radix-16 位平面 vs `FlatQuant`（`2410.09426`）、`SignRot`（`2611.16502`）、`OptRot`（`2512.24124`）、`Block Rotation / BRQ`（`2511.04214`）、`TORQ`（`2605.19561`） - **审计原则**：零幻觉、零吹捧、实事求是。下文所有定理编号、公式、表格数字、页码均直接来自本轮逐页精读的 PDF 原文及仓库本地源码/归档核验"
+    }
+   ]
+  },
+  "2511.17826": {
+   "id": "2511.17826",
+   "title": "Deterministic Inference across Tensor Parallel Sizes That Eliminates Training-Inference Mismatch",
+   "published": "2025-11-21",
+   "url": "https://arxiv.org/abs/2511.17826",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2511.17826.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 4,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "2511.21513": {
+   "id": "2511.21513",
+   "title": "IntAttention: A Fully Integer Attention Pipeline for Efficient Edge Inference",
+   "published": "2025-11-26",
+   "url": "https://arxiv.org/abs/2511.21513",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2511.21513.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U18_5.2_5.3_Int_Nonlin_and_Softmax.md",
+     "first_line": 10,
+     "mention_count": 5,
+     "snippet": "3. `2511.21513`（**IntAttention**, MLSys 2026）：总页数 `14`，已读 `1–14`，`COMPLETE`   4. `2604.02292`（**Taming the Exponential / HCCS**, arXiv Apr 2026）：总页数 `9`，已读 `1–9`，`COMPLETE`   5. `2609.09721`（**EFQ-Softmax**, arXiv Sep 2026）：总页数 `12`，已读 `1–12`，`COMPLETE`"
+    }
+   ]
+  },
+  "2512.01357": {
+   "id": "2512.01357",
+   "title": "Tangram: Accelerating Serverless LLM Loading through GPU Memory Reuse and Affinity",
+   "published": "2025-12-01",
+   "url": "https://arxiv.org/abs/2512.01357",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2512.01357.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 7,
+     "mention_count": 4,
+     "snippet": "- 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., ContentLayers=[\"page_text\"])` 读到的 PDF 原文与我方 `main.tex` / `sections/*.tex` 源码，以及 `CLAIMS_VS_PRIOR_ART.md` 当前判定口径；零幻"
+    }
+   ]
+  },
+  "2512.10938": {
+   "id": "2512.10938",
+   "title": "Stronger Normalization-Free Transformers",
+   "published": "2025-12-11",
+   "url": "https://arxiv.org/abs/2512.10938",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2512.10938.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 12,
+     "mention_count": 3,
+     "snippet": "| `2512.10938` | **Derf**: *Stronger Normalization-Free Transformers* (Chen et al., Princeton/NYU/CMU, 2026) | 22 | `1-22`（全文 + App. A–F） | `READ_FULL` | | `2612.18111` | **Gordian**: *Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids* (Bhatia et al"
+    }
+   ]
+  },
+  "2512.22219": {
+   "id": "2512.22219",
+   "title": "MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs",
+   "published": "2025-12-22",
+   "url": "https://arxiv.org/abs/2512.22219",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2512.22219.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06b_A.2_MoE_Offload_Megakernel.md",
+     "first_line": 449,
+     "mention_count": 2,
+     "snippet": "| **A.2** | `P`（增量：机器码 0-FP 性质） | **`P / V`**（保留 `P`，补标 `V` 并精确重述窄增量与硬伤） | 1. **为何维持 `P`**：路由混合精度冷外存已被 HOBBIT (`2411.01433`) 与 EdgeMoE (`2308.14352`) 覆盖；单核全模型/MoE 持久化 Megakernel 已被 MPK (`2512.22219`) 与 MonoMoE (`2609.04244`) 在工程深度与绝对延迟上全面领先。<br>2. **为何补标 `V`**：当前仅在 `B=1` 对比自写同构 F"
+    }
+   ]
+  },
+  "2512.24124": {
+   "id": "2512.24124",
+   "title": "OptRot: Mitigating Weight Outliers via Data-Free Rotations for Post-Training Quantization",
+   "published": "2025-12-30",
+   "url": "https://arxiv.org/abs/2512.24124",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2512.24124.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U03_0.3_Hadamard_Rotations.md",
+     "first_line": 5,
+     "mention_count": 3,
+     "snippet": "- **核心对比主题**：我方 `H_128` 块级 Walsh-Hadamard 旋转 + `E8M0` / 无洞 Radix-16 位平面 vs `FlatQuant`（`2410.09426`）、`SignRot`（`2611.16502`）、`OptRot`（`2512.24124`）、`Block Rotation / BRQ`（`2511.04214`）、`TORQ`（`2605.19561`） - **审计原则**：零幻觉、零吹捧、实事求是。下文所有定理编号、公式、表格数字、页码均直接来自本轮逐页精读的 PDF 原文及仓库本地源码/归档核验"
+    }
+   ]
+  },
+  "2601.04348": {
+   "id": "2601.04348",
+   "title": "SCAR-GS: Spatial Context Attention for Residuals in Progressive Gaussian Splatting",
+   "published": "2026-01-07",
+   "url": "https://arxiv.org/abs/2601.04348",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2601.04348.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U09_A.7_3DGS_Progressive.md",
+     "first_line": 410,
+     "mention_count": 2,
+     "snippet": "> `| A.7 | BitPlane-3DGS 渐进压缩 + Slab LoD（SIGGRAPH 稿） | 仓库代码为 512 高斯合成场景；稿件称 4 场景 | LapisGS [2408.14823]、PCGS [2503.08511]、HAC [2403.14530]、HAC++ [2501.12255]、SCAR-GS [2601.04348] | **P / U**（需真实场景对 HAC++/PCGS） |`  经 5 篇全文精读与 `main.tex` 核对，提出 **4 项具体修正**："
+    }
+   ]
+  },
+  "2602.03537": {
+   "id": "2602.03537",
+   "title": "MatGPTQ: Efficient and Accurate Inference over Nested Quantized Models",
+   "published": "2026-02-03",
+   "url": "https://arxiv.org/abs/2602.03537",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2602.03537.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 11,
+     "mention_count": 16,
+     "snippet": "5. `2602.03537`（MatGPTQ v2, Kleinegger et al., TU Wien/ISTA/Red Hat AI, Sep 2026）：19/19 页（第 1–19 页）   6. `2608.06812`（Base-13 FP4 Ozaki I/II, Hayashi et al., Nagoya Univ., Aug 2026）：9/9 页（第 1–9 页）"
+    }
+   ]
+  },
+  "2603.02470": {
+   "id": "2603.02470",
+   "title": "Video TokenCom: Textual Intent-Guided Multi-Rate Video Token Communications with UEP-Based Adaptive Source-Channel Coding",
+   "published": "2026-03-02",
+   "url": "https://arxiv.org/abs/2603.02470",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2603.02470.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U08_A.5_A.6_Net_UEP_and_ANN.md",
+     "first_line": 7,
+     "mention_count": 7,
+     "snippet": "2. `2603.02470` — *Video TokenCom: Textual Intent-guided Multi-Rate Video Token Communications with UEP-based Adaptive Source–Channel Coding*（12/12 页，状态：`READ_FULL`）   3. `2405.12497` — *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Ne"
+    }
+   ]
+  },
+  "2603.11021": {
+   "id": "2603.11021",
+   "title": "Leech Lattice Vector Quantization for Efficient LLM Compression",
+   "published": "2026-03-11",
+   "url": "https://arxiv.org/abs/2603.11021",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2603.11021.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_5_1_e8_lattice.md",
+     "first_line": 15,
+     "mention_count": 3,
+     "snippet": "| 3 | `2603.11021.pdf` (**LLVQ / Leech**) | *Leech Lattice Vector Quantization for Efficient LLM Compression* (van der Ouderaa, van Baalen, Whatmough, Nagel; Qualcomm AI Research; arXiv:2603.11021v2) | **26 页** | 1–26（含 App. A–J，含 App. C CUDA 核与 App. I Spherical GPTQ） | 100% 读完 |"
+    }
+   ]
+  },
+  "2604.02292": {
+   "id": "2604.02292",
+   "title": "Taming the Exponential: A Fast Softmax Surrogate for Integer-Native Edge Inference",
+   "published": "2026-04-02",
+   "url": "https://arxiv.org/abs/2604.02292",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2604.02292.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U18_5.2_5.3_Int_Nonlin_and_Softmax.md",
+     "first_line": 11,
+     "mention_count": 5,
+     "snippet": "4. `2604.02292`（**Taming the Exponential / HCCS**, arXiv Apr 2026）：总页数 `9`，已读 `1–9`，`COMPLETE`   5. `2609.09721`（**EFQ-Softmax**, arXiv Sep 2026）：总页数 `12`，已读 `1–12`，`COMPLETE`   6. `2505.14201`（**FLASH-D**, arXiv May 2025）：总页数 `7`，已读 `1–7`，`COMPLETE`"
+    }
+   ]
+  },
+  "2604.06664": {
+   "id": "2604.06664",
+   "title": "Foundry: Template-Based CUDA Graph Context Materialization for Fast LLM Serving Cold Start",
+   "published": "2026-04-08",
+   "url": "https://arxiv.org/abs/2604.06664",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2604.06664.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 7,
+     "mention_count": 4,
+     "snippet": "- 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., ContentLayers=[\"page_text\"])` 读到的 PDF 原文与我方 `main.tex` / `sections/*.tex` 源码，以及 `CLAIMS_VS_PRIOR_ART.md` 当前判定口径；零幻"
+    }
+   ]
+  },
+  "2604.13440": {
+   "id": "2604.13440",
+   "title": "A KL Lens on Quantization: Fast, Forward-Only Sensitivity for Mixed-Precision SSM-Transformer Models",
+   "published": "2026-04-15",
+   "url": "https://arxiv.org/abs/2604.13440",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2604.13440.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 11,
+     "mention_count": 5,
+     "snippet": "> - `2604.13440`（KL Lens：混合 SSM–Transformer 前向 KL 敏感度与端侧实测）：10 / 10 页（`1-10`，`READ_FULL`） > > **我方同步核对文档**：[27_margin_density_flip_law_and_bstar_phase_transition.md](file:///Users/keyao/.gemini/antigravity/scratch/allint4-kit-repo/docs/articles/27_margin_density_flip_law_and_bsta"
+    }
+   ]
+  },
+  "2604.24715": {
+   "id": "2604.24715",
+   "title": "Long-Context Aware Upcycling: A New Frontier for Hybrid LLM Scaling",
+   "published": "2026-04-27",
+   "url": "https://arxiv.org/abs/2604.24715",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2604.24715.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 15,
+     "mention_count": 4,
+     "snippet": "| `2604.24715` | **HyLo**: *Long-Context Aware Upcycling: A New Frontier for Hybrid LLM Scaling* (Fashi et al., AMD, 2026) | 19 | `1-19`（全文 + App. A.1–A.5） | `READ_FULL` | | `2506.06607` | **OMP Transplant**: *Training-Free Tokenizer Transplantation via Orthogonal Matching Pursui"
+    }
+   ]
+  },
+  "2604.24827": {
+   "id": "2604.24827",
+   "title": "Incompressible Knowledge Probes: Estimating Black-Box LLM Parameter Counts via Factual Capacity",
+   "published": "2026-04-27",
+   "url": "https://arxiv.org/abs/2604.24827",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2604.24827.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U17_D.5_D.6_Knowledge_and_Compression.md",
+     "first_line": 7,
+     "mention_count": 12,
+     "snippet": "2. `2604.24827` — *Incompressible Knowledge Probes: Estimating Black-Box LLM Parameter Counts via Factual Capacity*（Bojie Li, Pine AI, 2026；全 81 页，已读 1–81 页）   3. `2404.09937` — *Compression Represents Intelligence Linearly*（Huang et al., COLM 2024；全 22 页，已读 1–22 页）   4. `2505.11"
+    }
+   ]
+  },
+  "2605.06675": {
+   "id": "2605.06675",
+   "title": "RateQuant: Optimal Mixed-Precision KV Cache Quantization via Rate-Distortion Theory",
+   "published": "2026-04-22",
+   "url": "https://arxiv.org/abs/2605.06675",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2605.06675.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 9,
+     "mention_count": 8,
+     "snippet": "> - `2605.06675`（RATEQUANT：率失真反向注水 KV 混合精度与失真模型失配）：36 / 36 页（`1-36`，`READ_FULL`） > - `2605.08317`（RDKV：率失真联合驱逐与量化及 TriZone 解码核）：28 / 28 页（`1-28`，`READ_FULL`） > - `2604.13440`（KL Lens：混合 SSM–Transformer 前向 KL 敏感度与端侧实测）：10 / 10 页（`1-10`，`READ_FULL`）"
+    }
+   ]
+  },
+  "2605.08317": {
+   "id": "2605.08317",
+   "title": "RDKV: Rate-Distortion Bit Allocation for Joint Eviction and Quantization of the KV Cache",
+   "published": "2026-05-08",
+   "url": "https://arxiv.org/abs/2605.08317",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2605.08317.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 10,
+     "mention_count": 6,
+     "snippet": "> - `2605.08317`（RDKV：率失真联合驱逐与量化及 TriZone 解码核）：28 / 28 页（`1-28`，`READ_FULL`） > - `2604.13440`（KL Lens：混合 SSM–Transformer 前向 KL 敏感度与端侧实测）：10 / 10 页（`1-10`，`READ_FULL`） >"
+    }
+   ]
+  },
+  "2605.17231": {
+   "id": "2605.17231",
+   "title": "FishBack: Pullback Fisher Geometry for Optimal Activation Steering in Transformers",
+   "published": "2026-05-17",
+   "url": "https://arxiv.org/abs/2605.17231",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2605.17231.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 10,
+     "mention_count": 14,
+     "snippet": "4. `2605.17231`：全 22 页（pp. 1–22，正文 + Appendix A–K 全部证明、几何测量与消融）   5. `2609.37717`：全 36 页（pp. 1–36，正文 + Appendix A–G 全部证明、算法、实验与局限）   6. `2306.12929`：全 30 页（pp. 1–30，正文 + Appendix A–C 全部可视化与扩展实验）"
+    }
+   ]
+  },
+  "2605.19561": {
+   "id": "2605.19561",
+   "title": "TORQ: Two-Level Orthogonal Rotation for MXFP4 Quantization",
+   "published": "2026-05-19",
+   "url": "https://arxiv.org/abs/2605.19561",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2605.19561.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U03_0.3_Hadamard_Rotations.md",
+     "first_line": 5,
+     "mention_count": 5,
+     "snippet": "- **核心对比主题**：我方 `H_128` 块级 Walsh-Hadamard 旋转 + `E8M0` / 无洞 Radix-16 位平面 vs `FlatQuant`（`2410.09426`）、`SignRot`（`2611.16502`）、`OptRot`（`2512.24124`）、`Block Rotation / BRQ`（`2511.04214`）、`TORQ`（`2605.19561`） - **审计原则**：零幻觉、零吹捧、实事求是。下文所有定理编号、公式、表格数字、页码均直接来自本轮逐页精读的 PDF 原文及仓库本地源码/归档核验"
+    }
+   ]
+  },
+  "2605.20868": {
+   "id": "2605.20868",
+   "title": "Runtime-Certified Bounded-Error Quantized Attention",
+   "published": "2026-05-20",
+   "url": "https://arxiv.org/abs/2605.20868",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2605.20868.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_A_4_kv_cert.md",
+     "first_line": 13,
+     "mention_count": 4,
+     "snippet": "| [2605.20868.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2605.20868.pdf) | **Calver (2026)**: *Runtime-Certified Bounded-Error Quantized Attention* (`arXiv:2605.20868v1`, 20 May 2026) | **32 页** | **1–32 页 (100"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U07_A.4_rest_MixedKV_Eviction.md",
+     "first_line": 180,
+     "mention_count": 4,
+     "snippet": "- **总表修正**：维持 `A.4` 判定为 **`P`**，但建议在 `A.4` 补充 KVTuner 的关键反衬：*\"KVTuner [2502.04420] 实证了 Key 量化主导 Softmax 漂移（K8V2 远优于 K4V8）且粗粒度层间 `(K,V)` 混合精度零在线开销提速 21.25%，从实测维度与 [2605.20868] 共同印证我方固定 $A$ 定理在 Key 侧的适用边界局限。\"* - **对方向 A（原生整数芯片与理论发文）的可执行启示**：   1. **架构融合（高价值）**：在 Radix-16 整数位平面体系下，*"
+    }
+   ]
+  },
+  "2606.00206": {
+   "id": "2606.00206",
+   "title": "Quantized Reasoning Models Think They Need to Think Longer, but They Do Not",
+   "published": "2026-05-29",
+   "url": "https://arxiv.org/abs/2606.00206",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2606.00206.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 7,
+     "mention_count": 12,
+     "snippet": "1. `2606.00206`：全 22 页（pp. 1–22，正文 + 全部附录）   2. `2610.06404`：全 37 页（pp. 1–37，正文 + Appendix A 全部证明 + Appendix B 全部实验与讨论）   3. `2505.18610`：全 20 页（pp. 1–20，正文 + Appendix A–E 含 Theorem D.1 证明）"
+    }
+   ]
+  },
+  "2606.00371": {
+   "id": "2606.00371",
+   "title": "How Much Orthogonalization Does Muon Need?",
+   "published": "2026-05-29",
+   "url": "https://arxiv.org/abs/2606.00371",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2606.00371.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 7,
+     "mention_count": 10,
+     "snippet": "1. `2606.00371` — *How Much Orthogonalization Does Muon Need?*（Hua Huang, NVIDIA, 2026，共 13 页，已读 p. 1–13）   2. `2509.14562` — *LiMuon: Light and Fast Muon Optimizer for Large Models*（Feihu Huang et al., ICML 2026，共 43 页，已读 p. 1–43）   3. `2409.11321` — *SOAP: Improving and Stabili"
+    }
+   ]
+  },
+  "2606.17781": {
+   "id": "2606.17781",
+   "title": "MIVE: A Minimalist Integer Vector Engine for Softmax LayerNorm and RMSNorm Acceleration",
+   "published": "2026-06-16",
+   "url": "https://arxiv.org/abs/2606.17781",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2606.17781.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U18_5.2_5.3_Int_Nonlin_and_Softmax.md",
+     "first_line": 9,
+     "mention_count": 4,
+     "snippet": "2. `2606.17781`（**MIVE**, arXiv Jun 2026）：总页数 `4`，已读 `1–4`，`COMPLETE`   3. `2511.21513`（**IntAttention**, MLSys 2026）：总页数 `14`，已读 `1–14`，`COMPLETE`   4. `2604.02292`（**Taming the Exponential / HCCS**, arXiv Apr 2026）：总页数 `9`，已读 `1–9`，`COMPLETE`"
+    }
+   ]
+  },
+  "2606.20381": {
+   "id": "2606.20381",
+   "title": "Rethinking Shrinkage Bias in LLM FP4 Pretraining: Geometric Origin, Systemic Impact, and UFP4 Recipe",
+   "published": "2026-06-18",
+   "url": "https://arxiv.org/abs/2606.20381",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2606.20381.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 8,
+     "mention_count": 9,
+     "snippet": "> - `2606.20381`（UFP4：FP4 预训练 Shrinkage Bias 与 E1M2/INT4 均匀网格）：18 / 18 页（`1-18`，`READ_FULL`） > - `2605.06675`（RATEQUANT：率失真反向注水 KV 混合精度与失真模型失配）：36 / 36 页（`1-36`，`READ_FULL`） > - `2605.08317`（RDKV：率失真联合驱逐与量化及 TriZone 解码核）：28 / 28 页（`1-28`，`READ_FULL`）"
+    }
+   ]
+  },
+  "2607.01478": {
+   "id": "2607.01478",
+   "title": "Boundary-Aware Quantization: Finite-Scale Decision Geometry of Neural Classifiers",
+   "published": "2026-07-01",
+   "url": "https://arxiv.org/abs/2607.01478",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.01478.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_1_3_flip_law.md",
+     "first_line": 14,
+     "mention_count": 4,
+     "snippet": "| 2 | [2607.01478.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.01478.pdf) | *Boundary-Aware Quantization: Finite-Scale Decision Geometry of Neural Classifiers* (O. M. Kiselev, arXiv:2607.01478v1, 1 Jul 2026)"
+    }
+   ]
+  },
+  "2607.02303": {
+   "id": "2607.02303",
+   "title": "A Hippocampus for Linear Attention: An Exact Memory for What the Recurrent State Forgets",
+   "published": "2026-07-02",
+   "url": "https://arxiv.org/abs/2607.02303",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.02303.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U20_5.6_Hybrid_Memory_vs_UCMC_Omega.md",
+     "first_line": 30,
+     "mention_count": 4,
+     "snippet": "## 一、论文 1：`2607.02303` — HOLA (*A Hippocampus for Linear Attention*)  - **文献信息**：Wanyun Cui (Shanghai University of Finance and Economics), *A Hippocampus for Linear Attention: An Exact Memory for What the Recurrent State Forgets*, `arXiv:2607.02303v1 [cs.AI]`, 2 Jul 2026（全文 12 页"
+    }
+   ]
+  },
+  "2607.04422": {
+   "id": "2607.04422",
+   "title": "Full-Stack FP4: Stable LLM Pretraining with Quantized Projections, Optimizers, and Attention",
+   "published": "2026-07-05",
+   "url": "https://arxiv.org/abs/2607.04422",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.04422.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U14_D.1_Int_LowBit_Training.md",
+     "first_line": 19,
+     "mention_count": 8,
+     "snippet": "| `2607.04422` | **Full-Stack FP4**（Ding, Ma, Tong, Xing, Wang, Li；中科院自动化所等；arXiv 2026-08-07 v2） | 16 | 1–16（正文+附录 A–F） | `READ_FULL` | | `2612.18371` | **DUET**（Kim, Yun；汉阳大学；arXiv 2026-12-11） | 26 | 1–26（正文+附录 A–C 完整证明） | `READ_FULL` |"
+    }
+   ]
+  },
+  "2607.04819": {
+   "id": "2607.04819",
+   "title": "Layer-Parallel Inference Reduces Encrypted Nonlinear Depth in Transformers",
+   "published": "2026-07-06",
+   "url": "https://arxiv.org/abs/2607.04819",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.04819.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 15,
+     "mention_count": 7,
+     "snippet": "6. `2607.04819`（Layer-Parallel Inference / SNLP-FHE，v2 Jul 2026，11/11 页）   7. `2609.12378`（THEMIS：Open-Source End-to-End FHE Llama-3-8B，v3 Oct 2026，13/13 页）"
+    }
+   ]
+  },
+  "2607.08734": {
+   "id": "2607.08734",
+   "title": "The Illusion of Equivalency: Statistical Characterization of Quantization Effects in LLMs",
+   "published": "2026-07-09",
+   "url": "https://arxiv.org/abs/2607.08734",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.08734.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_1_3_flip_law.md",
+     "first_line": 15,
+     "mention_count": 4,
+     "snippet": "| 3 | [2607.08734.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.08734.pdf) | *The Illusion of Equivalency: Statistical Characterization of Quantization Effects in LLMs* (Rababah et al., arXiv:2607.08734v2, 21"
+    }
+   ]
+  },
+  "2607.10611": {
+   "id": "2607.10611",
+   "title": "M+Adam: Low-Precision Training via Additive-Multiplicative Optimization",
+   "published": "2026-07-12",
+   "url": "https://arxiv.org/abs/2607.10611",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.10611.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 12,
+     "mention_count": 6,
+     "snippet": "6. `2607.10611` — *M+Adam: Low-Precision Training via Additive–Multiplicative Optimization*（Xiaoyuan Liang, Anima Anandkumar et al., ICML 2026，共 45 页，已读 p. 1–45）  ---"
+    }
+   ]
+  },
+  "2607.23478": {
+   "id": "2607.23478",
+   "title": "ATLAS: Automated Approximation of Transformers for Efficient Homomorphic Inference in One Hour",
+   "published": "2026-07-26",
+   "url": "https://arxiv.org/abs/2607.23478",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2607.23478.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 14,
+     "mention_count": 6,
+     "snippet": "5. `2607.23478`（ATLAS，v2 Aug 2026，19/19 页）   6. `2607.04819`（Layer-Parallel Inference / SNLP-FHE，v2 Jul 2026，11/11 页）   7. `2609.12378`（THEMIS：Open-Source End-to-End FHE Llama-3-8B，v3 Oct 2026，13/13 页）"
+    }
+   ]
+  },
+  "2608.04048": {
+   "id": "2608.04048",
+   "title": "Recurrent Residual Quantization: A Progressive Multi-Precision Representation for LLMs",
+   "published": "2026-08-04",
+   "url": "https://arxiv.org/abs/2608.04048",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2608.04048.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 10,
+     "mention_count": 3,
+     "snippet": "4. `2608.04048`（RRQ, Luo et al., Intel, Aug 2026）：24/24 页（第 1–24 页）   5. `2602.03537`（MatGPTQ v2, Kleinegger et al., TU Wien/ISTA/Red Hat AI, Sep 2026）：19/19 页（第 1–19 页）   6. `2608.06812`（Base-13 FP4 Ozaki I/II, Hayashi et al., Nagoya Univ., Aug 2026）：9/9 页（第 1–9 页）"
+    }
+   ]
+  },
+  "2608.06564": {
+   "id": "2608.06564",
+   "title": "Which Decisions Low-Bit Quantization Breaks, and How to Predict Them",
+   "published": "2026-08-06",
+   "url": "https://arxiv.org/abs/2608.06564",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2608.06564.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_1_3_flip_law.md",
+     "first_line": 13,
+     "mention_count": 12,
+     "snippet": "| 1 | [2608.06564.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2608.06564.pdf) | *Which Decisions Low-Bit Quantization Breaks, and How to Predict Them* (Wu, Dhiman, Koshiyama, arXiv:2608.06564v5, 5 Oct 2026) | 37"
+    }
+   ]
+  },
+  "2608.06812": {
+   "id": "2608.06812",
+   "title": "DGEMM with Ozaki Scheme I/II on FP4 Tensor Cores: A Base-13 E2M1 Limb Representation",
+   "published": "2026-08-07",
+   "url": "https://arxiv.org/abs/2608.06812",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2608.06812.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 12,
+     "mention_count": 13,
+     "snippet": "6. `2608.06812`（Base-13 FP4 Ozaki I/II, Hayashi et al., Nagoya Univ., Aug 2026）：9/9 页（第 1–9 页）  ---"
+    }
+   ]
+  },
+  "2609.04244": {
+   "id": "2609.04244",
+   "title": "MonoMoE: An Efficient Fused Mega-kernel for Quantized MoE Decoding",
+   "published": "2026-08-19",
+   "url": "https://arxiv.org/abs/2609.04244",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2609.04244.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06b_A.2_MoE_Offload_Megakernel.md",
+     "first_line": 357,
+     "mention_count": 3,
+     "snippet": "> **论文信息**：Yu Gong, Kailash Budhathoki, Taeho Kim, Haipeng Li, Ashish Khetan (Amazon AGI). *MonoMoE: An Efficient Fused Mega-kernel for Quantized MoE Decoding*. `arXiv:2609.04244v1`, 2026-08-19 (arXiv ID 2609.04244). 已精读页码：**1–14 / 14（全文）**。  ### (1) 核心问题与适用前提"
+    }
+   ]
+  },
+  "2609.09721": {
+   "id": "2609.09721",
+   "title": "EFQ-Softmax: Exp-Free Quantization for Softmax",
+   "published": "2026-09-09",
+   "url": "https://arxiv.org/abs/2609.09721",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2609.09721.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U18_5.2_5.3_Int_Nonlin_and_Softmax.md",
+     "first_line": 12,
+     "mention_count": 4,
+     "snippet": "5. `2609.09721`（**EFQ-Softmax**, arXiv Sep 2026）：总页数 `12`，已读 `1–12`，`COMPLETE`   6. `2505.14201`（**FLASH-D**, arXiv May 2025）：总页数 `7`，已读 `1–7`，`COMPLETE`"
+    }
+   ]
+  },
+  "2609.12378": {
+   "id": "2609.12378",
+   "title": "An Open-Source End-to-End FHE Implementation for Privacy-Preserving Llama 3 8B Inference",
+   "published": "2026-09-11",
+   "url": "https://arxiv.org/abs/2609.12378",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2609.12378.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U11_B.3_B.4_ZKML_and_FHE.md",
+     "first_line": 16,
+     "mention_count": 5,
+     "snippet": "7. `2609.12378`（THEMIS：Open-Source End-to-End FHE Llama-3-8B，v3 Oct 2026，13/13 页）  ---"
+    }
+   ]
+  },
+  "2609.37717": {
+   "id": "2609.37717",
+   "title": "Predictive Geometry of Hidden Trajectories in Transformers",
+   "published": "2026-09-29",
+   "url": "https://arxiv.org/abs/2609.37717",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2609.37717.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 11,
+     "mention_count": 12,
+     "snippet": "5. `2609.37717`：全 36 页（pp. 1–36，正文 + Appendix A–G 全部证明、算法、实验与局限）   6. `2306.12929`：全 30 页（pp. 1–30，正文 + Appendix A–C 全部可视化与扩展实验）   7. `2312.07950`：全 20 页（pp. 1–20，正文 + Appendix 全部实现、证明与消融）"
+    }
+   ]
+  },
+  "2610.02652": {
+   "id": "2610.02652",
+   "title": "RaBitQ-SSD: Split Codes and Pipelined I/O for SSD-Resident Vector Search",
+   "published": "2026-10-02",
+   "url": "https://arxiv.org/abs/2610.02652",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.02652.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U08_A.5_A.6_Net_UEP_and_ANN.md",
+     "first_line": 10,
+     "mention_count": 6,
+     "snippet": "5. `2610.02652` — *RaBitQ-SSD: Split Codes and Pipelined I/O for SSD-Resident Vector Search*（18/18 页，含 Appendix A–C，状态：`READ_FULL`） - **核对的我方文档**：   - [BP-Net `main.tex`](file:///Users/keyao/.gemini/antigravity/scratch/allint4-conference-hub/02_SIGCOMM2027_BPNet/paper/main.tex)（8"
+    }
+   ]
+  },
+  "2610.02713": {
+   "id": "2610.02713",
+   "title": "WakeKV: Reactive, Reversible KV Residency for Heads That Change Their Minds",
+   "published": "2026-10-02",
+   "url": "https://arxiv.org/abs/2610.02713",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.02713.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U07_A.4_rest_MixedKV_Eviction.md",
+     "first_line": 15,
+     "mention_count": 4,
+     "snippet": "| `2610.02713` | **WakeKV**: *Reactive, Reversible KV Residency for Heads That Change Their Minds* (Ranjan, NeurIPS 2026 ML for Systems Workshop / arXiv v2 Dec 2026) | 9 | 1–9（正文 1–4 + 参考文献 5–6 + 附录 A–D 7–9） | `READ_FULL` |  **我方对照基线核对（均已全文核读）**："
+    }
+   ]
+  },
+  "2610.06404": {
+   "id": "2610.06404",
+   "title": "Quantifying the Stability of Multi-Step Reasoning via Error Amplification",
+   "published": "2026-10-05",
+   "url": "https://arxiv.org/abs/2610.06404",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.06404.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 8,
+     "mention_count": 12,
+     "snippet": "2. `2610.06404`：全 37 页（pp. 1–37，正文 + Appendix A 全部证明 + Appendix B 全部实验与讨论）   3. `2505.18610`：全 20 页（pp. 1–20，正文 + Appendix A–E 含 Theorem D.1 证明）   4. `2605.17231`：全 22 页（pp. 1–22，正文 + Appendix A–K 全部证明、几何测量与消融）"
+    }
+   ]
+  },
+  "2610.11245": {
+   "id": "2610.11245",
+   "title": "Read What Matters: Query-Adaptive Quantization for KV Caches",
+   "published": "2026-10-08",
+   "url": "https://arxiv.org/abs/2610.11245",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.11245.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_A_4_kv_cert.md",
+     "first_line": 14,
+     "mention_count": 4,
+     "snippet": "| [2610.11245.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.11245.pdf) | **ReadKV** (Bhandari et al., 2026): *Read What Matters: Query-Adaptive Quantization for KV Caches* (`arXiv:2610.11245v1`, 8 Oct 2026) |"
+    }
+   ]
+  },
+  "2610.15384": {
+   "id": "2610.15384",
+   "title": "E8 Lattice Key Quantization for Low-Bit KV-Cache Compression",
+   "published": "2026-10-11",
+   "url": "https://arxiv.org/abs/2610.15384",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.15384.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_5_1_e8_lattice.md",
+     "first_line": 16,
+     "mention_count": 3,
+     "snippet": "| 4 | `2610.15384.pdf` (**E8 KV**) | *E8 Lattice Key Quantization for Low-Bit KV-Cache Compression* (Nedelkoski, Acker, Becker, Scheinert, Kao; TU Berlin / logsight.ai; NeurIPS 2026 Workshop / arXiv:2610.15384v1) | **12 页** | 1–12（全文） | 100% 读完 | | 5 | `2610.27699.pdf` (**E8-QAT*"
+    }
+   ]
+  },
+  "2610.16298": {
+   "id": "2610.16298",
+   "title": "Memory-Efficient Integer-Only Training of Deep Neural Networks",
+   "published": "2026-10-12",
+   "url": "https://arxiv.org/abs/2610.16298",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.16298.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U14_D.1_Int_LowBit_Training.md",
+     "first_line": 5,
+     "mention_count": 16,
+     "snippet": "- **核心对比主题**：纯整数全栈训练 vs Jetfire（INT8 数据流 + 2D 块量化）、NITI（纯整数 CNN 训练先驱）、INT8 全整数现代深度网络训练（Shalby et al., 2610.16298）、Full-Stack FP4（投影/AdamW/Root/Attention 四栈 NVFP4 预训练）、DUET（无主权重离散权重更新） - **审计原则**：零幻觉、零吹捧、实事求是；全部定理编号、公式、页码、表格数字均直接摘自 `read_file(..., ContentLayers=[\"page_text\"])` 逐页实"
+    }
+   ]
+  },
+  "2610.19645": {
+   "id": "2610.19645",
+   "title": "MFSA: A Multi-Format Systolic Array with Native Micro Scaling Support",
+   "published": "2026-10-14",
+   "url": "https://arxiv.org/abs/2610.19645",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.19645.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U12_C.1_Composable_INT4_Accelerators.md",
+     "first_line": 17,
+     "mention_count": 5,
+     "snippet": "| 5 | `2610.19645` | **MFSA** (arXiv Oct 2026) | 8 | 1–8 | `COMPLETE` | | 6 | `2510.10467` | **AnyBCQ** (ICLR 2026) | 17 | 1–17 | `COMPLETE` |"
+    }
+   ]
+  },
+  "2610.27699": {
+   "id": "2610.27699",
+   "title": "E8-QAT: Efficient 2-Bit Quantization-Aware Training with Implicit Lattice Codebooks",
+   "published": "2026-10-20",
+   "url": "https://arxiv.org/abs/2610.27699",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.27699.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_5_1_e8_lattice.md",
+     "first_line": 17,
+     "mention_count": 3,
+     "snippet": "| 5 | `2610.27699.pdf` (**E8-QAT**) | *E8-QAT: Efficient 2-Bit Quantization-Aware Training with Implicit Lattice Codebooks* (Lei, Huang, Zhang, Li, Song, Wu, Yu, Zhu, Li; PKU / CityU / Tencent; arXiv:2610.27699v1) | **17 页** | 1–17（含 App. A–D） | 100% 读完 | | — | **合计 PDF** | **5 篇"
+    }
+   ]
+  },
+  "2610.41073": {
+   "id": "2610.41073",
+   "title": "bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix",
+   "published": "2026-10-29",
+   "url": "https://arxiv.org/abs/2610.41073",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2610.41073.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U16_D.3_FP4_Train_and_RL_Mismatch.md",
+     "first_line": 11,
+     "mention_count": 6,
+     "snippet": "3. `2610.41073`（Andrew Gao & William Gao，Stanford，*bf16 Rounding Silently Discards Most RL Policy Updates: A Hidden Training-Inference Mismatch and an Unbiased One-Line Fix*，2026-10-29）：共 15 页，已读 `1–15`（正文 + 附录 A–B）   4. `2611.13545`（Mahdi Nazemi 等，NVIDIA，*Closing the BF16–FP16 C"
+    }
+   ]
+  },
+  "2611.10611": {
+   "id": "2611.10611",
+   "title": "Detent: Batch-Invariant LLM Serving and RL Rollouts at Near-Stock Speed",
+   "published": "2026-11-07",
+   "url": "https://arxiv.org/abs/2611.10611",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.10611.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 5,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "2611.13545": {
+   "id": "2611.13545",
+   "title": "Closing the BF16-FP16 Convergence Speed Gap in RL Post-Training with Stochastic Rounding",
+   "published": "2026-11-10",
+   "url": "https://arxiv.org/abs/2611.13545",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.13545.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U16_D.3_FP4_Train_and_RL_Mismatch.md",
+     "first_line": 12,
+     "mention_count": 4,
+     "snippet": "4. `2611.13545`（Mahdi Nazemi 等，NVIDIA，*Closing the BF16–FP16 Convergence Speed Gap in RL Post-Training with Stochastic Rounding*，2026-11-10）：共 8 页，已读 `1–8`（全文）   5. `2611.41862`（Milad Aghajohari, Kamran Chitsaz, Aaron Courville 等，Mila，*Sampler Replay: Train The Sampler Not The Tr"
+    }
+   ]
+  },
+  "2611.16502": {
+   "id": "2611.16502",
+   "title": "SignRot: LLM Quantization with Massive Outlier-Aware Sign-Adjusted Rotation",
+   "published": "2026-11-12",
+   "url": "https://arxiv.org/abs/2611.16502",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.16502.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U03_0.3_Hadamard_Rotations.md",
+     "first_line": 5,
+     "mention_count": 3,
+     "snippet": "- **核心对比主题**：我方 `H_128` 块级 Walsh-Hadamard 旋转 + `E8M0` / 无洞 Radix-16 位平面 vs `FlatQuant`（`2410.09426`）、`SignRot`（`2611.16502`）、`OptRot`（`2512.24124`）、`Block Rotation / BRQ`（`2511.04214`）、`TORQ`（`2605.19561`） - **审计原则**：零幻觉、零吹捧、实事求是。下文所有定理编号、公式、表格数字、页码均直接来自本轮逐页精读的 PDF 原文及仓库本地源码/归档核验"
+    }
+   ]
+  },
+  "2611.17526": {
+   "id": "2611.17526",
+   "title": "User-Schedulable Approximations for Quantized Tensor Programs",
+   "published": "2026-11-12",
+   "url": "https://arxiv.org/abs/2611.17526",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.17526.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2b_nn_verifiers.md",
+     "first_line": 16,
+     "mention_count": 3,
+     "snippet": "| 5 | `2611.17526.pdf` | Alex Reinking (Adobe Research), *User-Schedulable Approximations for Quantized Tensor Programs* (arXiv:2611.17526v1, Nov 2026) | **52 页** | p.1–52 | 正文+全部附录 A–M 100% | | 我方稿 | `main.tex` | *BitPlane-Type: Static Error-Bound Synthesis and Machine-Checkable"
+    }
+   ]
+  },
+  "2611.21584": {
+   "id": "2611.21584",
+   "title": "CertiSum: Bitwise-Identical MXFP4 Training Across Platforms and Parallelism Layouts",
+   "published": "2026-11-16",
+   "url": "https://arxiv.org/abs/2611.21584",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.21584.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 6,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "2611.28171": {
+   "id": "2611.28171",
+   "title": "RefineKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds",
+   "published": "2026-11-20",
+   "url": "https://arxiv.org/abs/2611.28171",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.28171.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_A_4_kv_cert.md",
+     "first_line": 15,
+     "mention_count": 4,
+     "snippet": "| [2611.28171.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.28171.pdf) | **RefineKV** (Lian et al., 2026): *REFINEKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds* (`arXiv:2611.28171v1`, 20 "
+    }
+   ]
+  },
+  "2611.41862": {
+   "id": "2611.41862",
+   "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+   "published": "2026-11-30",
+   "url": "https://arxiv.org/abs/2611.41862",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2611.41862.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U16_D.3_FP4_Train_and_RL_Mismatch.md",
+     "first_line": 13,
+     "mention_count": 5,
+     "snippet": "5. `2611.41862`（Milad Aghajohari, Kamran Chitsaz, Aaron Courville 等，Mila，*Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards*，2026-11-30）：共 25 页，已读 `1–25`（正文 + 附录 A–B）  ---"
+    }
+   ]
+  },
+  "2612.11575": {
+   "id": "2612.11575",
+   "title": "SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors",
+   "published": "2026-12-07",
+   "url": "https://arxiv.org/abs/2612.11575",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.11575.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 9,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "2612.12468": {
+   "id": "2612.12468",
+   "title": "Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations",
+   "published": "2026-12-08",
+   "url": "https://arxiv.org/abs/2612.12468",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.12468.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 7,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "2612.14014": {
+   "id": "2612.14014",
+   "title": "BitExact LLM: Cross-Hardware Bit-Identical BF16 Inference with Cryptographic Execution Receipts",
+   "published": "2026-12-08",
+   "url": "https://arxiv.org/abs/2612.14014",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.14014.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U01_0.1_Determinism_Float_vs_Int.md",
+     "first_line": 5,
+     "mention_count": 8,
+     "snippet": "- **核心对比主题**：我方 `Q32` 精确结合律累加 / `Theorem 7-Exact` vs 经典超累加器（Neal `1505.05571`）vs 锁序浮点（TBIK `2511.17826`、Detent `2611.10611`、SamePath `2612.11575`）vs 精确整数仿真（BitExact `2612.14014`）vs 认证回退浮点（Certunda `2612.12468`、CertiSum `2611.21584`） - **审计日期**：2026-12-25 - **审计原则**：零幻觉、零吹捧、实事求是。本"
+    }
+   ]
+  },
+  "2612.15109": {
+   "id": "2612.15109",
+   "title": "Poppins: Why Move So Many Bytes? Accelerating Serverless LLM Cold Starts with Lossless Compression",
+   "published": "2026-12-09",
+   "url": "https://arxiv.org/abs/2612.15109",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.15109.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 7,
+     "mention_count": 4,
+     "snippet": "- 对应 `B.1`（GPU VMM / 模型冷启与分层存储 / 弹性内存）：`2405.04437` (vAttention)、`2612.15109` (Poppins)、`2512.01357` (Tangram)、`2604.06664` (Foundry) - **审计基准**：严格基于 `read_file(..., ContentLayers=[\"page_text\"])` 读到的 PDF 原文与我方 `main.tex` / `sections/*.tex` 源码，以及 `CLAIMS_VS_PRIOR_ART.md` 当前判定口径；零幻"
+    }
+   ]
+  },
+  "2612.18060": {
+   "id": "2612.18060",
+   "title": "Downshift: Dynamic KV Cache Quantization to Avoid Preemption in LLM Serving",
+   "published": "2026-12-11",
+   "url": "https://arxiv.org/abs/2612.18060",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.18060.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_A_4_kv_cert.md",
+     "first_line": 16,
+     "mention_count": 4,
+     "snippet": "| [2612.18060.pdf](file:///Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.18060.pdf) | **Downshift** (Zhou et al., 2026): *Downshift: Dynamic KV Cache Quantization to Avoid Preemption in LLM Serving* (`arXiv:2612.18060v2`,"
+    }
+   ]
+  },
+  "2612.18111": {
+   "id": "2612.18111",
+   "title": "Gordian: Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids",
+   "published": "2026-12-11",
+   "url": "https://arxiv.org/abs/2612.18111",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.18111.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U21_5.7_5.8_NoNorm_Upcycling_Fusion.md",
+     "first_line": 13,
+     "mention_count": 3,
+     "snippet": "| `2612.18111` | **Gordian**: *Cutting the Knot to Upcycle Transformers into Position-Free Long-Context Hybrids* (Bhatia et al., AMD, 2026) | 28 | `1-28`（全文 + App. A–H） | `READ_FULL` | | `2312.04927` | **Zoology**: *Measuring and Improving Recall in Efficient Language Models* (Ar"
+    }
+   ]
+  },
+  "2612.18371": {
+   "id": "2612.18371",
+   "title": "Discrete Weight Updates for Extreme Low-Bit Training without Master Weights",
+   "published": "2026-12-11",
+   "url": "https://arxiv.org/abs/2612.18371",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.18371.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U14_D.1_Int_LowBit_Training.md",
+     "first_line": 20,
+     "mention_count": 4,
+     "snippet": "| `2612.18371` | **DUET**（Kim, Yun；汉阳大学；arXiv 2026-12-11） | 26 | 1–26（正文+附录 A–C 完整证明） | `READ_FULL` |  ### 0.2 我方对照资产核对与内部口径自洽性审查"
+    }
+   ]
+  },
+  "2612.21497": {
+   "id": "2612.21497",
+   "title": "Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+   "published": "2026-12-14",
+   "url": "https://arxiv.org/abs/2612.21497",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/2612.21497.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U13_C.2_C.4_MemCtrl_and_Ozaki_FP64.md",
+     "first_line": 17,
+     "mention_count": 5,
+     "snippet": "| `2612.21497` | **Page Parcels**: *Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference* | M. Michalec, S. Tannu, G. S. Sohi (UW-Madison), v1 (2026-12-14) | 26 / 1–26 | **C.2**（无损变长块内存组织近邻） | | `2503.23817` | **MVDRAM**: *Enabling GeMV Execution in Unmodif"
+    }
+   ]
+  },
+  "aster_2023": {
+   "id": "aster_2023",
+   "title": "Aster: Sound Synthesis of Fixed-Point Neural Networks (OOPSLA 2023)",
+   "published": "2023-10-16",
+   "url": "https://doi.org/10.1145/3609118",
+   "pdf_local_path": "/Users/keyao/.gemini/antigravity/brain/b094e81a-380f-462a-8975-da2740225d92/scratch/deep_read_papers/aster_2023.pdf",
+   "reports": [
+    {
+     "report": "docs/prior_art/deep_read_reports/report_B_2b_nn_verifiers.md",
+     "first_line": 12,
+     "mention_count": 20,
+     "snippet": "| 1 | `aster_2023.pdf` | Lohar, Jeangoudoux, Volkova, Darulova, *Sound Mixed Fixed-Point Quantization of Neural Networks*, ACM TECS 22(5s), Art. 136 (EMSOFT 2023) | **26 页** | p.1–26 | 全文+参考文献 100% | | 2 | `2212.02781.pdf` | Zhang, Song, Sun, *QEBVerif: Quantization Error Bound V"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U02_0.2_0.4_BitPlane_MX_Nested.md",
+     "first_line": 39,
+     "mention_count": 1,
+     "snippet": "- **适用前提**：面向深度学习矩阵乘与卷积等点积密集型算子（MatMul/Conv）；要求系统保留标量浮点（BF16/FP32）执行所有非点积向量算子（LayerNorm、Softmax、GELU、残差加），并在训练中维护 FP32 主权重（master weights）与常规 Adam 优化器（Fig. 2, p. 4）。  ### (2) 数学原理、精确公式/定理与证明深度"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U04_1.1_1.2_FP4_vs_INT4_and_Fisher.md",
+     "first_line": 13,
+     "mention_count": 1,
+     "snippet": "> **我方同步核对文档**：[27_margin_density_flip_law_and_bstar_phase_transition.md](file:///Users/keyao/.gemini/antigravity/scratch/allint4-kit-repo/docs/articles/27_margin_density_flip_law_and_bstar_phase_transition.md)、[01_spherical_geometry_and_high_order_perturbation.md](file:///Users/"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U05_1.4_2.3_2.4_CoT_and_Paper2_Theory.md",
+     "first_line": 87,
+     "mention_count": 1,
+     "snippet": "- **元信息**：Dongyue Li, Ziniu Zhang, Minxuan Duan, Hongyang R. Zhang（Northeastern University），NeurIPS 2026（arXiv:2610.06404v1, 5 Oct 2026），共 37 页（已精读 pp. 1–37）。  #### (1) 核心问题与适用前提"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U06a_A.1_Serving_W4A8.md",
+     "first_line": 10,
+     "mention_count": 1,
+     "snippet": "- `README.md`、`docs/prior_art/CLAIMS_VS_PRIOR_ART.md`、`docs/MASTER_DATA_LEDGER.md`、`docs/articles/04_silicon_1350gbs_and_64gpu_196k.md`   - 实测归档：`data/archive/06_production_serving_and_dom_accel/01_dom_accel_unified_kernel_bench.json`、`03_prod_349task_high_concurrency_summary.jso"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U10_A.8_B.1_VR_Foveated_and_OS_VMM.md",
+     "first_line": 81,
+     "mention_count": 1,
+     "snippet": "- **对方向 A 启示**：VR 3DGS 注视点渲染的真正硬件瓶颈不仅在像素着色，也在高位宽属性读取与跨处理器同步；若走向方向 A 硬件论文，应把 `Hybrid-RHT` 位平面解码直接下沉到片上 tile-rasterizer 的前端流式解包单元（避免 H20 未融合原型 1,204 MB 峰值膨胀），并可与 A3FR 式 CPU/NPU 早退眼动流水线逻辑独立地组合。  ---"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U14_D.1_Int_LowBit_Training.md",
+     "first_line": 348,
+     "mention_count": 1,
+     "snippet": "> *Seung-gyeom Kim, Sukmin Yun. \"Discrete Weight Updates for Extreme Low-Bit Training without Master Weights.\" Hanyang University, arXiv:2612.18371v1 (11 Dec 2026), pp. 1–26.*  #### (1) 核心问题与适用前提"
+    },
+    {
+     "report": "docs/prior_art/deep_read_reports/report_U15_D.2_Optimizers_Muon_SOAP_4bit_SR.md",
+     "first_line": 368,
+     "mention_count": 1,
+     "snippet": "- **核心问题**：消除混合精度训练中的 FP32 主权重（master weights），直接在 **BF16 / FP8 / NVFP4 低精度主权重**上稳定训练大模型。论文指出一个根本几何冲突（Fig. 1 & Table 1, p. 1）：   - **纯加法更新（AdamW）**在低精度浮点网格上，当 $|w|$ 较大时相邻可表示点间距随指数增大，小更新被舍入归零导致停滞（即便加 SR 或 Kahan 补偿，也未改变加法几何）；   - **纯乘法更新（Madam）**在大 $|w|$ 处保持相对尺度进展，但严格保号且在 $w=0$ 处零吸"
+    }
+   ]
+  }
+ }
+}

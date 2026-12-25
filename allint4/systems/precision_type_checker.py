@@ -15,8 +15,8 @@ Zero-dependency, pure Python 3.9+ standalone module implementing:
        - `TC`: bijective two's-complement (`[-2^(4S-1), 2^(4S-1)-1]`)
        - `SM`: full sign-magnitude (`[-(2^(4S-1)-1), +(2^(4S-1)-1)]`, `Q_max = 8*16^(S-1)-1`)
        - `SM_CLIP`: canonical carry-safe sign-magnitude (`[-7*16^(S-1), +7*16^(S-1)]`)
-     plus four scale disciplines (`EXACT_DYADIC`, `TIGHT_REAL`, `FP32_UP`,
-     `E8M0_POW2`) with explicit normal-range and representability guards.
+     plus five scale disciplines (`EXACT_DYADIC`, `TIGHT_REAL`, `FP32_UP`,
+     `E5M3_DYADIC`, `E8M0_POW2`) with explicit normal-range and representability guards.
   3. Exact accumulator width certification (`W_acc = floor(log2 K) + w_X + w_W`
      for unrestricted signed two's-complement inner products, radix-weighted
      nibble-order L1 and diagonal-multiplicity sufficient widths, scale-aligned
@@ -1186,17 +1186,24 @@ def prune_and_assign_outward(
     active = [j for j in range(n) if j not in pruned_set]
 
     # Exact scale-discipline adjusted constant for bilinear dual or value-only mode:
-    # For TIGHT_REAL (SM_CLIP/TC/SM): u <= (8/7)*16^-S => dual c = 116/49, vo c = 8/7 (<= 23/20).
-    # For FP32_UP: scale factor (1 + 2^-23); for E8M0_POW2: u <= (16/7)*16^-S => dual u+u+u^2 <= (240/49)*16^-S!
+    # - TIGHT_REAL (SM_CLIP/TC/SM): u <= (8/7)*16^-S => dual c = 116/49, vo c = 8/7 (<= 23/20).
+    # - FP32_UP: scale factor (1 + 2^-23).
+    # - E5M3_DYADIC: u <= (9/8)*(8/7)*16^-S = (9/7)*16^-S <= 9/112 at S=1
+    #     => dual 2u + u^2 <= (2 + 9/112)*(9/7)*16^-S = (2097/784)*16^-S, vo c = 9/7.
+    # - E8M0_POW2: u <= (16/7)*16^-S <= 1/7 at S=1 => dual 2u + u^2 <= (240/49)*16^-S, vo c = 16/7.
+    # - EXACT_DYADIC: c = 0. Fail-closed on unknown disciplines.
     if scale_disc == ScaleDiscipline.TIGHT_REAL:
         c_exact = _FRAC_116_49 if mode == "dual" else _FRAC_23_20
     elif scale_disc == ScaleDiscipline.FP32_UP:
         c_exact = (_FRAC_116_49 if mode == "dual" else _FRAC_23_20) * _FRAC_FP32_UP * _FRAC_FP32_UP
+    elif scale_disc == ScaleDiscipline.E5M3_DYADIC:
+        c_exact = Fraction(2097, 784) if mode == "dual" else Fraction(9, 7)
     elif scale_disc == ScaleDiscipline.E8M0_POW2:
-        # u <= 16/7 * 16^-S <= 1/7 at S=1 => 2u + u^2 <= (2 + 1/7)*u = (15/7)*(16/7)*16^-S = (240/49)*16^-S
         c_exact = Fraction(240, 49) if mode == "dual" else Fraction(16, 7)
-    else:
+    elif scale_disc == ScaleDiscipline.EXACT_DYADIC:
         c_exact = Fraction(0)
+    else:
+        raise ValueError(f"Unsupported scale discipline: {scale_disc}")
     c_hi = frac_to_f64_up(c_exact)
 
     # Default hardware exponent range for scale-domain realizability checks
@@ -1204,6 +1211,8 @@ def prune_and_assign_outward(
         eff_exp_range = exp_range
     elif scale_disc == ScaleDiscipline.E8M0_POW2:
         eff_exp_range = ExponentRange(-126, 127, fixed_power_of_two=True)
+    elif scale_disc == ScaleDiscipline.E5M3_DYADIC:
+        eff_exp_range = ExponentRange(-15, 16, m_max=15, fixed_power_of_two=False)
     else:
         eff_exp_range = ExponentRange(-15, 16)
 
@@ -1319,15 +1328,21 @@ def prune_and_assign_marginal_optimal(
         c_exact = _FRAC_116_49 if mode == "dual" else _FRAC_23_20
     elif scale_disc == ScaleDiscipline.FP32_UP:
         c_exact = (_FRAC_116_49 if mode == "dual" else _FRAC_23_20) * _FRAC_FP32_UP * _FRAC_FP32_UP
+    elif scale_disc == ScaleDiscipline.E5M3_DYADIC:
+        c_exact = Fraction(2097, 784) if mode == "dual" else Fraction(9, 7)
     elif scale_disc == ScaleDiscipline.E8M0_POW2:
         c_exact = Fraction(240, 49) if mode == "dual" else Fraction(16, 7)
-    else:
+    elif scale_disc == ScaleDiscipline.EXACT_DYADIC:
         c_exact = Fraction(0)
+    else:
+        raise ValueError(f"Unsupported scale discipline: {scale_disc}")
 
     if exp_range is not None:
         eff_exp_range = exp_range
     elif scale_disc == ScaleDiscipline.E8M0_POW2:
         eff_exp_range = ExponentRange(-126, 127, fixed_power_of_two=True)
+    elif scale_disc == ScaleDiscipline.E5M3_DYADIC:
+        eff_exp_range = ExponentRange(-15, 16, m_max=15, fixed_power_of_two=False)
     else:
         eff_exp_range = ExponentRange(-15, 16)
 

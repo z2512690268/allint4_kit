@@ -20,7 +20,6 @@ Key Components:
 """
 from __future__ import annotations
 
-import math
 import random
 import struct
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -32,6 +31,100 @@ def _f32_round(x: float) -> float:
 
 def _f32_bits(x: float) -> int:
     return struct.unpack("<I", struct.pack("<f", x))[0]
+
+
+# Pure-integer deterministic transcendental helpers (ZERO platform libm math.sqrt / math.exp!)
+_INV_LN2_Q52 = 6497320848556798  # round(2^52 / ln(2))
+_LN2_TAYLOR_Q52 = (
+    3121655264559839,  # ln(2) * 2^52
+    1081883329047314,  # ln(2)^2 / 2! * 2^52
+    249968151535648,   # ln(2)^3 / 3! * 2^52
+    43316154710220,    # ln(2)^4 / 4! * 2^52
+    6004896432959,     # ln(2)^5 / 5! * 2^52
+    693712611520,      # ln(2)^6 / 6! * 2^52
+    68692140119,       # ln(2)^7 / 7! * 2^52
+    5951721869,        # ln(2)^8 / 8! * 2^52
+    458380428,         # ln(2)^9 / 9! * 2^52
+    31772462,          # ln(2)^10 / 10! * 2^52
+    2002091,           # ln(2)^11 / 11! * 2^52
+    115645,            # ln(2)^12 / 12! * 2^52
+)
+
+
+def _int_isqrt(n: int) -> int:
+    """Exact platform-independent integer floor(sqrt(n)) via Newton iteration (zero libm)."""
+    if n <= 0:
+        return 0
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
+
+
+def _det_sqrt_f64(x: float) -> float:
+    """Platform-independent deterministic sqrt(x) via exact integer isqrt (zero math.sqrt)."""
+    if x <= 0.0:
+        return 0.0
+    # Decompose IEEE-754 binary64 bits exactly into m * 2^e with even exponent
+    bits = struct.unpack("<Q", struct.pack("<d", x))[0]
+    exp_raw = (bits >> 52) & 0x7FF
+    frac = bits & ((1 << 52) - 1)
+    if exp_raw == 0:
+        m = frac
+        e = -1074
+    else:
+        m = (1 << 52) | frac
+        e = exp_raw - 1075
+    if (e & 1) != 0:
+        m <<= 1
+        e -= 1
+    # Scale significand up by 2^56 so isqrt yields >54 bits of deterministic precision
+    s = _int_isqrt(m << 56)
+    return float(s) * (2.0 ** ((e // 2) - 28))
+
+
+def _det_exp_q30_from_nonpos(x: float) -> int:
+    """
+    Platform-independent deterministic round(exp(x) * 2^30) for x <= 0 using pure integer
+    Cody-Waite base-2 range reduction + Q52 Horner polynomial (ZERO math.exp / libm).
+    """
+    if x >= 0.0:
+        return 1 << 30
+    if x <= -22.0:
+        return 0
+    # Convert x to Q30 integer deterministically
+    x_q30 = int(round(x * float(1 << 30)))
+    # t_q52 = (x / ln2) in Q52 = (x_q30 * inv_ln2_q52) >> 30
+    t_q52 = (x_q30 * _INV_LN2_Q52) >> 30
+    half52 = 1 << 51
+    e = (t_q52 + half52) >> 52
+    u52 = t_q52 - (e << 52)  # |u| <= 1/2 in Q52
+    acc = _LN2_TAYLOR_Q52[-1]
+    for c in reversed(_LN2_TAYLOR_Q52[:-1]):
+        acc = ((acc * u52 + half52) >> 52) + c
+    p52 = (1 << 52) + ((u52 * acc + half52) >> 52)  # 2^u in Q52
+    # Result = round(p52 * 2^(e - 22))
+    shift = 22 - e
+    if shift >= 56:
+        return 0
+    if shift <= 0:
+        return p52 << (-shift)
+    return (p52 + (1 << (shift - 1))) >> shift
+
+
+def _det_silu_f32(v: float) -> float:
+    """Platform-independent deterministic SiLU(v) = v / (1 + exp(-v)) with zero math.exp."""
+    if v >= 22.0:
+        return _f32_round(v + 0.0)
+    if v <= -22.0:
+        return 0.0
+    if v >= 0.0:
+        e_neg = float(_det_exp_q30_from_nonpos(-v)) / float(1 << 30)
+        return _f32_round((v / (1.0 + e_neg)) + 0.0)
+    e_pos = float(_det_exp_q30_from_nonpos(v)) / float(1 << 30)
+    return _f32_round(((v * e_pos) / (1.0 + e_pos)) + 0.0)
 
 
 # ---------------------------------------------------------------------------
@@ -245,7 +338,7 @@ class ExactInt64RMSNorm:
                 xi = [int(round((v / sx) * scale_q20)) for v in row]
                 sum_sq = sum(v * v for v in xi)
                 mean_sq = (float(sum_sq) / denom_q40) * (sx * sx)
-                inv_rms = 1.0 / math.sqrt(mean_sq + self.eps)
+                inv_rms = 1.0 / _det_sqrt_f64(mean_sq + self.eps)
                 seq_out.append([_f32_round((row[d] * inv_rms) * self.weight[d] + 0.0) for d in range(self.dim)])
             out.append(seq_out)
         return out
@@ -274,7 +367,7 @@ class ExactQ30CausalAttention:
         self.d_model = d_model
         self.n_heads = n_heads
         self.head_dim = d_model // n_heads
-        self.scaling = 1.0 / math.sqrt(float(self.head_dim))
+        self.scaling = 1.0 / _det_sqrt_f64(float(self.head_dim))
         self.q_proj = ExactBijectiveLinear(d_model, d_model, n_slices=2, rng=r)
         self.k_proj = ExactBijectiveLinear(d_model, d_model, n_slices=2, rng=r)
         self.v_proj = ExactBijectiveLinear(d_model, d_model, n_slices=2, rng=r)
@@ -349,7 +442,7 @@ class ExactQ30CausalAttention:
                         for j in range(valid_k)
                     ]
                     s_max = max(scores)
-                    exp_q30 = [int(round(math.exp(sc - s_max) * float(1 << 30))) for sc in scores]
+                    exp_q30 = [_det_exp_q30_from_nonpos(sc - s_max) for sc in scores]
                     denom = max(1, sum(exp_q30))
                     w_s = [(float(eq) / float(denom)) * vh_s[j] for j, eq in enumerate(exp_q30)]
                     w_max = max(max(w_s), 1e-18)
@@ -399,7 +492,7 @@ class DeterministicTinyBlock:
         bsz, seq_len = len(x_3d), len(x_3d[0])
         x1 = [[[_f32_round(x_3d[b][t][d] + h[b][t][d] + 0.0) for d in range(self.d_model)] for t in range(seq_len)] for b in range(bsz)]
         m1 = self.fc1.forward_3d(self.norm2.forward_3d(x1))
-        m_act = [[[_f32_round((v / (1.0 + math.exp(-v))) + 0.0) for v in m1[b][t]] for t in range(seq_len)] for b in range(bsz)]
+        m_act = [[[_det_silu_f32(v) for v in m1[b][t]] for t in range(seq_len)] for b in range(bsz)]
         m2 = self.fc2.forward_3d(m_act)
         x2 = [[[_f32_round(x1[b][t][d] + m2[b][t][d] + 0.0) for d in range(self.d_model)] for t in range(seq_len)] for b in range(bsz)]
         return x2, new_cache

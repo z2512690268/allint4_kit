@@ -130,6 +130,8 @@ struct MegakernelParams {
     int8_t*  attn_exp;
     int8_t*  mid_q8;
     int8_t*  mid_exp;
+    int64_t* moe_acc_lo;
+    int64_t* moe_acc_hi;
 
     // GPU HBM DMA completion flags + GPU-L2 batch broadcast buffer
     int32_t* d_wave1_ready;
@@ -393,6 +395,7 @@ __device__ __forceinline__ void dev_run_moe_subbatch(
     const int32_t* slots_arr,
     const int32_t* rw_arr,
     const int8_t*  s2_arr,
+    int is_first, int is_last,
     int warp_global, int total_warps, int lane, int tid
 ) {
     if (count <= 0) return;
@@ -560,7 +563,19 @@ __device__ __forceinline__ void dev_run_moe_subbatch(
             if (lane == 0) total_q54 += static_cast<__int128>(acc_q24) * static_cast<__int128>(s_rw[e]);
         }
         if (lane == 0) {
-            P.h_cur[row] = mk_clamp_i32(static_cast<int64_t>(P.h_cur[row]) + static_cast<int64_t>(total_q54 >> 38));
+            __int128 acc = total_q54;
+            if (!is_first) {
+                uint64_t lo = static_cast<uint64_t>(P.moe_acc_lo[row]);
+                int64_t  hi = P.moe_acc_hi[row];
+                acc += (static_cast<__int128>(hi) << 64) | static_cast<__int128>(lo);
+            }
+            if (is_last) {
+                int64_t delta_q16 = static_cast<int64_t>((acc + (static_cast<__int128>(1) << 37)) >> 38);
+                P.h_cur[row] = mk_clamp_i32(static_cast<int64_t>(P.h_cur[row]) + delta_q16);
+            } else {
+                P.moe_acc_lo[row] = static_cast<int64_t>(static_cast<uint64_t>(acc));
+                P.moe_acc_hi[row] = static_cast<int64_t>(acc >> 64);
+            }
         }
     }
     grid.sync();
@@ -578,7 +593,6 @@ __global__ void k_int_qwen3_moe_persistent_megakernel(MegakernelParams P) {
     const int warp_global = bid * 8 + wid;
     const int total_warps = gridDim.x * 8;
     const int gtid = bid * 256 + tid;
-    const int total_threads = gridDim.x * 256;
 
     // ---- PHASE 0: Embedding Lookup (gridDim.x*256 >= 10240 > H=2048 -> single check, 0 div.u32!) ----
     {
@@ -813,22 +827,22 @@ __global__ void k_int_qwen3_moe_persistent_megakernel(MegakernelParams P) {
                 while (mk_ld_acq_sys_s32(&P.mb->wave1_ready) != seq_id) { asm volatile("nanosleep.u32 1000;"); }
             }
             grid.sync();
-            dev_run_moe_subbatch(grid, P, l, h_cnt, P.d_batch_i32 + 2, P.d_batch_i32 + 10, P.d_batch_s2, warp_global, total_warps, lane, tid);
+            dev_run_moe_subbatch(grid, P, l, h_cnt, P.d_batch_i32 + 2, P.d_batch_i32 + 10, P.d_batch_s2, 1, 0, warp_global, total_warps, lane, tid);
             if (bid == 0 && tid == 0) {
                 while (mk_ld_acq_sys_s32(&P.mb->misses_ready) != seq_id) { asm volatile("nanosleep.u32 1000;"); }
             }
             grid.sync();
-            dev_run_moe_subbatch(grid, P, l, m_cnt, P.d_batch_i32 + 18, P.d_batch_i32 + 26, P.d_batch_s2 + 8, warp_global, total_warps, lane, tid);
+            dev_run_moe_subbatch(grid, P, l, m_cnt, P.d_batch_i32 + 18, P.d_batch_i32 + 26, P.d_batch_s2 + 8, 0, 1, warp_global, total_warps, lane, tid);
         } else {
             if (h_cnt > 0) {
-                dev_run_moe_subbatch(grid, P, l, h_cnt, P.d_batch_i32 + 2, P.d_batch_i32 + 10, P.d_batch_s2, warp_global, total_warps, lane, tid);
+                dev_run_moe_subbatch(grid, P, l, h_cnt, P.d_batch_i32 + 2, P.d_batch_i32 + 10, P.d_batch_s2, 1, m_cnt == 0 ? 1 : 0, warp_global, total_warps, lane, tid);
             }
             if (m_cnt > 0) {
                 if (bid == 0 && tid == 0) {
                     while (mk_ld_acq_sys_s32(&P.mb->misses_ready) != seq_id) { asm volatile("nanosleep.u32 1000;"); }
                 }
                 grid.sync();
-                dev_run_moe_subbatch(grid, P, l, m_cnt, P.d_batch_i32 + 18, P.d_batch_i32 + 26, P.d_batch_s2 + 8, warp_global, total_warps, lane, tid);
+                dev_run_moe_subbatch(grid, P, l, m_cnt, P.d_batch_i32 + 18, P.d_batch_i32 + 26, P.d_batch_s2 + 8, h_cnt == 0 ? 1 : 0, 1, warp_global, total_warps, lane, tid);
             }
         }
     }
@@ -1022,6 +1036,7 @@ public:
         if (grid_blocks < 40) grid_blocks = sm_count;
 
         auto oi32 = torch::TensorOptions().dtype(torch::kInt32).device(embed_i16.device());
+        auto oi64 = torch::TensorOptions().dtype(torch::kInt64).device(embed_i16.device());
         auto oi8  = torch::TensorOptions().dtype(torch::kInt8).device(embed_i16.device());
         auto t_h_cur = torch::empty({H}, oi32), t_h_norm = torch::empty({H}, oi32);
         auto t_qkv = torch::empty({(N_Q + 2 * N_KV) * HD}, oi32), t_q = torch::empty({N_Q * HD}, oi32);
@@ -1033,6 +1048,7 @@ public:
         auto t_xq8 = torch::empty({H}, oi8), t_xexp = torch::empty({H / 128}, oi8);
         auto t_aq8 = torch::empty({N_Q * HD}, oi8), t_aexp = torch::empty({(N_Q * HD) / 128}, oi8);
         auto t_mq8 = torch::empty({MAX_TOP_K, N_INTER}, oi8), t_mexp = torch::empty({MAX_TOP_K, N_INTER / 128}, oi8);
+        auto t_malo = torch::zeros({H}, oi64), t_mahi = torch::zeros({H}, oi64);
 
         base_P.h_cur = t_h_cur.data_ptr<int32_t>(); base_P.h_norm = t_h_norm.data_ptr<int32_t>();
         base_P.qkv_buf = t_qkv.data_ptr<int32_t>(); base_P.q_buf = t_q.data_ptr<int32_t>();
@@ -1044,10 +1060,11 @@ public:
         base_P.x_q8 = t_xq8.data_ptr<int8_t>(); base_P.x_exp = t_xexp.data_ptr<int8_t>();
         base_P.attn_q8 = t_aq8.data_ptr<int8_t>(); base_P.attn_exp = t_aexp.data_ptr<int8_t>();
         base_P.mid_q8 = t_mq8.data_ptr<int8_t>(); base_P.mid_exp = t_mexp.data_ptr<int8_t>();
+        base_P.moe_acc_lo = t_malo.data_ptr<int64_t>(); base_P.moe_acc_hi = t_mahi.data_ptr<int64_t>();
 
         hold_tensors.insert(hold_tensors.end(), {
             t_h_cur, t_h_norm, t_qkv, t_q, t_attn, t_rlog, t_mid, t_logits,
-            t_bmax, t_bidx, t_w1, t_mr, t_bi32, t_bs2, t_xq8, t_xexp, t_aq8, t_aexp, t_mq8, t_mexp
+            t_bmax, t_bidx, t_w1, t_mr, t_bi32, t_bs2, t_xq8, t_xexp, t_aq8, t_aexp, t_mq8, t_mexp, t_malo, t_mahi
         });
         t_logits_ref = t_logits;
 

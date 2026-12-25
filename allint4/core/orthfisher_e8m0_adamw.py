@@ -9,7 +9,8 @@ floating-point arithmetic inside the core AdamW EMA / isqrt / SR / Newton-Schulz
        - v_q:      uint8 (2nd moment sqrt payload in [0, 255])
        - v_exp:    int8  (E8M0 pure-integer power-of-2 exponent per block, 2^-126..2^127)
      Eliminates FP16 subnormal underflow at large-model small gradients (1e-8) while
-     compressing optimizer memory ~3.94x (4.06 vs 16.0 bytes/param vs FP32 AdamW).
+     compressing persistent optimizer state ~3.94x (2.03125 vs 8.0 bytes/param vs
+     FP32 AdamW `m`+`v` states; master weights and gradients accounted separately).
   2. 100% Pure-Integer Step Arithmetic (`pure_int_compute=True`, default):
        - Block-aligned int64 EMA for m and v^2 (zero torch.sqrt / torch.log2 / torch.ldexp)
        - Exact 31-step binary-search integer square root (`_int_isqrt_i64`)

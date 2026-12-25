@@ -40,6 +40,17 @@ def encode_radix16_s_e8m0(W_ext: torch.Tensor, S: int = 2) -> Tuple[torch.Tensor
       W ~= sum_g 2^(e_w[n,g]) * sum_{s=0}^{S-1} w_s * 16^(-s),  w_s in [-8, 7].
     Uses exact balanced-radix analytical bounds (ZERO empirical constants!):
       Q_max(S) = 7 * (16^S - 1) // 15,  Q_min(S) = -8 * (16^S - 1) // 15.
+
+    Encoding Reconciliation Note (vs `q32_runtime.py` / Article 01):
+      - Two equivalent hole-free 16-level Radix-16 bijections exist in this repo:
+        (a) Asymmetric two's-complement (`q_0 in [-8, 7]`, `q_{r>=1} in [0, 15]`, used in
+            `q32_runtime.py` & `q32_deterministic.py`, where truncation to Plane 0 needs `+0.5`
+            midpoint bias), and
+        (b) Balanced signed Radix-16 (`w_s in [-8, 7]` on every slice with bottom-up carry,
+            used here so truncation to Plane 0 is already centered near zero without `+0.5`
+            midpoint bias, and every slice uses uniform signed INT4 MACs).
+      - Both span 16^S contiguous integer levels with 0% clipping and differ strictly by a
+        deterministic carry-propagated offset of `+8` on each refinement nibble (`r >= 1`).
     """
     if S < 1 or S > 8:
         raise ValueError(f"S must be in [1, 8], got {S}")

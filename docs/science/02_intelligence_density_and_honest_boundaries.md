@@ -68,31 +68,25 @@ $$\rho_{\text{static}} \propto b_{\text{eff}}^{-1} N^{-0.8929}, \qquad R^2 = 0.9
     - **同槽位 `K_hot=16`**：精确 FP16 `34.13 ms (29.3 tok/s, 11.46 GiB)` → **零浮点纯整数** `Top-2` **`23.15 ms`（`1.47×`，`43.2 tok/s`，峰值显存仅 `6.41 GiB`，`64/64`）**。
     - **同显存预算（`~9.9 GiB`：`FP16 K_hot=16` vs `BitPlane K_hot=32`）**：精确 FP16 `34.13 ms (29.3 tok/s)` → **零浮点纯整数** `Top-2` **`19.81 ms`（`1.72×`，`50.5 tok/s`，PCIe 压降 `4.67×` 至 `311.2 MiB`，`64/64`；其中双流重叠净省 `2.69 ms/tok`）**；FP32 对照 `Top-2` 达 **`14.84 ms`（`2.30×`，`67.4 tok/s`，`64/64`）**。
   - **实验 2E（全稠密主干 `__dp4a` 化 + `< 2 GiB` 峰值显存 0-FP CUDA-Graph）：**
-    - 将全部 48 层稠密 `QKV/O/Router/LM-Head` 全部打包为 `int8` + `__dp4a` 8-lane subwarp 0-ULP 内核（[`qwen3_moe_pure_int_cudagraph.cu`](../../hardware/kernels/qwen3_moe_pure_int_cudagraph.cu)），`sm_90` 二进制硬审计：**`Kernels=12 | PTX dp4a=48 | SASS IDP=48 | PTX FP=0 | SASS FP/SFU=0`**。
-    - **纯冷外存 `K_hot=0`（30.5B 模型峰值显存压破 `2 GiB` 至 `1.91 GiB`！）**：对比同构 CUDA-Graph 精确 FP16（`71.32 ms`，`4.78 GiB`），`S=2` **`46.21 ms`（`1.54×`，`62/64`）**、`Top-4` **`37.09 ms`（`1.92×`，`31/64`）**、`Top-2` **`32.91 ms`（`2.17×`，`31/64`）**、`S=1` **`28.67 ms`（`2.49×`，`34.9 tok/s`，`31/64`）**。
-    - **同槽位 `LRU K_hot=16`（峰值 `5.27 GiB`）**：`S=2` **`26.42 ms`（`37.8 tok/s`，`64/64`）**、`Top-4` **`23.16 ms`（`43.2 tok/s`，`62/64`）**、`Top-2` **`20.95 ms`（`47.7 tok/s`，`31/64`）**。
-    - **同显存档位（`AllDP4A K_hot=32` `8.71 GiB` vs `FP16 K_hot=16` `11.46 GiB` `34.13 ms`）**：`S=2` **`20.99 ms`（`1.63×`，`47.6 tok/s`，`64/64`）**、`Top-4` **`19.09 ms`（`1.79×`，`52.4 tok/s`，`64/64`）**、`Top-2` **`17.66 ms`（`1.93×`，`56.6 tok/s`，`300.6 MiB` PCIe，`31/64`）**；全驻留 `K_hot=128` 底噪降至 **`16.14 ms`（`62.0 tok/s`，`29.08 GiB`，`64/64`）**。
+    - 将 48 层稠密 `QKV/O/Router/LM-Head` 打包为 `int8` + `__dp4a` 内核（[`qwen3_moe_pure_int_cudagraph.cu`](../../hardware/kernels/qwen3_moe_pure_int_cudagraph.cu)），自研编译 `.so` 经 `cuobjdump -ptx/-sass` 硬审计：**`Kernels=12 | PTX dp4a=48 | SASS IDP=48 | PTX FP=0 | SASS FP/SFU=0`**。
+    - **纯冷外存 `K_hot=0`（30.5B 模型峰值显存压至 `1.91 GiB`）**：对比同构 CUDA-Graph 精确 FP16（`71.32 ms`，`4.78 GiB`），`S=2` `46.21 ms`（`1.54×`，`62/64`）；有损档位 `Top-4/Top-2/S=1` 为 `37.09 / 32.91 / 28.67 ms`（但单题仅 `31/64` 匹配，不计入头条加速比）。
+    - **同显存档位（`AllDP4A K_hot=32` `8.71 GiB` vs `FP16 K_hot=16` `11.46 GiB` `34.13 ms`）**：`S=2` `20.99 ms`（`1.63×`，`64/64`）、`Top-4` **`19.09 ms`（`1.79×`，`52.4 tok/s`，`64/64`）**；全驻留 `K_hot=128` 底噪 `16.14 ms`（`29.08 GiB`，`64/64`）。
   - **实验 2F（同构双持久化 Megakernel 正面对决：0-FP Pure-Int MK vs Exact FP16 MK）：**
-    - 实现两套结构完全对等的单次发射协同持久化 Megakernel：零浮点版 [`qwen3_moe_pure_int_megakernel.cu`](../../hardware/kernels/qwen3_moe_pure_int_megakernel.cu)（`cuobjdump -ptx/-sass` 硬审计：**`Kernels=1 (SINGLE LAUNCH!) | PTX dp4a=144 | SASS IDP=144 | PTX FP=0 | SASS FP/SFU=0`**）与精确 FP16 对照版 [`qwen3_moe_fp16_megakernel_ctrl.cu`](../../hardware/kernels/qwen3_moe_fp16_megakernel_ctrl.cu)（156 blocks × 256 threads + 主机代理线程 + GPU-L2 广播邮箱）：
-    - **`K_hot=0` 纯冷外存**：`FP16-MK` `73.19 ms` (`13.7 tok/s`, `3.05 GiB`, `64/64`) → **`0-FP-MK`（峰值仅 `1.93 GiB`）** `S=2` **`48.97 ms`（`1.49×`，`59/64`）**、`Top-4` **`40.78 ms`（`1.79×`，`64/64`）**、`Top-2` **`34.90 ms`（`2.10×`，`31/64`）**、`S=1` **`30.20 ms`（`2.42×`，`33.1 tok/s`，`31/64`）**。
-    - **`LRU K_hot=16`**：`FP16-MK` `35.97 ms` (`27.8 tok/s`, `9.73 GiB`, `64/64`) → **`0-FP-MK`（`5.29 GiB`）** `S=2` `29.41 ms` (`1.22×`, `64/64`)、`Top-4` `25.78 ms` (`1.40×`, `64/64`)、`Top-2` **`23.72 ms`（`1.52×`，`42.2 tok/s`，`64/64`）**。
-    - **同显存（`0-FP-MK K_hot=32` `8.73 GiB` vs `FP16-MK K_hot=16` `9.73 GiB`）**：`Top-2` **`20.79 ms`（`1.73×`，`48.1 tok/s`，PCIe 压降 `4.69×` 至 `309.4 MiB`，`64/64`）**；`K_hot=128` 底噪 `0-FP-MK` `20.48 ms` (`29.10 GiB`, `64/64`) vs `FP16-MK` `16.81 ms` (`56.98 GiB`, `64/64`)。
-    - **诚实边界记录：** 单核持久化 Megakernel 在 `B=1` 下比我们自己的 12-kernel `AllDP4A CUDA-Graph`（Exp 2E：`16.14 ms` 底噪 / `17.66 ms` LRU-32 Top-2）慢约 `3–4 ms`，原因是 48 层 × 6 次 `156`-block 全网协同同步与主机邮箱串行握手的底噪。
-- **另需标注**：Run A/B 与实验 2/2B/2C 为浮点对照路径；**实验 2D/2E 的 [`qwen3_moe_pure_int_cudagraph.cu`](../../hardware/kernels/qwen3_moe_pure_int_cudagraph.cu) 与实验 2F 的 [`qwen3_moe_pure_int_megakernel.cu`](../../hardware/kernels/qwen3_moe_pure_int_megakernel.cu) 均已实现全程机器码零浮点/零 SFU（`PTX FP=0, SASS FP/SFU=0`）**。
+    - 自研零浮点单核 [`qwen3_moe_pure_int_megakernel.cu`](../../hardware/kernels/qwen3_moe_pure_int_megakernel.cu)（自研 `.so` 审计：**`Kernels=1 | PTX dp4a=144 | SASS IDP=144 | PTX FP=0 | SASS FP/SFU=0`**）对比同构 FP16 对照 [`qwen3_moe_fp16_megakernel_ctrl.cu`](../../hardware/kernels/qwen3_moe_fp16_megakernel_ctrl.cu)：
+    - 仅计 `64/64` 高匹配档位：`K_hot=0`（`1.93 GiB` vs `3.05 GiB` `73.19 ms`）`Top-4` **`40.78 ms`（`1.79×`）**；`LRU K_hot=16`（`5.29 GiB` vs `9.73 GiB` `35.97 ms`）`Top-2` **`23.72 ms`（`1.52×`）**；同显存 `LRU K_hot=32`（`8.73 GiB`）`Top-2` **`20.79 ms`（`1.73×`，PCIe 压降 `4.69×`）**；`K_hot=128` 底噪 `20.48 ms`（比 12-kernel CUDA-Graph 慢 `~4.3 ms`，来自 48 层 × 6 次全网协同栅栏）。
+  - **审计披露的 3 项硬边界与已修 Bug：**
+    1. **不是“0-ULP”无损：** $S=2$ 是 8-bit 近似，Step-0 相对 HF FP16 的最大 logit 误差为 `0.81`（FP16-MK 为 `0.074`）；且单题 `64/64` 仅是冒烟检查，不代表质量指标。
+    2. **子批次舍入 Bug（已定位并修复源码）：** 旧版在 hits/misses 或 wave1/wave2 各子批次末尾分别做 `total_q54 >> 38`，导致同样 $S=2$ 权重在不同 `K_hot` 下出现 `59/64`、`62/64`、`64/64` 漂移。两个 `.cu` 源码均已改为跨子批次精确 `__int128` 累加、整层结束单次四舍五入，待 H20 网关恢复后重测并加 `K_hot` 逐比特一致硬断言。
+    3. **未对比竞品核：** 仅对比同构 FP16，尚未在 `B>1` 下对比 `HOBBIT` / `MonoMoE` / `FP8`。
 
-### 实验 5 & 5B：未改硬件 Hopper GPU 上的 0-FP 纯整数 Prefill 与 8B Transformer 全层训练
+### 实验 5 & 5B：H20 上单层 8B 维度纯整数训练原型（30 步合成目标）
 
-为验证同一套纯整数表示在不改动任何现有硬件前提下是否能覆盖算力受限的 Prefill 与训练（Forward + dX + dW + 梯度裁剪 + 优化器），我们在未改硬件 H20 上实现了两套 `sm_90` 二进制硬审计 **`PTX FP=0 | SASS FP/SFU=0`** 的训练核（[`pure_int8_tc_train_ops.cu`](../../hardware/kernels/pure_int8_tc_train_ops.cu) 与 [`pure_int_transformer_train.cu`](../../hardware/kernels/pure_int_transformer_train.cu)），按批大小自动切换至 Hopper 原生 `INT8 Tensor Core`：
-
-- **实验 5（原始 GEMM 屋顶线与全 Linear 训练步）：**
-  - 原始 GEMM 屋顶线：`INT8 TC` 在 `4096³–8192×4096×12288` 上实测 `170.1–179.1 TOPS`，比 `BF16 TC`（`131.9–140.2 TFLOPS`）快 **`1.28×–1.31×`**。
-  - 完整 Linear 训练步（`Fwd + dX + dW + SGD`，融合 `0-FP` 列转置量化）：`8192×4096→4096` **`5.816 ms` vs `6.239 ms`（`1.07×`）**；`8192×4096→12288` **`15.932 ms` vs `18.059 ms`（`1.13×`）**；30 步损失收敛一致（`38.24` vs `38.50`，`0.9931×`）。
-- **实验 5B（完整 8B Transformer 层前反向 + `0-FP` 全局 L2 裁剪 + `0-FP` AdamW + `0-FP Int16-SR` vs `BF16+SR`）：**
-  - 全部 15 个内核（含 `Batched INT8-TC Causal GQA Attn`、`RMSNorm`、`SwiGLU`、全局 L2 `GradClip`、Q42 二阶矩 `AdamW`、`Int16-SR`）通过 **`PTX dp4a=2 | SASS IDP=2 | PTX FP=0 | SASS FP/SFU=0`** 审计。
-  - **完整 8B Transformer 层（`B=16, S=512, M=8192, H=4096, N_Q=32, N_KV=8, Inter=12288`）：** 原生 PyTorch BF16 + cuDNN FlashAttention-2 + FP32 主权重 AdamW + GradClip 为 **`91.36 ms/step`**（仅 BF16 AdamW 为 `88.06 ms`）；我们的全栈 **`0-FP` 纯整数层为 `93.41 ms/step`（`0.98×` 速度齐平）**（分解：`INT8-TC Attn Fwd=2.94 ms | Bwd=3.88 ms | 0-FP GradClip=1.46 ms | 0-FP AdamW=10.26 ms` vs PyTorch Clip+AdamW `9.84 ms`）。
-  - **30 步 `0-FP AdamW` 收敛对照（vs BF16+FP32 主权重 AdamW）：** Step 1 `128.626` vs `129.000` (`0.997×`) → Step 10 `14.033` vs `14.000` (`1.002×`) → Step 20 `4.582` vs `4.562` (`1.004×`) → **Step 30 `1.770` vs `1.750` (`1.011×`)**。
-  - **同随机源（XorShift32）`0-FP Int16-SR` vs `BF16+SR` 正面对决（无 FP32 主权重）：** 纯 SR 更新核（`50.3M` 参数）`0.253 ms` vs `0.244 ms`；完整 `8192×4096→12288` Linear 训练步（`Fwd+dX+dW+SR`）**`16.061 ms` vs `18.229 ms`（`1.14×` 净提速！）**；小学习率 `lr=2^-8` 下 30 步收敛对照：`BF16-RTN` 停滞在 `112.500`，`BF16+SR` 降至 `108.500`，**`0-FP Int16-SR` 降至 `108.917`（`1.004×` 一致）**。
-- **诚实边界：** Exp 5B 目前为**单层 8B 架构 + 30 步合成基准验证**，尚未在多机多卡真实语料上跑完数千步整模型预训练 Loss 曲线（列入下文开放问题）。
+- **审计口径界定：** 以下 `PTX/SASS FP=0` 仅覆盖我们**自研编译的 15 个 `.so` 内核**（[`pure_int8_tc_train_ops.cu`](../../hardware/kernels/pure_int8_tc_train_ops.cu) 与 [`pure_int_transformer_train.cu`](../../hardware/kernels/pure_int_transformer_train.cu)），**不含**厂商 cuBLAS INT8 GEMM 内部与 PyTorch 胶水代码；对照基线为 BF16，**未对比 FP8 TC**。
+- **实验 5（原始 GEMM 与 Linear）：** cuBLAS `INT8 TC` 实测 `170.1–179.1 TOPS`（低于 H20 标称 `~296 TOPS`，对比 `BF16 TC` `1.28×–1.31×`）；Linear `Fwd+dX+dW+SGD` 为 `1.07×–1.13×`（30 步合成损失比 `0.993`）。
+- **实验 5B（单层 8B 维度 Transformer + GradClip + AdamW + Int16-SR，30 步合成目标）：**
+  - 单层 `8B` 维度全流程为 **`93.41 ms`** vs PyTorch BF16+FlashAttn2+FP32-Master `91.36 ms`（**`0.98×`，未实现整层提速**；BF16-only AdamW `88.06 ms`），30 步合成损失一致（`1.770` vs `1.750`，`1.011×`）。
+  - 孤立 Linear `Fwd+dX+dW+SR`（同 XorShift32 PRNG）：`0-FP Int16-SR` `16.06 ms` vs `BF16+SR` `18.23 ms`（`1.14×`），30 步 `lr=2^-8` 合成损失 `108.92` vs `108.50`（`1.004×`）。
+- **硬件趋势现实：** 文献审计（`arXiv:2608.11693`）显示 NVIDIA B300 已将 FP8:INT8 算力比拉大至 `~30:1`、逐步撤出 INT8 Tensor Core，而 4-bit 预训练正处于 E2M1（`NVFP4`, `2509.25149`）与均匀网格（`UFP4`, `2606.20381`）之争。我们的纯整数栈合理定位是**面向 INT 原生 NPU / 定制 ASIC 的参考实现**，而非在 Blackwell GPU 上与 NVFP4 拼速度。
 - **按路由权重分配精度的因果对照**（逐 token、等带宽反向对照，512 题逐题复核）：
   - **均值会被少数难题主导，所以同时报告中位数和置信区间。** 最差的 10 道题贡献了 29%–53% 的平均 KL，个别题的 KL 接近 5。
   - **等 `6.0b`**：给权重最大的 4 个专家高精度，中位数 KL 为 `0.0016`；给权重最小的 4 个，中位数为 `0.0097`（低 `6.0×`）。均值分别为 `0.0229` 和 `0.1258`，95% 置信区间不重叠。
@@ -100,20 +94,17 @@ $$\rho_{\text{static}} \propto b_{\text{eff}}^{-1} N^{-0.8929}, \qquad R^2 = 0.9
   - **两组反向对照的均值几乎相同（`0.125762` 与 `0.125765`），这只是巧合**：两者在 490/512 道题上的结果并不一样。同一配置重复运行，512 道题的结果完全一致。
   - **给低权重专家升精度几乎没用**：只消掉了约 2.6% 的差距，比按 $g_k^2$ 加性模型预测的 15.7% 还少。
 - **先驱工作（实查 arXiv 明确划界）**：
-  - **路由分级精度外存：** `HOBBIT`（`arXiv:2411.01433`）与 `EdgeMoE`（`arXiv:2308.14352`）已做过按门控分数/专家自适应位宽外存；
-  - **持久化 Megakernel：** `MPK / Mirage Persistent Kernel`（`arXiv:2512.22219`）与 `MonoMoE`（`arXiv:2609.04244`，FP8 驻留 MoE 融合核）已系统研究过持久化单核（两者均默认常驻 HBM 的浮点/FP8 格式，不做冷外存与 0-FP 整数算术）；
-  - **纯整数推理/训练与随机舍入：** `I-LLM`（`arXiv:2405.17849`，仅推理）、`NITI`（`arXiv:2009.13108`，CNN）、`Memory-Efficient Integer-Only Training`（`arXiv:2610.16298`，限 ResNet/ViT-B 视觉基准）、`Direct Quantized Training with SR`（`arXiv:2412.04787`）与 `S3R`（`arXiv:2610.36587`，TPU v5p）均已探索过相关单点。
-  - **我们的窄增量：** 用同一套无空洞 Radix-16 位平面 + E8M0 + 机器码级 `PTX/SASS FP=0` 原语，把单文件零拷贝 `<2 GiB` 30.5B MoE 外存解码（CUDA-Graph 与单核 Megakernel）与未改硬件 Hopper 8B 全层训练（含 `0-FP` GradClip / AdamW / Int16-SR）闭环在同一套无耦合栈里。
+  - 单文件渐进位平面：`Any-Precision LLM`（`arXiv:2402.10517`）；大 Batch W4A8 INT8-TC 服务：`QServe`（`2405.04532`）；路由分级精度外存：`HOBBIT`（`2411.01433`）、`EdgeMoE`（`2308.14352`）；持久化 Megakernel：`MPK`（`2512.22219`）、`MonoMoE`（`2609.04244`）；重要性混合精度 KV：`KIVI`（`2402.02750`）、`MiKV`（`2402.18096`）；浮点确定性/批不变推理：`Detent`（`2611.10611`）、`Certunda`（`2612.12468`）；纯整数推理/训练与 SR：`I-LLM`（`2405.17849`）、`NITI`（`2009.13108`）、`2610.16298`、`2412.04787`、`S3R`（`2610.36587`）。
 
 ---
 
 ## 四、这一篇最终能说的话
 
-1. **跨模型的“智能密度反幂律”**：高 $R^2$ 来自除以 $N$；真正的得分-规模关系很弱且被模型家族混杂。它推不出智能上限，第二篇的几何恒等式也推不出它。
-2. **单模型压缩与全栈纯整数落地**：量化的径向缩水确实很小（测过）；实验 1 已**证伪**旧版“剪枝/SVD 靠残差 $(1-\gamma_{\mathrm{res}})^{-2}$ 爆炸崩盘”的假说；在推理端，全 `__dp4a` `PTX/SASS FP=0` 引擎（Exp 2E/2F）将 30.5B MoE 峰值显存压至 **`1.91–1.93 GiB`**，在冷外存与同显存档位均实测反超同构 FP16 CUDA-Graph 与 FP16 Megakernel（`1.49×–2.49×`）；在训练端，Exp 5/5B 在未改硬件 H20 上打通了 `0-FP` 完整 8B Transformer 层（`93.41 ms`，`0.98×` 齐平 PyTorch BF16+FlashAttn2+FP32-Master AdamW）并在 `Int16-SR` 上反超同 PRNG `BF16+SR` **`1.14×`**。
+1. **跨模型的“智能密度反幂律”**：高 $R^2$ 来自除以 $N$；真正的得分-规模关系很弱且被模型家族混杂。
+2. **定位收束（2026-12-25 审计版）**：我们完成了一套面向“均匀整数、可组合位平面、零浮点”范式的系统级软硬协同参考实现（在单组件上属增量工作）：`<2 GiB` 冷外存 30.5B MoE 原型已跑通（P0 舍入修复待重测），单层 8B 维度训练原型已跑通（`0.98×` 无整层提速）。真正决定该路线能否影响下一代芯片标准的，是下方两项尚未完成的决定性检验。
 
-## 五、开放问题（结合最新 H20 实测更新）
+## 五、决定性开放检验（预注册放弃线）
 
-1. **生产级高并发 Serving 落地（SGLang 集成与 Paged KV 位平面化）：** 当前推理实测聚焦 `B=1` 显存/PCIe 受限场景；将 `allint4_bitplane` 以无侵入插件形式接入 SGLang（支持 Continuous Batching、RadixAttention Paged KV 位平面与多并发 Prefill/Decode），并在大并发满卡负载下正面对比工业界 `FP8/NVFP4`，是下一阶段核心工程里程碑。
-2. **多层真语料长程 `0-FP` 训练验证：** Exp 5B 目前完成了单层 8B 架构与 30 步收敛实证；在多卡 H20 上跑通完整多层模型、真实语料（如 FineWeb/WikiText）数千步 `0-FP` 训练曲线以验证长程稳定性与零 Loss Spike，是纯整数训练走向工业落地的必要关口。
+1. **T1a（数值格式真语料多层训练）：** 在 125M–350M（12–24 层）标准 Transformer、真实语料上同起点对比 `BF16` / `模拟 NVFP4` / `类 UFP4` / `纯整数均匀 INT4/8 + E8M0 + H128 + 整数 SR`。**证伪线：** 若纯整数缩放明显落后于 UFP4，直接承认纯整数缩放在训练上存在劣势。
+2. **T2（同吞吐芯片综合 PPA 对比 OCP MXFP4）：** 用开源 PDK + Yosys 在同吞吐量下对比 `可组合 INT4 + Q32 + PWL` 与 `OCP MXFP4 (E2M1+E8M0) + FP32 累加 + SFU`。**证伪线：** 若面积和能效优势 `<10%`，放弃“零浮点芯片”卖点。
 3. **同家族受控规模扫描：** 检验真正的 $S(N)$ 标度律，而非跨家族拟合 $S/N$。

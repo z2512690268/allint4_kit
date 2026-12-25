@@ -3,12 +3,16 @@
 q32_runtime.py — BitPlane-OS v2 Bijective Gap-Free Radix-16 Bit-Plane Arithmetic,
 Epoch-RCU Reader Pinning, and Deterministic Q32 int64 Runtime.
 
-Hardened against all mathematical & systems edge cases:
+Hardened against all mathematical & systems edge cases (with explicit scope boundaries):
   1. Gap-Free Bijective 12-bit Two's-Complement Radix-16 (`q0 in [-8,7], q1,q2 in [0,15]`):
      4,096 exact uniform levels, 0.000% residual clipping across all 3 planes!
      Unbiased midpoint reconstruction at Tier 1 (+1/2) and Tier 2 (+1/32).
-  2. Explicit E5M3-Ceil domain bound (`s_max = 122,880`, max transformed magnitude `982,560`),
+  2. Explicit E5M3-Ceil scale discipline (`s_max = 122,880`, max transformed magnitude `982,560`),
      with explicit validation against NaN/Inf/out-of-domain tensors.
+     SCOPE NOTE: This runtime uses `E5M3-Ceil` dyadic scales (NOT pure power-of-two `E8M0`)
+     and accelerates linear-layer scalar `__dp4a` GEMM/GEMV only; groups with `sh = ex + ew + 14 < 0`
+     (i.e. `ex + ew < -14`) incur deterministic right-shift sub-Q32 truncation bounded by
+     `|err| < G * 2^-32` (not lossless across negative shifts).
   3. Canonical ascending-stride 7-stage FP32 FWHT-128 (`step = 1, 2, 4, 8, 16, 32, 64`,
      IEEE-754 round-to-nearest-even) so CPU & GPU produce bit-identical quantized operands!
   4. Cumulative `int64` overflow auditing (checks BOTH per-group shift AND running sum!).
@@ -309,6 +313,8 @@ def cpu_reference_q32_gemm(
     """
     Bit-exact CPU reference of `cuda_bitplane_q32.cu` v2 (bijective Radix-16 +
     unbiased tier midpoints + cumulative int64 overflow detection!).
+    Scope: uses `E5M3-Ceil` dyadic scales; when `sh = ex + ew + 14 < 0`, right-shifting
+    truncates sub-Q32 LSBs deterministically (per-entry bound `|err| < G * 2^-32`).
     Returns `(out_i64, overflow_count)`.
     """
     M, K = X0.shape

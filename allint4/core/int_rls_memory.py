@@ -83,9 +83,15 @@ class IntRLSOmegaMemoryStdlib:
         z_thresh_sq: int = DEFAULT_Z_THRESH_SQ,
         min_gap_q14: int = DEFAULT_MIN_GAP_Q14,
         small_l2_thresh_q14: int = DEFAULT_SMALL_L2_THRESH_Q14,
+        forget_shift: Optional[int] = None,
+        l2_max_entries: Optional[int] = None,
     ) -> None:
         if d <= 0 or (d % 2 != 0):
             raise ValueError(f"Head dimension d must be a positive even integer, got {d}")
+        if forget_shift is not None and forget_shift < 1:
+            raise ValueError(f"forget_shift must be >= 1 or None, got {forget_shift}")
+        if l2_max_entries is not None and l2_max_entries < 1:
+            raise ValueError(f"l2_max_entries must be >= 1 or None, got {l2_max_entries}")
         self.d = d
         self.spec = resolve_spec(spec)
         self.lambda_q = (
@@ -98,6 +104,8 @@ class IntRLSOmegaMemoryStdlib:
         self.z_thresh_sq = int(z_thresh_sq)
         self.min_gap_q14 = int(min_gap_q14)
         self.small_l2_thresh_q14 = int(small_l2_thresh_q14)
+        self.forget_shift = int(forget_shift) if forget_shift is not None else None
+        self.l2_max_entries = int(l2_max_entries) if l2_max_entries is not None else None
         self.reset()
 
     def reset(self) -> None:
@@ -111,6 +119,7 @@ class IntRLSOmegaMemoryStdlib:
         self.l2_v_p0: List[bytearray] = []
         self.l2_v_p1: List[Optional[bytearray]] = []
         self.l2_plane1_dropped: bool = False
+        self.l2_eviction_count: int = 0
 
     def drop_l2_plane1(self) -> None:
         """O(1) zero-repack memory reclamation: drop L2 Plane 1 (2x L2 memory reduction)."""
@@ -131,10 +140,25 @@ class IntRLSOmegaMemoryStdlib:
         if gate == 0:
             return "skip", 0
         sp = self.spec
+        if self.forget_shift is not None:
+            # Pure-integer exponential forgetting: S <- (1 - 2^-f) S, Q <- (1 - 2^-f) Q + 2^-f I
+            # Strictly preserves 0 <= Q <= I and prevents L1 freeze once rank reaches d.
+            f_sh = self.forget_shift
+            one_q = sp.one_q
+            for r in range(self.d):
+                sr = self.S_q[r]
+                qr = self.Q_q[r]
+                for c in range(self.d):
+                    sr[c] -= sr[c] >> f_sh
+                    target_i = one_q if r == c else 0
+                    qr[c] += (target_i - qr[c]) >> f_sh
         u_q = stdlib_q_matvec(self.Q_q, k_q, spec=sp)
         gamma_q = stdlib_q_dot(k_q, u_q, spec=sp)
 
-        if (gamma_q >= self.gamma_min_q) and (self.l1_count < self.d):
+        can_admit = (gamma_q >= self.gamma_min_q) and (
+            (self.forget_shift is not None) or (self.l1_count < self.d)
+        )
+        if can_admit:
             pred_q = stdlib_q_matvec(self.S_q, k_q, spec=sp)
             err_q = [v_q[i] - pred_q[i] for i in range(self.d)]
             den_q = self.lambda_q + gamma_q
@@ -147,6 +171,12 @@ class IntRLSOmegaMemoryStdlib:
             return "L1", gamma_q
 
         if self.enable_l2:
+            if self.l2_max_entries is not None and len(self.l2_k_p0) >= self.l2_max_entries:
+                self.l2_k_p0.pop(0)
+                self.l2_k_p1.pop(0)
+                self.l2_v_p0.pop(0)
+                self.l2_v_p1.pop(0)
+                self.l2_eviction_count += 1
             kp0, kp1 = stdlib_bitplane_pack_s2_q7(k_q, spec=sp)
             vp0, vp1 = stdlib_bitplane_pack_s2_q7(v_q, spec=sp)
             self.l2_k_p0.append(kp0)
@@ -428,11 +458,17 @@ class IntRLSOmegaMemoryTorch:
         min_gap_q14: int = DEFAULT_MIN_GAP_Q14,
         small_l2_thresh_q14: int = DEFAULT_SMALL_L2_THRESH_Q14,
         use_triton: bool = True,
+        forget_shift: Optional[int] = None,
+        l2_max_entries: Optional[int] = None,
     ) -> None:
         if torch is None:
             raise RuntimeError("PyTorch is required for IntRLSOmegaMemoryTorch.")
         if d <= 0 or (d % 2 != 0):
             raise ValueError(f"Head dimension d must be a positive even integer, got {d}")
+        if forget_shift is not None and forget_shift < 1:
+            raise ValueError(f"forget_shift must be >= 1 or None, got {forget_shift}")
+        if l2_max_entries is not None and l2_max_entries < 1:
+            raise ValueError(f"l2_max_entries must be >= 1 or None, got {l2_max_entries}")
         self.H = int(n_heads)
         self.d = int(d)
         self.device = torch.device(device) if device is not None else torch.device("cpu")
@@ -447,7 +483,11 @@ class IntRLSOmegaMemoryTorch:
         self.z_thresh_sq = int(z_thresh_sq)
         self.min_gap_q14 = int(min_gap_q14)
         self.small_l2_thresh_q14 = int(small_l2_thresh_q14)
-        self.use_triton = bool(use_triton and _HAS_TRITON and self.device.type == "cuda" and self.d <= 128)
+        self.forget_shift = int(forget_shift) if forget_shift is not None else None
+        self.l2_max_entries = int(l2_max_entries) if l2_max_entries is not None else None
+        self.use_triton = bool(
+            use_triton and _HAS_TRITON and self.device.type == "cuda" and self.d <= 128 and self.forget_shift is None
+        )
         self._block_d = 1
         while self._block_d < self.d:
             self._block_d <<= 1
@@ -464,6 +504,7 @@ class IntRLSOmegaMemoryTorch:
         self.l2_v_p0: List[List[Any]] = [[] for _ in range(self.H)]
         self.l2_v_p1: List[List[Optional[Any]]] = [[] for _ in range(self.H)]
         self.l2_plane1_dropped: bool = False
+        self.l2_eviction_count: int = 0
 
     def drop_l2_plane1(self) -> None:
         for h in range(self.H):
@@ -525,10 +566,21 @@ class IntRLSOmegaMemoryTorch:
             )
             admit = admit_i != 0
         else:
+            active = gate_t != 0
+            if self.forget_shift is not None and bool(active.any().item()):
+                f_sh = self.forget_shift
+                eye_q = torch.zeros((1, self.d, self.d), dtype=torch.int64, device=self.device)
+                idx = torch.arange(self.d, device=self.device)
+                eye_q[:, idx, idx] = sp.one_q
+                m_act = active.view(self.H, 1, 1)
+                self.S = torch.where(m_act, self.S - (self.S >> f_sh), self.S)
+                self.Q = torch.where(m_act, self.Q + ((eye_q - self.Q) >> f_sh), self.Q)
             u = q_matvec(self.Q, k_q, spec=sp)
             gamma = q_dot(k_q, u, spec=sp)
-            active = gate_t != 0
-            admit = active & (gamma >= self.gamma_min_q) & (self.l1_count < self.d)
+            if self.forget_shift is not None:
+                admit = active & (gamma >= self.gamma_min_q)
+            else:
+                admit = active & (gamma >= self.gamma_min_q) & (self.l1_count < self.d)
             if bool(admit.any().item()):
                 pred = q_matvec(self.S, k_q, spec=sp)
                 err = v_q - pred
@@ -546,6 +598,12 @@ class IntRLSOmegaMemoryTorch:
             spill_list = spill.tolist()
             for h in range(self.H):
                 if spill_list[h]:
+                    if self.l2_max_entries is not None and len(self.l2_k_p0[h]) >= self.l2_max_entries:
+                        self.l2_k_p0[h].pop(0)
+                        self.l2_k_p1[h].pop(0)
+                        self.l2_v_p0[h].pop(0)
+                        self.l2_v_p1[h].pop(0)
+                        self.l2_eviction_count += 1
                     self.l2_k_p0[h].append(kp0[h])
                     self.l2_k_p1[h].append(None if self.l2_plane1_dropped else kp1[h])
                     self.l2_v_p0[h].append(vp0[h])
@@ -634,12 +692,14 @@ def score_prerope_subspace_novelty_int64(
     100% Pure-INT64 `IntRLS-Omega` subspace novelty sensor `gamma_t = k_raw_t^T Q_{t-1} k_raw_t`
     for pretrained RoPE+Softmax Transformers (after exact inverse-RoPE R(-t) / pre-RoPE tap).
 
-    Input:
-      `k_prerope_q`: `int64` tensor `[B_heads, T, D]` in dynamic `Q{q_shift}` (pre-RoPE keys,
-                     e.g. ingested via `pure_int_lib.ieee754_bits_to_q_int64`).
-    Returns:
-      `gammas`: `int64` tensor `[B_heads, T]` in `Q{q_shift}` measuring orthogonal subspace novelty
-                outside the cumulative haystack subspace (higher = rarer semantic token -> route to L2).
+    Scope & Performance Note:
+      - L2 selection in `IntRLSOmegaMemory*` uses discrete `argmax` arbitration (inference-only;
+        not directly differentiable for end-to-end backprop without a straight-through/soft relaxation).
+      - This reference implementation runs a sequential Python loop over `T` (e.g. ~3.65 s at T=4096
+        on CPU/Python); production long-context deployment requires fusing the recurrence into a
+        single CUDA/Triton kernel.
+      - Pass `forget_shift` (e.g. `forget_shift=6` for alpha = 1 - 2^-6) to prevent Q_mat from
+        saturating after rank d=64.
     """
     if torch is None:
         raise RuntimeError("PyTorch is required for score_prerope_subspace_novelty_int64.")

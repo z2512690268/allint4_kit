@@ -36,11 +36,16 @@ def _make_linear(in_dim: int, out_dim: int, use_int4: bool) -> nn.Module:
 class ConformalCausalMixer(nn.Module):
     """Strictly causal damped conformal sequence mixer (zero RoPE, zero Softmax).
 
-    Note: This portable PyTorch CPU reference executes fake-quantized linear projections
-    (``ZeroMagicDynamicINT4Linear``) and ``float32`` tensor contractions (``aten.bmm``,
-    ``exp``, ``tanh``) for autograd verification on standard laptops; native hardware
-    pure-integer execution lowers projections and table-driven contractions to INT4/INT8
-    Tensor Core / RTL datapaths (see ``hardware/rtl_ucmc_npu/``).
+    IMPORTANT ARCHITECTURAL BOUNDARY:
+      - This module computes an explicit O(T^2) attention matrix
+        `tanh(Q K^T / sqrt(d)) * exp(-lambda * (i - j))` in float32. Because the
+        elementwise `tanh` nonlinearity sits OUTSIDE `Q K^T`, it is NOT algebraically
+        factorizable into an O(1)-state recurrent update.
+      - By contrast, `hardware/rtl_ucmc_npu/ucmc_conformal_mixer.v` implements a
+        separate O(1)-state scalar EMA (`state_next = decay * state + tanh(q*k) * v`),
+        which fails Zoology associative recall (MQAR 1.6%-12.5%). These two modules
+        are NOT functionally identical operators; see `docs/prior_art/CLAIMS_VS_PRIOR_ART.md`
+        row 5.7 and `allint4/core/int_rls_memory.py` for bounded associative-memory designs.
     """
 
     def __init__(self, d_model: int, n_heads: int, use_int4: bool = True) -> None:

@@ -15,6 +15,14 @@
 //   - Spectral gain gamma_{N_L}: 3-tap signed CSD shift-add (exact 0.00% at
 //     N_L = 32; <= 1.65% across standard depths N_L in {12, 20, 24, 32, 64, 80}).
 //   - Bilinear gate (mode=01) explicitly bypasses pwl_tanh and outputs a*softsign(b).
+//
+// Architectural Scope Warning:
+//   - This RTL implements an O(1)-state scalar EMA (`S_t = decay*S_{t-1} + tanh(q*k)*v`),
+//     which is NOT functionally equivalent to the O(T^2) `tanh(Q K^T) * exp(-lambda*dt)`
+//     operator in `allint4/core/ucmc_omega_v2.py` and fails Zoology MQAR (1.6%-12.5%).
+//   - In 7nm synthesis (`dual_pdk_synthesis.json`), this replacement engine (2,382.5 um^2)
+//     is 49.8% larger than the deleted baseline SFUs (1,590.9 um^2); net core area savings
+//     come primarily from the 4.3x smaller `ucmc_e8m0_opt_unit` optimizer.
 // =============================================================================
 
 `timescale 1ns/1ps

@@ -655,6 +655,9 @@ __global__ void k_int_bp_down_add_sub(
     const uint8_t* __restrict__ cache_p1,
     PureIntExpertBatch batch,
     int32_t* __restrict__ h_inout_q16,
+    int64_t* __restrict__ moe_acc_lo,
+    int64_t* __restrict__ moe_acc_hi,
+    int is_first, int is_last,
     int H, int N_inter,
     int64_t stride_p0, int64_t stride_p1,
     int64_t off_down_p0, int64_t off_down_ew, int64_t off_down_p1
@@ -722,8 +725,19 @@ __global__ void k_int_bp_down_add_sub(
     }
 
     if (lane == 0) {
-        int64_t delta_q16 = static_cast<int64_t>(total_q54 >> 38);
-        h_inout_q16[row] = clamp_i32(static_cast<int64_t>(h_inout_q16[row]) + delta_q16);
+        __int128 acc = total_q54;
+        if (!is_first) {
+            uint64_t lo = static_cast<uint64_t>(moe_acc_lo[row]);
+            int64_t  hi = moe_acc_hi[row];
+            acc += (static_cast<__int128>(hi) << 64) | static_cast<__int128>(lo);
+        }
+        if (is_last) {
+            int64_t delta_q16 = static_cast<int64_t>((acc + (static_cast<__int128>(1) << 37)) >> 38);
+            h_inout_q16[row] = clamp_i32(static_cast<int64_t>(h_inout_q16[row]) + delta_q16);
+        } else {
+            moe_acc_lo[row] = static_cast<int64_t>(static_cast<uint64_t>(acc));
+            moe_acc_hi[row] = static_cast<int64_t>(acc >> 64);
+        }
     }
 }
 
@@ -845,6 +859,7 @@ public:
     int32_t *d_blk_max = nullptr, *d_blk_idx = nullptr;
     int8_t  *d_x_q8 = nullptr, *d_x_exp = nullptr, *d_attn_q8 = nullptr, *d_attn_exp = nullptr;
     int8_t  *d_mid_q8 = nullptr, *d_mid_exp = nullptr;
+    int64_t *d_moe_acc_lo = nullptr, *d_moe_acc_hi = nullptr;
 
     int32_t *h_sel_pin = nullptr, *h_rw_pin = nullptr, *h_tok_pin = nullptr;
 
@@ -916,6 +931,7 @@ public:
         }
 
         auto oi32 = torch::TensorOptions().dtype(torch::kInt32).device(embed_i16.device());
+        auto oi64 = torch::TensorOptions().dtype(torch::kInt64).device(embed_i16.device());
         auto oi8  = torch::TensorOptions().dtype(torch::kInt8).device(embed_i16.device());
 
         auto t_h_cur = torch::empty({H}, oi32);
@@ -939,6 +955,8 @@ public:
         auto t_aexp = torch::empty({(N_Q * HD) / 128}, oi8);
         auto t_mq8 = torch::empty({MAX_TOP_K, N_INTER}, oi8);
         auto t_mexp = torch::empty({MAX_TOP_K, N_INTER / 128}, oi8);
+        auto t_malo = torch::zeros({H}, oi64);
+        auto t_mahi = torch::zeros({H}, oi64);
 
         d_h_cur = t_h_cur.data_ptr<int32_t>(); d_h_norm = t_h_norm.data_ptr<int32_t>();
         d_qkv_buf = t_qkv.data_ptr<int32_t>(); d_q_buf = t_q.data_ptr<int32_t>();
@@ -951,10 +969,11 @@ public:
         d_x_q8 = t_xq8.data_ptr<int8_t>(); d_x_exp = t_xexp.data_ptr<int8_t>();
         d_attn_q8 = t_aq8.data_ptr<int8_t>(); d_attn_exp = t_aexp.data_ptr<int8_t>();
         d_mid_q8 = t_mq8.data_ptr<int8_t>(); d_mid_exp = t_mexp.data_ptr<int8_t>();
+        d_moe_acc_lo = t_malo.data_ptr<int64_t>(); d_moe_acc_hi = t_mahi.data_ptr<int64_t>();
 
         hold_tensors.insert(hold_tensors.end(), {
             t_h_cur, t_h_norm, t_qkv, t_q, t_attn, t_rlog, t_mid, t_logits,
-            t_sel, t_rw, t_pos, t_tok, t_ntok, t_bmax, t_bidx, t_xq8, t_xexp, t_aq8, t_aexp, t_mq8, t_mexp
+            t_sel, t_rw, t_pos, t_tok, t_ntok, t_bmax, t_bidx, t_xq8, t_xexp, t_aq8, t_aexp, t_mq8, t_mexp, t_malo, t_mahi
         });
         t_logits_ref = t_logits;
 
@@ -1065,7 +1084,7 @@ public:
     void reset_stats() { stat_hits = 0; stat_misses = 0; stat_dma_bytes = 0; }
     void set_counting(bool c) { counting = c; }
 
-    inline void launch_moe_batch(int l, const PureIntExpertBatch& b) {
+    inline void launch_moe_batch(int l, const PureIntExpertBatch& b, int is_first, int is_last) {
         if (b.count <= 0) return;
         dim3 g1(b.count, (N_INTER + 3) / 4);
         k_int_bp_gate_up_silu_sub<<<g1, 128, 0, compute_stream>>>(
@@ -1074,7 +1093,7 @@ public:
         k_int_quant_g128<<<b.count * (N_INTER / 128), 32, 0, compute_stream>>>(d_mid_q16, d_mid_q8, d_mid_exp);
         dim3 g2((H + 3) / 4);
         k_int_bp_down_add_sub<<<g2, 128, 0, compute_stream>>>(
-            d_mid_q8, d_mid_exp, d_cache_p0[l], d_cache_p1[l], b, d_h_cur, H, N_INTER,
+            d_mid_q8, d_mid_exp, d_cache_p0[l], d_cache_p1[l], b, d_h_cur, d_moe_acc_lo, d_moe_acc_hi, is_first, is_last, H, N_INTER,
             stride_p0, stride_p1, 2 * mat_p0, 3 * mat_p0 + 2 * mat_ew, 2 * mat_p0);
     }
 
@@ -1115,15 +1134,15 @@ public:
                 if (use_dual_stream) {
                     cudaEventRecord(dma_ev2, dma_stream);
                     cudaStreamWaitEvent(compute_stream, dma_ev1, 0);
-                    launch_moe_batch(l, w1);
+                    launch_moe_batch(l, w1, 1, 0);
                     cudaStreamWaitEvent(compute_stream, dma_ev2, 0);
-                    launch_moe_batch(l, w2);
+                    launch_moe_batch(l, w2, 0, 1);
                 } else {
                     PureIntExpertBatch all{}; all.count = 8;
                     for (int r = 0; r < 8; ++r) {
                         all.slots[r] = r; all.rw_q30[r] = h_rw_pin[r]; all.use_s2[r] = (r < k_hi) ? 1 : 0;
                     }
-                    launch_moe_batch(l, all);
+                    launch_moe_batch(l, all, 1, 1);
                 }
             } else {
                 PureIntLayerLRU& lru = lrus[l];
@@ -1163,10 +1182,10 @@ public:
                     }
                 }
                 if (use_dual_stream && misses.count > 0) cudaEventRecord(dma_ev1, dma_stream);
-                if (hits.count > 0) launch_moe_batch(l, hits);
+                if (hits.count > 0) launch_moe_batch(l, hits, 1, misses.count == 0 ? 1 : 0);
                 if (misses.count > 0) {
                     if (use_dual_stream) cudaStreamWaitEvent(compute_stream, dma_ev1, 0);
-                    launch_moe_batch(l, misses);
+                    launch_moe_batch(l, misses, hits.count == 0 ? 1 : 0, 1);
                 }
             }
         }

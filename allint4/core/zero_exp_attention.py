@@ -6,20 +6,29 @@ Zero-Exp, Zero-Calibration, Finite-Support Pure-INT64 Attention Weighting
 Replaces transcendental Softmax `exp(s - s_max)` with pure-integer repeated squaring
 using **ZERO calibration data, ZERO lookup tables, ZERO exp(), and ZERO floating-point ops**:
 
-  1. `quad_inner` (Recommended — Zero Calibration, O(1/p^2) analytical accuracy!):
+  1. `cubic_inner` (Recommended Smooth Variant — Zero Calibration, Zero Boundary Jump, O(1/p^2)):
+       psi_p(s) = (ReLU(1 + x/p) * (1 + x^2 / (2 p^2)))^p  /  sum(...)
+       where x = s - s_max <= 0, p = 2^k in {4, 8, 16}.
+     - Factors cleanly as u(t) = ReLU(1 + t) * (1 + t^2 / 2) = 1 + t + t^2/2 + t^3/2 on t in [-1, 0]:
+       strictly monotone (u'(t) = 1 + t + 3t^2/2 >= 8/9 > 0), u(-1) = 0 (C^(p-1)-smooth at x = -p,
+       ZERO jump discontinuity!), and ln(u(t))^p = x + x^3/(3 p^2) + O(x^4/p^3) = O(1/p^2) accuracy.
+
+  2. `quad_inner` (Zero Calibration, O(1/p^2) analytical accuracy, 2^-p boundary step at x = -p):
        psi_p(s) = 1_{x > -p} * (1 + x/p + x^2 / (2 p^2))^p  /  sum(...)
        where x = s - s_max <= 0, p = 2^k in {4, 8, 16}.
      - Because ln(1 + t + t^2/2)^p = x - x^3 / (6 p^2) + O(x^4 / p^3), the entire O(1/p)
        over-sharpening bias of naive (1 + x/p)^p cancels analytically in 1 integer multiply!
+     - Boundary note: at x = -p^+, u(-1^+) = 1/2 so unnormalized weight jumps from 2^-p to 0 at x = -p
+       (use `cubic_inner` when C^(p-1) boundary continuity at x = -p is required).
      - Exact zero weight for all x <= -p (eliminates Softmax's log(T) dilution wall and
        enables Axiom II Plane-0 pruning whenever s_ub <= s_max_lb - p).
      - Power-of-2 p = 2^k reduces x/p to a pure bit-shift `x >> k`, t^2/2 to 1 multiply + 1 shift,
        and `^p` to exactly `k` integer squarings (`k=2` for p=4, `k=3` for p=8, `k=4` for p=16).
 
-  2. `exact_mean` (Zero Calibration, exact first-moment conservation on (-inf, 0]):
+  3. `exact_mean` (Zero Calibration, exact first-moment conservation on (-inf, 0]):
        psi_p(s) = ReLU(1 + x / (p + 2))^p / sum(...)
 
-  3. `calibrated_1d` (Optional 1 uint8 per head, e.g., 784 B for 28L x 28H):
+  4. `calibrated_1d` (Optional 1 uint8 per head, e.g., 784 B for 28L x 28H):
        psi_p(s) = ReLU(1 + (k_u8 / (16 * p)) * x)^p / sum(...)
 
 Strict Zero-Float Guarantee:
@@ -140,6 +149,20 @@ def stdlib_zero_exp_weights(
             u = one_q + t + t2_half
             if u < 0:
                 u = 0
+        elif mode == "cubic_inner":
+            if x <= cut_neg:
+                weights.append(0)
+                continue
+            t = x >> k_pow  # exact x / p in (-1, 0]
+            lin = one_q + t
+            if lin <= 0:
+                weights.append(0)
+                continue
+            t2_half = _stdlib_q_mul_scalar(t, t, sp) >> 1
+            u = _stdlib_q_mul_scalar(lin, one_q + t2_half, sp)
+            if u <= 0:
+                weights.append(0)
+                continue
         elif mode == "exact_mean":
             # ReLU(1 + x / (p + 2))
             p2 = p + 2
@@ -157,7 +180,9 @@ def stdlib_zero_exp_weights(
                 weights.append(0)
                 continue
         else:
-            raise ValueError(f"Unknown mode '{mode}'; expected 'quad_inner', 'exact_mean', or 'calibrated_1d'")
+            raise ValueError(
+                f"Unknown mode '{mode}'; expected 'quad_inner', 'cubic_inner', 'exact_mean', or 'calibrated_1d'"
+            )
 
         w = u
         for _ in range(k_pow):
@@ -195,12 +220,14 @@ if _HAS_TRITON:
         DIV_CHUNK: tl.constexpr,
         DIV_STEPS: tl.constexpr,
         DIV_LAST: tl.constexpr,
+        USE_CUBIC: tl.constexpr,
     ):
         """
-        Single-launch fused pure-`int64` Quadratic-Inner Zero-Exp Attention kernel (1 row/program).
+        Single-launch fused pure-`int64` Quad-Inner / Cubic-Inner Zero-Exp Attention kernel.
         Computes:
           x = s - s_max
-          u = 1_{x > -p} * (1 + (x >> k) + ((x >> k)^2 >> 1))
+          if USE_CUBIC == 0: u = 1_{x > -p} * (1 + t + (t^2 >> 1))
+          if USE_CUBIC == 1: u = ReLU(1 + t) * (1 + (t^2 >> 1))  (C^(p-1)-smooth at x = -p!)
           w = u^(2^k)  (k exact integer squarings!)
           out = (w << Q_SHIFT) / sum(w)
         ZERO float instructions anywhere in PTX!
@@ -227,8 +254,23 @@ if _HAS_TRITON:
                 t2 = th * th + (c1 >> LO_BITS)
             else:
                 t2 = (th * th + (c1 >> LO_BITS)) >> 1
-        u = ONE_Q + t + (t2 >> 1)
-        u = tl.where(active & (u > 0), u, 0)
+        if USE_CUBIC == 0:
+            u = ONE_Q + t + (t2 >> 1)
+            u = tl.where(active & (u > 0), u, 0)
+        else:
+            lin = tl.where(active & ((ONE_Q + t) > 0), ONE_Q + t, 0)
+            fac = ONE_Q + (t2 >> 1)
+            if TWO_SIDED == 0:
+                u = (lin * (fac >> LO_BITS) + ((lin * (fac & LO_MASK) + HALF_Q) >> LO_BITS)) >> HI_BITS
+            else:
+                lh, ll = lin >> LO_BITS, lin & LO_MASK
+                fh, fl = fac >> LO_BITS, fac & LO_MASK
+                uc1 = lh * fl + ll * fh + ((ll * fl + HALF_Q) >> LO_BITS)
+                if HI_BITS == LO_BITS:
+                    u = lh * fh + (uc1 >> LO_BITS)
+                else:
+                    u = (lh * fh + (uc1 >> LO_BITS)) >> 1
+            u = tl.where(active & (u > 0), u, 0)
 
         w = u
         for _ in tl.static_range(0, K_POW):
@@ -295,7 +337,7 @@ def zero_exp_attention_weights_int64(
     if (
         use_triton
         and _HAS_TRITON
-        and mode == "quad_inner"
+        and mode in ("quad_inner", "cubic_inner")
         and flat.is_cuda
         and N <= 4096
     ):
@@ -322,6 +364,7 @@ def zero_exp_attention_weights_int64(
             DIV_CHUNK=sp.div_chunk_bits,
             DIV_STEPS=len(sched),
             DIV_LAST=sched[-1],
+            USE_CUBIC=1 if mode == "cubic_inner" else 0,
         )
         return out.reshape(orig_shape)
 
@@ -334,6 +377,14 @@ def zero_exp_attention_weights_int64(
         t = x >> k_pow
         t2_half = _tensor_q_mul_elem(t, t, sp) >> 1
         u = torch.where(active, (one_q + t + t2_half).clamp(min=0), torch.zeros_like(x))
+    elif mode == "cubic_inner":
+        cut_neg = -(p << sp.q_shift)
+        active = x > cut_neg
+        t = x >> k_pow
+        lin = (one_q + t).clamp(min=0)
+        t2_half = _tensor_q_mul_elem(t, t, sp) >> 1
+        u_raw = _tensor_q_mul_elem(lin, one_q + t2_half, sp)
+        u = torch.where(active, u_raw.clamp(min=0), torch.zeros_like(x))
     elif mode == "exact_mean":
         p2 = p + 2
         t = -torch.div(-x + (p2 >> 1), p2, rounding_mode="trunc")
